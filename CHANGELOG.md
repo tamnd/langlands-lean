@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## v0.5.3 (2026-11-29)
+
 ### Added
 
 - Prove `PSZetaGenerates` with a test vector on the big cell (`PSZetaProps`).
