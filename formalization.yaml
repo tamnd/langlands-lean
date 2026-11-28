@@ -3476,8 +3476,8 @@ status:
       note: 'open: each integral against psiMat is a GJ zeta integral of the principal series'
     - name: Langlands.LocalGL2.PSZetaGenerates
       kind: def
-      status: open
-      note: 'open: L(s,chi1)L(s,chi2) is a Laurent combination of integrals against psiMat'
+      status: proved
+      note: 'proved as psZetaGenerates_holds: L(s,chi1)L(s,chi2) is a Laurent combination of integrals against psiMat'
     - name: Langlands.LocalGL2.wildInertiaProP_holds
       kind: theorem
       status: proved
@@ -3486,6 +3486,14 @@ status:
       kind: theorem
       status: proved-mod
       note: 'proved-mod: GaloisTameRemainingInputs (ArtinConjCompat, TameInertiaProcyclic, OpenIndexTwoQuad, WildArtinUnits)'
+    - name: Langlands.LocalGL2.psz_integral
+      kind: theorem
+      status: proved
+      note: 'The zeta integral of the test vector is a product of two Tate zeta integrals and two volumes'
+    - name: Langlands.LocalGL2.psz_isGJLFactor
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: PSZetaCoeffSpan and PSZetaRealize'
     - name: Langlands.Bridge.localExistence
       kind: theorem
       status: proved
