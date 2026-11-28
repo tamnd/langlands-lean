@@ -387,7 +387,8 @@ theorem pl_region_iter (χ : Kˣ →* ℂˣ) (m : ℤ) (F : K × K × K × K →
   by_cases ha : a = 0
   · subst ha
     have h1 : ∀ c d : K, (plRegion m).indicator (fun p => F p * zetaFn χ s (plDet p))
-        ((0 : K), b, c, d) = 0 := fun c d => Set.indicator_of_notMem (fun h => h.1 rfl) _
+        ((0 : K), b, c, d) = 0 := fun c d => Set.indicator_of_notMem
+          (fun h => by simp only [plRegion, Set.mem_setOf_eq] at h; exact h.1 rfl) _
     simp [h1, zetaFn_zero]
   have hreg : ∀ t d, (plRegion m).indicator (fun p => F p * zetaFn χ s (plDet p)) (a, b, a * t, d) =
       (ordBall K m).indicator 1 t * F (a, b, a * t, d) * zetaFn χ s (a * (d - t * b)) := by
@@ -446,8 +447,13 @@ omit [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField
 theorem pl_integrable_prod4 {f₁ f₂ f₃ f₄ : K → ℂ} (h₁ : Integrable f₁ μ) (h₂ : Integrable f₂ μ)
     (h₃ : Integrable f₃ μ) (h₄ : Integrable f₄ μ) :
     Integrable (fun p : K × K × K × K => f₁ p.1 * (f₂ p.2.1 * (f₃ p.2.2.1 * f₄ p.2.2.2)))
-      (plProd μ) :=
-  h₁.mul_prod (h₂.mul_prod (h₃.mul_prod h₄))
+      (plProd μ) := by
+  have h₃₄ := Integrable.mul_prod (f := f₃) (g := f₄) h₃ h₄
+  have h₂₃₄ := Integrable.mul_prod (f := f₂) (g := fun q : K × K => f₃ q.1 * f₄ q.2) h₂ h₃₄
+  have h := Integrable.mul_prod (f := f₁)
+    (g := fun q : K × K × K => f₂ q.1 * (f₃ q.2.1 * f₄ q.2.2)) h₁ h₂₃₄
+  rw [plProd]
+  exact h
 
 /-- A ball indicator is integrable. -/
 theorem pl_integrable_ballIndicator (b : K) (N : ℤ) : Integrable (ballIndicator b N) μ := by
