@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## v0.5.2 (2026-11-28)
+
 ### Added
 
 - Prove `WildInertiaProP` and reduce the Galois tame parametrization to four inputs (`WeilGroupOpen`).
