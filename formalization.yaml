@@ -3112,8 +3112,8 @@ status:
       note: 'known: BH 11.4 and 10.1. Compact induction from an open subgroup that is compact modulo the centre, of a character whose intertwining is J, is admissible and supercuspidal.'
     - name: Langlands.LocalGL2.TypeRepInjective
       kind: def
-      status: known
-      note: 'known: BH 15.6 and 20.2. Isomorphic datum representations come from isomorphic pairs.'
+      status: proved
+      note: 'proved as typeRepInjective_holds: BH 15.6 and 20.2. Isomorphic datum representations come from isomorphic pairs.'
     - name: Langlands.LocalGL2.TypeRepIndependent
       kind: def
       status: proved
@@ -3376,8 +3376,8 @@ status:
       note: 'K-isomorphic pairs give data that are conjugate and intertwine'
     - name: Langlands.LocalGL2.TypeIntertwiningIso
       kind: def
-      status: open
-      note: 'open: BH 15.7 and 20.2. If an element intertwines the type characters of two data, the pairs are K-isomorphic.'
+      status: proved
+      note: 'proved as typeIntertwiningIso_holds: BH 15.7 and 20.2. If an element intertwines the type characters of two data, the pairs are K-isomorphic.'
     - name: Langlands.LocalGL2.typeRepInjective_of_typeIntertwiningNormalizerIso
       kind: theorem
       status: proved-mod
@@ -3392,8 +3392,8 @@ status:
       note: 'No element intertwines a type on the maximal order with a type on the Iwahori order'
     - name: Langlands.LocalGL2.TypeIntertwiningNormalizerIso
       kind: def
-      status: open
-      note: 'open: intertwining type characters on one order and level, by an element of the normalizer, give K-isomorphic pairs'
+      status: proved
+      note: 'proved as typeIntertwiningNormalizerIso_holds: intertwining type characters on one order and level, by an element of the normalizer, give K-isomorphic pairs'
     - name: Langlands.LocalGL2.typeRepInjective_of_ramifiedField_of_sameBasisIso
       kind: theorem
       status: proved-mod
@@ -3408,12 +3408,12 @@ status:
       note: 'An intertwining element in J for data of one field with one basis gives equal characters'
     - name: Langlands.LocalGL2.TypeNormalizerRamifiedField
       kind: def
-      status: open
-      note: 'open: data on the Iwahori order that intertwine by an element of the normalizer have K-isomorphic fields'
+      status: proved
+      note: 'proved as typeNormalizerRamifiedField_holds: data on the Iwahori order that intertwine by an element of the normalizer have K-isomorphic fields'
     - name: Langlands.LocalGL2.TypeNormalizerSameBasisIso
       kind: def
-      status: open
-      note: 'open: data of one field and one basis that intertwine by an element of the normalizer have conjugate characters'
+      status: proved
+      note: 'proved as typeNormalizerSameBasisIso_holds: data of one field and one basis that intertwine by an element of the normalizer have conjugate characters'
     - name: Langlands.LocalGL2.nonSupercuspidalInputs_of_lFactor
       kind: theorem
       status: proved-mod
@@ -3426,6 +3426,34 @@ status:
       kind: theorem
       status: proved
       note: 'For unramified chi, the integral of the indicator of O_K^4 is a nonzero constant times L(s,chi)L(s,chi|.|)'
+    - name: Langlands.LocalGL2.exists_eq_psi_mul
+      kind: theorem
+      status: proved
+      note: 'Two additive characters of level one differ by a unit, psi'' = psi(u .)'
+    - name: Langlands.LocalGL2.sub_smul_one_mem_radPow_of_forall_psiAlphaFun
+      kind: theorem
+      status: proved
+      note: 'Trace duality on the det-1 part of U^k for the P^k filtration'
+    - name: Langlands.LocalGL2.sub_mem_or_sub_galConj_mem
+      kind: theorem
+      status: proved
+      note: 'A conjugate of beta near alpha gives beta near alpha or near its Galois conjugate'
+    - name: Langlands.LocalGL2.TameDatum.exists_smul_conj_sub_mem
+      kind: theorem
+      status: proved
+      note: 'Intertwining data give the congruence u g^-1 alpha'' g - alpha - c in P^(1-m)'
+    - name: Langlands.LocalGL2.typeNormalizerSameBasisIso_holds
+      kind: theorem
+      status: proved
+      note: 'Proves TypeNormalizerSameBasisIso'
+    - name: Langlands.LocalGL2.typeNormalizerRamifiedField_holds
+      kind: theorem
+      status: proved
+      note: 'Proves TypeNormalizerRamifiedField'
+    - name: Langlands.LocalGL2.typeRepInjective_holds
+      kind: theorem
+      status: proved
+      note: 'Proves TypeRepInjective'
     - name: Langlands.Bridge.localExistence
       kind: theorem
       status: proved

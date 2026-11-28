@@ -31,8 +31,7 @@ For the maximal order, the period $e_{\mathfrak{A}} = 1$ is the ramification ind
 
 ## Still open
 
-* `Langlands.LocalGL2.TypeNormalizerRamifiedField K`. The intended proof compares the strata. With $\psi' = \psi(u \, \cdot)$ for a unit $u$, the intertwining on the elements of determinant $1$ of $U^{(n+1)/2}_{\mathfrak{A}}$ and trace duality on the matrices of trace $0$ give $u g^{-1} \alpha' g - \alpha \in K + \mathfrak{P}^{1-(n+1)/2}_{\mathfrak{A}}$. Since $\alpha - \mathrm{tr}(\alpha)/2$ is minimal, the discriminants of $\alpha$ and $\alpha'$ then agree up to $u^2 (1 + \mathfrak{p}_K)$, which is a square for $p \ne 2$. The field $L$ is $K$ adjoined a square root of the discriminant of $\alpha$, so $L = L'$. The project has no statement $\psi' = \psi(u \, \cdot)$ for two characters of level one, and no trace duality for the matrices of trace $0$.
-* `Langlands.LocalGL2.TypeNormalizerSameBasisIso K`. With the congruence above for one field $L$, the element $\beta = u \alpha' - c$ of $L$ satisfies $g^{-1} \beta g - \alpha \in \mathfrak{P}^{1-(n+1)/2}_{\mathfrak{A}}$. Then $\beta$ is near $\alpha$ or near its conjugate $\bar\alpha$, because $\alpha - \bar\alpha$ has order $-n$. In the first case `Langlands.LocalGL2.IsAdapted.mem_jGroup_iff_conj_sub_mem` gives $g \in J_\alpha$, and `Langlands.LocalGL2.TameDatum.eq_of_intertwinesWith_of_mem_J` gives $\xi = \xi'$. In the second case the same argument applies after the transport of $D'$ along the conjugation of $L/K$.
+* Nothing in this file. The two statements `Langlands.LocalGL2.TypeNormalizerRamifiedField K` and `Langlands.LocalGL2.TypeNormalizerSameBasisIso K` are proved in `Langlands.Local.TypeNormalizerProps`, as `Langlands.LocalGL2.typeNormalizerRamifiedField_holds` and `Langlands.LocalGL2.typeNormalizerSameBasisIso_holds`.
 
 ## References
 

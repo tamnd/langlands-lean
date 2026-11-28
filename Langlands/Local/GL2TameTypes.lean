@@ -47,7 +47,7 @@ The map $\pi_P$ is the class of the representation of a chosen datum when $P$ is
 ## Still open
 
 * The construction of the representations for the pairs of level zero (BH 19.1) and for the unramified pairs whose minimal part has even level, with the Heisenberg types (BH 19.3). This would remove `Langlands.LocalGL2.UncoveredConstruction`.
-* Proofs of `Langlands.LocalGL2.CIndSupercuspidal`, `Langlands.LocalGL2.TypeRepInjective`, `Langlands.LocalGL2.TypeRepIndependent`, `Langlands.LocalGL2.TypeRepContragredient`, `Langlands.LocalGL2.UncoveredInjective` and `Langlands.LocalGL2.Exhaustion`.
+* Proofs of `Langlands.LocalGL2.CIndSupercuspidal`, `Langlands.LocalGL2.UncoveredInjective` and `Langlands.LocalGL2.Exhaustion` in this file. Other files prove `Langlands.LocalGL2.TypeRepInjective` (`Langlands.LocalGL2.typeRepInjective_holds`), `Langlands.LocalGL2.TypeRepIndependent` and `Langlands.LocalGL2.TypeRepContragredient`.
 * The existence of a character of $K$ of level one. The coverage results take it as a hypothesis.
 
 ## References

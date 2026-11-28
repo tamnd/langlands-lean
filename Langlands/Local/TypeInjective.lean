@@ -34,7 +34,7 @@ If $h$ intertwines $\Lambda$ with $\Lambda'$ and $h \iota(y) h^{-1} = \iota'(j(y
 
 ## Still open
 
-* A proof of `Langlands.LocalGL2.TypeIntertwiningIso K`. This is the theorem that intertwining implies conjugacy for the cuspidal types of BH 15.7, together with the fact that a type determines the pair, BH 20.2. The proof needs the intertwining of two simple strata with possibly different chain orders and levels, which the project has only for one stratum and the element $g$ in the normalizer (see `Langlands/Local/StrataIntertwining.lean` and `Langlands/Local/IntertwiningNormalizer.lean`). It also needs that two simple strata $(\mathfrak{A}, n, \alpha)$ and $(\mathfrak{A}, n, \beta)$ with $\beta - \alpha \in \mathfrak{P}^{1-n}_{\mathfrak{A}}$ give $K$-isomorphic fields, and a comparison of the characters on the two fields.
+* Nothing for `Langlands.LocalGL2.TypeIntertwiningIso K`. `Langlands/Local/TypeIntertwining.lean`, `Langlands/Local/TypeNormalizerIso.lean` and `Langlands/Local/TypeNormalizerProps.lean` prove it as `Langlands.LocalGL2.typeIntertwiningIso_holds`.
 * The other half of BH 11.5: if some $g$ intertwines $\Lambda$ with $\Lambda'$, then $c\text{-}\mathrm{Ind}_J^G \Lambda \cong c\text{-}\mathrm{Ind}_{J'}^G \Lambda'$. With it, `Langlands.LocalGL2.TypeIntertwiningIso K` would be equivalent to `Langlands.LocalGL2.TypeRepInjective K`.
 
 ## References

@@ -33,7 +33,7 @@ For the same chain order, take $k_0 = n + 1$ in both directions. This gives $n =
 
 ## Still open
 
-* The statement `Langlands.LocalGL2.TypeIntertwiningNormalizerIso`, thus `Langlands.LocalGL2.TypeIntertwiningIso` and `Langlands.LocalGL2.TypeRepInjective`. For $g \in \mathfrak{K}_{\mathfrak{A}}$ it remains to show that $L$ and $L'$ are $K$-isomorphic and that $\xi = \xi' \circ j$ (Bushnell and Henniart, 15.7 and 20.2). This needs the comparison $\psi' = \psi(u \, \cdot)$ of two characters of level one, the uniqueness of the unramified quadratic extension, and for ramified $L$ the square class of the discriminant of $\alpha$. With a $K$-isomorphism $j$ and an element $h$ with $h \iota(y) h^{-1} = \iota'(j(y))$, the result `Langlands.LocalGL2.TameDatum.iso_of_intertwinesWith_conj` finishes the proof.
+* Nothing in this file. `Langlands/Local/TypeNormalizerProps.lean` proves `Langlands.LocalGL2.TypeIntertwiningNormalizerIso`, `Langlands.LocalGL2.TypeIntertwiningIso` and `Langlands.LocalGL2.TypeRepInjective` (`Langlands.LocalGL2.typeRepInjective_holds`).
 
 ## References
 
