@@ -3454,6 +3454,30 @@ status:
       kind: theorem
       status: proved
       note: 'Proves TypeRepInjective'
+    - name: Langlands.LocalGL2.psi_good_mat
+      kind: theorem
+      status: proved
+      note: 'Every zeta integral of a principal series vector against a Schwartz-Bruhat function is good for L(s,chi1)L(s,chi2)'
+    - name: Langlands.LocalGL2.psi_isGJLFactor
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: PSZetaCoeffSpan, PSZetaRealize and PSZetaGenerates'
+    - name: Langlands.LocalGL2.psLFactorIrreducible_of
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: PSZetaCoeffSpan, PSZetaRealize and PSZetaGenerates'
+    - name: Langlands.LocalGL2.PSZetaCoeffSpan
+      kind: def
+      status: open
+      note: 'open: each GJ zeta integral of the principal series is a finite sum of integrals against psiMat'
+    - name: Langlands.LocalGL2.PSZetaRealize
+      kind: def
+      status: open
+      note: 'open: each integral against psiMat is a GJ zeta integral of the principal series'
+    - name: Langlands.LocalGL2.PSZetaGenerates
+      kind: def
+      status: open
+      note: 'open: L(s,chi1)L(s,chi2) is a Laurent combination of integrals against psiMat'
     - name: Langlands.Bridge.localExistence
       kind: theorem
       status: proved

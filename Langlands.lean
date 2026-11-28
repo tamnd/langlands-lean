@@ -196,6 +196,7 @@ import Langlands.Local.TypeIntertwining
 import Langlands.Local.TypeNormalizerIso
 import Langlands.Local.PSLFactor
 import Langlands.Local.TypeNormalizerProps
+import Langlands.Local.PSLFactorInduced
 
 /-!
 # The Langlands program in Lean
