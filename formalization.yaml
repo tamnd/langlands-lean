@@ -3478,6 +3478,14 @@ status:
       kind: def
       status: open
       note: 'open: L(s,chi1)L(s,chi2) is a Laurent combination of integrals against psiMat'
+    - name: Langlands.LocalGL2.wildInertiaProP_holds
+      kind: theorem
+      status: proved
+      note: 'Proves WildInertiaProP: the wild inertia subgroup is pro-p'
+    - name: Langlands.LocalGL2.galoisTameParametrization_of_remainingInputs
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: GaloisTameRemainingInputs (ArtinConjCompat, TameInertiaProcyclic, OpenIndexTwoQuad, WildArtinUnits)'
     - name: Langlands.Bridge.localExistence
       kind: theorem
       status: proved

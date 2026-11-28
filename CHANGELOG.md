@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Prove `WildInertiaProP` and reduce the Galois tame parametrization to four inputs (`WeilGroupOpen`).
 - Reduce `PSLFactorIrreducible` to three zeta integral Props (`PSLFactorInduced`).
 - Prove `TypeNormalizerRamifiedField`, `TypeNormalizerSameBasisIso` and so `TypeRepInjective` (`TypeNormalizerProps`).
 - Prove `PSLFactorDetChar` and reduce `NonSupercuspidalInputs` to two L-factor Props (`PSLFactor`).

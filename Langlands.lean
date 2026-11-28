@@ -197,6 +197,7 @@ import Langlands.Local.TypeNormalizerIso
 import Langlands.Local.PSLFactor
 import Langlands.Local.TypeNormalizerProps
 import Langlands.Local.PSLFactorInduced
+import Langlands.Local.WeilGroupOpen
 
 /-!
 # The Langlands program in Lean
