@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Reduce `PSLFactorIrreducible` to three zeta integral Props (`PSLFactorInduced`).
 - Prove `TypeNormalizerRamifiedField`, `TypeNormalizerSameBasisIso` and so `TypeRepInjective` (`TypeNormalizerProps`).
 - Prove `PSLFactorDetChar` and reduce `NonSupercuspidalInputs` to two L-factor Props (`PSLFactor`).
 - Reduce `TypeRepInjective` to two Props and prove the field step for the maximal order (`TypeNormalizerIso`).
