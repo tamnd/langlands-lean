@@ -199,6 +199,7 @@ import Langlands.Local.TypeNormalizerProps
 import Langlands.Local.PSLFactorInduced
 import Langlands.Local.WeilGroupOpen
 import Langlands.Local.TameInertiaProof
+import Langlands.Local.WildArtinProof
 import Langlands.Local.PSZetaProps
 import Langlands.Local.PSLFactorSteinbergProof
 import Langlands.Local.PSZetaRealizeProof
