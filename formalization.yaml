@@ -2684,8 +2684,16 @@ status:
       note: 'For K in K'' in L'' with L''/K Galois and L''/K'' abelian, the transfer Gal(L''/K) to Gal(L''/K'')^ab sends art_K(a) to art_K''(a)'
     - name: Langlands.LocalGL2.ArtinTransferCompat
       kind: statement
-      status: known
-      note: 'known: the transfer W_F to W_L^ab corresponds to the inclusion of F^x in L^x (Serre, Local fields, Ch. XI §3)'
+      status: proved
+      note: 'proved as artinTransferCompat_holds for finite Galois L: the transfer W_F to W_L^ab corresponds to the inclusion of F^x in L^x (Serre, Local fields, Ch. XI §3)'
+    - name: Langlands.LocalGL2.artinTransferCompat_holds
+      kind: theorem
+      status: proved
+      note: 'ArtinTransferCompat for finite Galois L: the finite transfer compatibility on the normal closure over F of each finite abelian extension of L'
+    - name: Langlands.LocalGL2.artinCompat_holds
+      kind: theorem
+      status: proved
+      note: 'Proves ArtinCompat: the conjugation, norm and transfer compatibilities for each quadratic separable L'
     - name: Langlands.LocalGL2.charW
       kind: definition
       status: proved
@@ -2734,6 +2742,10 @@ status:
       kind: theorem
       status: proved-mod
       note: 'proved-mod: ArtinTransferCompat. det sigma(L, xi) corresponds to kappa_{L/F} times xi restricted to F^x'
+    - name: Langlands.LocalGL2.det_tameParam_holds
+      kind: theorem
+      status: proved
+      note: 'det_tameParam without hypothesis, by artinTransferCompat_holds'
     - name: Langlands.LocalGL2.exists_algEquiv_of_tameParam_iso
       kind: theorem
       status: proved-mod
@@ -2984,8 +2996,8 @@ status:
       note: 'sigma(L, xi^{-1}) is the dual of sigma(L, xi)'
     - name: Langlands.LocalGL2.ArtinCompat
       kind: statement
-      status: known
-      note: 'known: the three compatibilities of the local Artin map for each quadratic separable L (Serre, Local fields, Ch. XI; Neukirch, Ch. IV and V)'
+      status: proved
+      note: 'proved as artinCompat_holds: the three compatibilities of the local Artin map for each quadratic separable L (Serre, Local fields, Ch. XI; Neukirch, Ch. IV and V)'
     - name: Langlands.LocalGL2.TameParametrizationGL2
       kind: statement
       status: known
