@@ -3036,36 +3036,36 @@ status:
       note: 'Twisting a subrepresentation of a principal series.'
     - name: Langlands.LocalGL2.PSSubExists
       kind: def
-      status: known
-      note: 'known: BH Ch. 2 section 9, Jacquet-Langlands LNM 114 section 3. Each Ind(chi1, chi2) has an irreducible subrepresentation.'
+      status: proved
+      note: 'proved as nonSupercuspidalInputs_holds.subExists: BH Ch. 2 section 9, Jacquet-Langlands LNM 114 section 3. Each Ind(chi1, chi2) has an irreducible subrepresentation.'
     - name: Langlands.LocalGL2.PSSubUnique
       kind: def
-      status: known
-      note: 'known: BH Ch. 2 section 9. The irreducible subrepresentation of Ind(chi1, chi2) is unique.'
+      status: proved
+      note: 'proved as nonSupercuspidalInputs_holds.subUnique: BH Ch. 2 section 9. The irreducible subrepresentation of Ind(chi1, chi2) is unique.'
     - name: Langlands.LocalGL2.PSSubRigid
       kind: def
-      status: known
-      note: 'known: BH Ch. 2 section 9. The pair (chi1, chi2) is fixed by the subrepresentation, up to the swap outside the Steinberg case.'
+      status: proved
+      note: 'proved as nonSupercuspidalInputs_holds.subRigid: BH Ch. 2 section 9. The pair (chi1, chi2) is fixed by the subrepresentation, up to the swap outside the Steinberg case.'
     - name: Langlands.LocalGL2.PSSubSwap
       kind: def
-      status: known
-      note: 'known: BH Ch. 2 section 9. Outside the Steinberg case, Ind(chi1, chi2) and Ind(chi2, chi1) have the same subrepresentation.'
+      status: proved
+      note: 'proved as nonSupercuspidalInputs_holds.subSwap: BH Ch. 2 section 9. Outside the Steinberg case, Ind(chi1, chi2) and Ind(chi2, chi1) have the same subrepresentation.'
     - name: Langlands.LocalGL2.NonSupercuspidalExhaustion
       kind: def
-      status: known
-      note: 'known: BH Ch. 2 sections 9 and 10. Each irreducible representation that is not supercuspidal is a subrepresentation of a principal series.'
+      status: proved
+      note: 'proved as nonSupercuspidalInputs_holds.exhaustion: BH Ch. 2 sections 9 and 10. Each irreducible representation that is not supercuspidal is a subrepresentation of a principal series.'
     - name: Langlands.LocalGL2.PSSubNotSupercuspidal
       kind: def
-      status: known
-      note: 'known: BH Ch. 2 sections 9 and 10. A subrepresentation of a principal series is not supercuspidal.'
+      status: proved
+      note: 'proved as nonSupercuspidalInputs_holds.notSupercuspidal: BH Ch. 2 sections 9 and 10. A subrepresentation of a principal series is not supercuspidal.'
     - name: Langlands.LocalGL2.PSSubContragredient
       kind: def
-      status: known
-      note: 'known: BH Ch. 2 section 9. The contragredient of the subrepresentation of Ind(chi1, chi2) is the subrepresentation of Ind(chi2^-1, chi1^-1).'
+      status: proved
+      note: 'proved as nonSupercuspidalInputs_holds.contragredient: BH Ch. 2 section 9. The contragredient of the subrepresentation of Ind(chi1, chi2) is the subrepresentation of Ind(chi2^-1, chi1^-1).'
     - name: Langlands.LocalGL2.PSSubLFactor
       kind: def
-      status: known
-      note: 'known: BH section 26, Godement-Jacquet LNM 260 Thm 3.3. The Godement-Jacquet L-factor of a subrepresentation of a principal series.'
+      status: proved
+      note: 'proved as nonSupercuspidalInputs_holds.lFactor: BH section 26, Godement-Jacquet LNM 260 Thm 3.3. The Godement-Jacquet L-factor of a subrepresentation of a principal series.'
     - name: Langlands.LocalGL2.nsEquiv
       kind: def
       status: proved
