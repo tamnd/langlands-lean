@@ -3502,10 +3502,18 @@ status:
       kind: theorem
       status: proved
       note: 'Proves TameInertiaProcyclic: the tame characters w(pi)/pi mod m_E, the Chinese remainder theorem and two compactness arguments on I_K'
+    - name: Langlands.LocalGL2.exists_quad_of_index_two
+      kind: theorem
+      status: proved
+      note: 'Each open subgroup of index 2 of W_K is W_L for a quadratic separable L, by local existence and the reciprocity map'
+    - name: Langlands.LocalGL2.openIndexTwoQuad_holds
+      kind: theorem
+      status: proved
+      note: 'Proves OpenIndexTwoQuad (Tate, Number theoretic background, 1.4)'
     - name: Langlands.LocalGL2.galoisTameParametrization_of_remainingInputs
       kind: theorem
       status: proved-mod
-      note: 'proved-mod: GaloisTameRemainingInputs (ArtinConjCompat, TameInertiaProcyclic, OpenIndexTwoQuad, WildArtinUnits)'
+      note: 'proved-mod: GaloisTameRemainingInputs (ArtinConjCompat, TameInertiaProcyclic, OpenIndexTwoQuad, WildArtinUnits); OpenIndexTwoQuad is proved as openIndexTwoQuad_holds'
     - name: Langlands.LocalGL2.psz_integral
       kind: theorem
       status: proved
