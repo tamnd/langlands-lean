@@ -2992,8 +2992,12 @@ status:
       note: 'known: for p odd, each irreducible 2-dimensional Weil-Deligne representation is some sigma(L, xi), and sigma determines L (Bushnell and Henniart, 34.1)'
     - name: Langlands.LocalGL2.Rectifier
       kind: statement
-      status: known
-      note: 'known: the existence of the rectifier Delta_xi with Delta_xi restricted to K^x equal to kappa_{L/K}, compatible with twists and inverses (Bushnell and Henniart, 34.4)'
+      status: proved
+      note: 'proved as rectifier_holds: the existence of the rectifier Delta_xi with Delta_xi restricted to K^x equal to kappa_{L/K}, compatible with twists and inverses (Bushnell and Henniart, 34.4)'
+    - name: Langlands.LocalGL2.rectifier_holds
+      kind: theorem
+      status: proved
+      note: 'Rectifier: Delta_xi = i^(ord N) for L/K unramified, and R_L or R_L^(-1) by a well-order on theta_xi = xi / xi o sigma otherwise; theta_xi is not quadratic by Hensel square roots in U^1_L'
     - name: Langlands.LocalGL2.SupercuspidalLFactor
       kind: statement
       status: proved
