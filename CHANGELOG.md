@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Prove PSZetaCoeffSpan (`psZetaCoeffSpan_holds`) and PSLFactorIrreducible (`psLFactorIrreducible_holds`), and reduce NonSupercuspidalInputs to PSStZetaGood.
 - Prove PSZetaRealize (`psZetaRealize_holds`).
 - Reduce PSLFactorSteinberg to PSZetaCoeffSpan, PSZetaRealize and PSStZetaGood (`psLFactorSteinberg_of`).
 
