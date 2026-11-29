@@ -2682,6 +2682,11 @@ status:
       kind: theorem
       status: proved
       note: 'For K in K'' in L'' with L''/K Galois and L''/K'' abelian, the transfer Gal(L''/K) to Gal(L''/K'')^ab sends art_K(a) to art_K''(a)'
+      note: 'proved-mod: TameInertiaProcyclic, OpenIndexTwoQuad, WildArtinUnits (all three are now proved; see galoisTameParametrization_holds)'
+    - name: Langlands.LocalGL2.galoisTameParametrization_holds
+      kind: theorem
+      status: proved
+      note: 'Proves GaloisTameParametrization from galoisTameParametrization_of_three with tameInertiaProcyclic_holds, openIndexTwoQuad_holds and wildArtinUnits_holds'
     - name: Langlands.LocalGL2.ArtinTransferCompat
       kind: statement
       status: proved
@@ -3004,8 +3009,8 @@ status:
       note: 'known: for p odd, tame pairs parametrize the supercuspidal classes of GL(2, K), compatibly with central characters, twists and contragredients (Bushnell and Henniart, 19 and 20.2)'
     - name: Langlands.LocalGL2.GaloisTameParametrization
       kind: statement
-      status: known
-      note: 'known: for p odd, each irreducible 2-dimensional Weil-Deligne representation is some sigma(L, xi), and sigma determines L (Bushnell and Henniart, 34.1)'
+      status: proved
+      note: 'proved as galoisTameParametrization_holds: for p odd, each irreducible 2-dimensional Weil-Deligne representation is some sigma(L, xi), and sigma determines L (Bushnell and Henniart, 34.1)'
     - name: Langlands.LocalGL2.Rectifier
       kind: statement
       status: proved

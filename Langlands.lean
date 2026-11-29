@@ -215,6 +215,7 @@ import Langlands.Local.OpenIndexTwoProof
 import Langlands.Local.CompactCoeffProof
 import Langlands.Local.CIndRep
 import Langlands.Local.RectifierProof
+import Langlands.Local.GaloisTameProof
 
 /-!
 # The Langlands program in Lean
