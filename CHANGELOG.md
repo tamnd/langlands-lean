@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Prove that an irreducible cuspidal representation of GL_2(k_K), inflated along the reduction map (`LocalGL2.redGL`) and extended to K^x GL_2(O_K) by a compatible central character (`LocalGL2.levelZeroRep`), induces an irreducible supercuspidal representation of GL_2(K) (`LocalGL2.isIrreducible_isSupercuspidal_cIndRep_levelZeroRep`).
 - Prove Frobenius reciprocity for compact induction (`cIndRep_iso_of_hom`): an irreducible representation that contains an irreducibly inducing type is the compact induction. For GL(2), prove that the intertwining of a level zero type on K^x GL_2(O) is the group itself (`LocalGL2.mem_of_intertwinesRep_levelZero`), so its compact induction is irreducible and supercuspidal (`LocalGL2.isIrreducible_isSupercuspidal_cIndRep_levelZero`).
 - Reduce LocalLanglandsGL2Odd to UncoveredParametrization alone (`localLanglandsGL2_odd_of_uncovered`): the other inputs of `localLanglandsGL2_odd_of_four` are now proved.
 - Add compact induction of finite-dimensional representations (`SmoothRep.cIndRep`) and prove the irreducibility criterion (`isIrreducible_cIndRep`, BH 11.4) and the supercuspidality of admissible compact inductions (`isSupercuspidal_cIndRep_of_isAdmissible`). For GL(2), a finite-dimensional irreducible type with intertwining J induces an irreducible supercuspidal representation (`LocalGL2.isIrreducible_isSupercuspidal_cIndRep`).
