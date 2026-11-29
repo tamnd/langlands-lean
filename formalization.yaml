@@ -3124,8 +3124,8 @@ status:
       note: 'Each pair whose minimal part has odd level is covered by a datum, for p odd and a level-one psi.'
     - name: Langlands.LocalGL2.CIndSupercuspidal
       kind: def
-      status: known
-      note: 'known: BH 11.4 and 10.1. Compact induction from an open subgroup that is compact modulo the centre, of a character whose intertwining is J, is admissible and supercuspidal.'
+      status: proved
+      note: 'proved as cIndSupercuspidal: BH 11.4 and 10.1. Compact induction from an open subgroup that is compact modulo the centre, of a character whose intertwining is J, is admissible and supercuspidal.'
     - name: Langlands.LocalGL2.TypeRepInjective
       kind: def
       status: proved
