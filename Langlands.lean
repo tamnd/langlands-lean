@@ -219,6 +219,9 @@ import Langlands.Local.LevelZeroInflation
 import Langlands.Local.RectifierProof
 import Langlands.Local.GaloisTameProof
 import Langlands.Local.LocalLanglandsOddUncovered
+import Langlands.Local.FiniteGL2Fourier
+import Langlands.Local.FiniteGL2Kirillov
+import Langlands.Local.FiniteGL2Cuspidal
 
 /-!
 # The Langlands program in Lean
