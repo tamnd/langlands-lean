@@ -205,6 +205,7 @@ import Langlands.Local.PSZetaCoeffSpanProof
 import Langlands.Local.PSLFactorHolds
 import Langlands.Local.PSStZetaGoodProof
 import Langlands.Local.PSStGoodVectorProof
+import Langlands.Local.SupercuspidalZetaLaurentProof
 
 /-!
 # The Langlands program in Lean

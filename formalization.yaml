@@ -2980,8 +2980,8 @@ status:
       note: 'known: the existence of the rectifier Delta_xi with Delta_xi restricted to K^x equal to kappa_{L/K}, compatible with twists and inverses (Bushnell and Henniart, 34.4)'
     - name: Langlands.LocalGL2.SupercuspidalLFactor
       kind: statement
-      status: known
-      note: 'known: the Godement-Jacquet L-factor of a supercuspidal representation of GL(2) is 1 (Godement and Jacquet, LNM 260)'
+      status: proved
+      note: 'proved as supercuspidalLFactor_holds: the Godement-Jacquet L-factor of a supercuspidal representation of GL(2) is 1 (Godement and Jacquet, LNM 260)'
     - name: Langlands.LocalGL2.NonSupercuspidalLLC
       kind: statement
       status: proved
@@ -3200,8 +3200,8 @@ status:
       note: 'If all zeta integrals are Laurent polynomials in q^-s, then L(s, pi) = 1.'
     - name: Langlands.LocalGL2.SupercuspidalZetaLaurent
       kind: def
-      status: known
-      note: 'known: Godement-Jacquet LNM 260 Thm 3.3 and Prop 4.4, BH 24.2. The zeta integrals of a supercuspidal representation of GL_2(K) are Laurent polynomials in q^-s.'
+      status: proved
+      note: 'proved as supercuspidalZetaLaurent_holds: Godement-Jacquet LNM 260 Thm 3.3 and Prop 4.4, BH 24.2. The zeta integrals of a supercuspidal representation of GL_2(K) are Laurent polynomials in q^-s.'
     - name: Langlands.LocalGL2.supercuspidalLFactor_of_zetaLaurent
       kind: theorem
       status: proved-mod
@@ -3630,6 +3630,50 @@ status:
       kind: theorem
       status: proved
       note: 'NonSupercuspidalLLC for a local Artin map, with no further input'
+    - name: Langlands.LocalGL2.sczl_center
+      kind: theorem
+      status: proved
+      note: 'Schur''s lemma for the centre: each central element acts on an irreducible admissible representation of GL2(K) by a scalar'
+    - name: Langlands.LocalGL2.sczl_support
+      kind: theorem
+      status: proved
+      note: 'a coefficient of a supercuspidal representation is supported on C times the powers of the uniformizer, with C compact'
+    - name: Langlands.LocalGL2.sczl_map_mul_unipotent
+      kind: theorem
+      status: proved
+      note: 'the right multiplication by an element of N preserves the Haar measure of M2(K)'
+    - name: Langlands.LocalGL2.sczl_struct
+      kind: theorem
+      status: proved
+      note: 'the shape of a supercuspidal coefficient: the support in boxes and the bound B |c|^j'
+    - name: Langlands.LocalGL2.sczl_integrable
+      kind: theorem
+      status: proved
+      note: 'the truncated integrands are integrable for Re(s) large'
+    - name: Langlands.LocalGL2.sczl_vanish
+      kind: theorem
+      status: proved
+      note: 'the truncated integrals vanish, because the Jacquet module of a supercuspidal representation is zero'
+    - name: Langlands.LocalGL2.sczl_shell
+      kind: theorem
+      status: proved
+      note: 'on the shell ord(det x) = m the integrand is (q^-(s - 3/2))^m times the coefficient'
+    - name: Langlands.LocalGL2.supercuspidalZetaLaurent_holds
+      kind: theorem
+      status: proved
+      note: 'SupercuspidalZetaLaurent: Godement-Jacquet LNM 260 Thm 3.3 and Prop 4.4, BH 24.2'
+    - name: Langlands.LocalGL2.supercuspidalLFactor_holds
+      kind: theorem
+      status: proved
+      note: 'SupercuspidalLFactor, with no input'
+    - name: Langlands.LocalGL2.gl2OddInputs_of_four
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: GL2OddInputs from ArtinCompat, TameParametrizationGL2, GaloisTameParametrization and Rectifier'
+    - name: Langlands.localLanglandsGL2_odd_of_four
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: LocalLanglandsGL2Odd from ArtinCompat, TameParametrizationGL2, GaloisTameParametrization and Rectifier'
     - name: Langlands.Bridge.localExistence
       kind: theorem
       status: proved
