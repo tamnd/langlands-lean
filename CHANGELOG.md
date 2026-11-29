@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Prove TameInertiaProcyclic (`tameInertiaProcyclic_holds`): the tame inertia group is procyclic, by the tame characters of the finite normal extensions and the compactness of the inertia group.
 - Prove SupercuspidalZetaLaurent (`supercuspidalZetaLaurent_holds`) and with it SupercuspidalLFactor (`supercuspidalLFactor_holds`): the zeta integrals of a supercuspidal representation of GL(2) are Laurent polynomials in q^-s, by the vanishing of the Jacquet module. Reduce LocalLanglandsGL2Odd to ArtinCompat, TameParametrizationGL2, GaloisTameParametrization and Rectifier (`localLanglandsGL2_odd_of_four`).
 - Prove ArtinConjCompat (`artinConjCompat_holds`) and ArtinNormCompat for separable L (`artinNormCompat_holds`) from the finite Artin maps of the port, and reduce ArtinCompat to ArtinTransferCompat (`artinCompat_of_transfer`).
 - Prove PSStZetaGood (`psStZetaGood_holds`) with the good vector v_M - q v_(M+1), and with it PSLFactorSteinberg (`psLFactorSteinberg_holds`), NonSupercuspidalInputs (`nonSupercuspidalInputs_holds`) and NonSupercuspidalLLC for a local Artin map (`nonSupercuspidalLLC_holds`).
