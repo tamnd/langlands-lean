@@ -3267,6 +3267,26 @@ status:
       kind: theorem
       status: proved
       note: 'Level zero supercuspidals: c-Ind of the inflation of an irreducible cuspidal representation of GL_2(k_K) is irreducible and supercuspidal.'
+    - name: Langlands.FiniteGL2.cuspidalRep
+      kind: def
+      status: proved
+      note: 'The cuspidal representation of GL_2(k) of a regular character theta of l^x, for a quadratic extension l/k of finite fields, in its Kirillov model on functions k^x -> C.'
+    - name: Langlands.FiniteGL2.cuspidalRep_cuspidal
+      kind: theorem
+      status: proved
+      note: 'No nonzero vector of rho_theta is fixed by the upper unipotent group.'
+    - name: Langlands.FiniteGL2.cuspidalRep_scalar
+      kind: theorem
+      status: proved
+      note: 'The scalar matrix c acts on rho_theta by theta(c).'
+    - name: Langlands.FiniteGL2.cuspidalRep_isIrreducible
+      kind: theorem
+      status: proved
+      note: 'The representation rho_theta of GL_2(k) is irreducible.'
+    - name: Langlands.FiniteGL2.finrank_cuspidalRep
+      kind: theorem
+      status: proved
+      note: 'The representation rho_theta has dimension q - 1.'
     - name: Langlands.LocalGL2.exists_compact_coeff_cInd
       kind: theorem
       status: proved
