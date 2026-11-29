@@ -217,6 +217,7 @@ import Langlands.Local.CIndRep
 import Langlands.Local.LevelZeroTypes
 import Langlands.Local.RectifierProof
 import Langlands.Local.GaloisTameProof
+import Langlands.Local.LocalLanglandsOddUncovered
 
 /-!
 # The Langlands program in Lean

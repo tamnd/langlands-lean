@@ -3779,6 +3779,14 @@ status:
       kind: theorem
       status: proved-mod
       note: 'proved-mod: LocalLanglandsGL2Odd from ArtinCompat, TameParametrizationGL2, GaloisTameParametrization and Rectifier'
+    - name: Langlands.LocalGL2.tameTypeInputs_of_uncovered
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: UncoveredParametrization. The other four fields of TameTypeInputs are proved.'
+    - name: Langlands.localLanglandsGL2_odd_of_uncovered
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: LocalLanglandsGL2Odd from UncoveredParametrization alone, since ArtinCompat, GaloisTameParametrization, Rectifier and the other type inputs are proved'
     - name: Langlands.Bridge.localExistence
       kind: theorem
       status: proved
