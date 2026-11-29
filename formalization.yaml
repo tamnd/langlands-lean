@@ -3214,6 +3214,26 @@ status:
       kind: theorem
       status: proved
       note: 'For GL_2(K): if the intertwining of a finite-dimensional irreducible Lambda is J, then c-Ind_J^G Lambda is irreducible and supercuspidal.'
+    - name: Langlands.cIndRepLift
+      kind: def
+      status: proved
+      note: 'The Frobenius map f -> sum over J\G of pi(x)^-1 T(f(x)) from c-Ind_J^G Lambda to pi, for a J-map T.'
+    - name: Langlands.cIndRep_iso_of_hom
+      kind: theorem
+      status: proved
+      note: 'Frobenius reciprocity: if c-Ind_J^G Lambda and pi are irreducible and there is a nonzero J-map Lambda -> pi, they are isomorphic.'
+    - name: Langlands.IntertwinesRep.mul_mul
+      kind: theorem
+      status: proved
+      note: 'Intertwining of a representation only depends on the double coset J g J.'
+    - name: Langlands.LocalGL2.mem_of_intertwinesRep_levelZero
+      kind: theorem
+      status: proved
+      note: 'If J contains GL_2(O) and the centre, and Lambda is trivial on n(p) with no nonzero n(O)-fixed vector, then the intertwining of Lambda is J.'
+    - name: Langlands.LocalGL2.isIrreducible_isSupercuspidal_cIndRep_levelZero
+      kind: theorem
+      status: proved
+      note: 'Level zero types: c-Ind from K^x GL_2(O) of such a finite-dimensional irreducible Lambda is irreducible and supercuspidal.'
     - name: Langlands.LocalGL2.exists_compact_coeff_cInd
       kind: theorem
       status: proved
