@@ -214,6 +214,7 @@ import Langlands.Local.ArtinTransferProof
 import Langlands.Local.OpenIndexTwoProof
 import Langlands.Local.CompactCoeffProof
 import Langlands.Local.CIndRep
+import Langlands.Local.LevelZeroTypes
 import Langlands.Local.RectifierProof
 import Langlands.Local.GaloisTameProof
 
