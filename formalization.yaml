@@ -3210,7 +3210,7 @@ status:
     - name: Langlands.exists_finset_of_finiteDimensional_cIndRep
       kind: theorem
       status: proved
-      note: 'If the K'-fixed vectors of c-Ind_J^G Lambda are finite-dimensional, only finitely many double cosets J h K' carry a nonzero fixed vector.'
+      note: 'If the K''-fixed vectors of c-Ind_J^G Lambda are finite-dimensional, only finitely many double cosets J h K'' carry a nonzero fixed vector.'
     - name: Langlands.isSupercuspidal_cIndRep_of_isAdmissible
       kind: theorem
       status: proved
