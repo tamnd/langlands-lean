@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Reduce PSLFactorSteinberg to PSZetaCoeffSpan, PSZetaRealize and PSStZetaGood (`psLFactorSteinberg_of`).
+
 ## v0.5.3 (2026-11-29)
 
 ### Added
