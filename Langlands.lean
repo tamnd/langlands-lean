@@ -211,6 +211,7 @@ import Langlands.Local.SupercuspidalZetaLaurentProof
 import Langlands.Local.ArtinCompatProof
 import Langlands.Local.OpenIndexTwoProof
 import Langlands.Local.CompactCoeffProof
+import Langlands.Local.CIndRep
 import Langlands.Local.RectifierProof
 
 /-!

@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Add compact induction of finite-dimensional representations (`SmoothRep.cIndRep`) and prove the irreducibility criterion (`isIrreducible_cIndRep`, BH 11.4) and the supercuspidality of admissible compact inductions (`isSupercuspidal_cIndRep_of_isAdmissible`). For GL(2), a finite-dimensional irreducible type with intertwining J induces an irreducible supercuspidal representation (`LocalGL2.isIrreducible_isSupercuspidal_cIndRep`).
 - Prove WildArtinUnits (`wildArtinUnits_holds`): the local Artin map sends the image of W_L meet P_K onto the principal units U1_L, by the pro-p property of the wild inertia group, the tame characters and Hensel's lemma.
 - Prove TameInertiaProcyclic (`tameInertiaProcyclic_holds`): the tame inertia group is procyclic, by the tame characters of the finite normal extensions and the compactness of the inertia group.
 - Prove that each irreducible smooth representation of GL(2) is admissible (`SmoothRep.isAdmissible_of_isIrreducible`, Jacquet), and with it CompactCoeffAdmissible (`compactCoeffAdmissible_holds`). The proof uses the Schur lemma in countable dimension, an embedding in a principal series when the Jacquet module is not zero, and the compactly supported coefficients when it is zero.
