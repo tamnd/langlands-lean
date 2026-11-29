@@ -3295,6 +3295,22 @@ status:
       kind: theorem
       status: proved
       note: 'The character of rho_theta at the elliptic element of l^x is -(theta + theta o sigma).'
+    - name: Langlands.LocalGL2.ker_redGL
+      kind: theorem
+      status: proved
+      note: 'The kernel of the reduction GL_2(O_K) -> GL_2(k_K) is the principal congruence subgroup K_1.'
+    - name: Langlands.LocalGL2.levelZeroFixedRep
+      kind: def
+      status: proved
+      note: 'The representation of GL_2(k_K) on the K_1-fixed vectors of a smooth representation of GL_2(K).'
+    - name: Langlands.LocalGL2.finiteDimensional_levelZeroFixed
+      kind: theorem
+      status: proved
+      note: 'For admissible pi the space of K_1-fixed vectors has finite dimension.'
+    - name: Langlands.LocalGL2.cIndRep_levelZeroRep_iso
+      kind: theorem
+      status: proved
+      note: 'Frobenius reciprocity at level zero: an irreducible pi with a nonzero GL_2(O_K)-map from an irreducible cuspidal sigma of GL_2(k_K) is c-Ind of levelZeroRep.'
     - name: Langlands.FiniteGL2.cuspidalRep_twist
       kind: theorem
       status: proved
