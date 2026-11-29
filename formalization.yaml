@@ -2984,8 +2984,8 @@ status:
       note: 'known: the Godement-Jacquet L-factor of a supercuspidal representation of GL(2) is 1 (Godement and Jacquet, LNM 260)'
     - name: Langlands.LocalGL2.NonSupercuspidalLLC
       kind: statement
-      status: known
-      note: 'known: the correspondence for the non-supercuspidal representations of GL(2) (Jacquet and Langlands, LNM 114; Bushnell and Henniart, Chapter 2 and 33). This input is coarse and is to be reduced'
+      status: proved
+      note: 'proved as nonSupercuspidalLLC_holds for a local Artin map: the correspondence for the non-supercuspidal representations of GL(2) (Jacquet and Langlands, LNM 114; Bushnell and Henniart, Chapter 2 and 33).'
     - name: Langlands.LocalGL2.GL2OddInputs
       kind: definition
       status: proved
@@ -3036,36 +3036,36 @@ status:
       note: 'Twisting a subrepresentation of a principal series.'
     - name: Langlands.LocalGL2.PSSubExists
       kind: def
-      status: known
-      note: 'known: BH Ch. 2 section 9, Jacquet-Langlands LNM 114 section 3. Each Ind(chi1, chi2) has an irreducible subrepresentation.'
+      status: proved
+      note: 'proved as nonSupercuspidalInputs_holds.subExists: BH Ch. 2 section 9, Jacquet-Langlands LNM 114 section 3. Each Ind(chi1, chi2) has an irreducible subrepresentation.'
     - name: Langlands.LocalGL2.PSSubUnique
       kind: def
-      status: known
-      note: 'known: BH Ch. 2 section 9. The irreducible subrepresentation of Ind(chi1, chi2) is unique.'
+      status: proved
+      note: 'proved as nonSupercuspidalInputs_holds.subUnique: BH Ch. 2 section 9. The irreducible subrepresentation of Ind(chi1, chi2) is unique.'
     - name: Langlands.LocalGL2.PSSubRigid
       kind: def
-      status: known
-      note: 'known: BH Ch. 2 section 9. The pair (chi1, chi2) is fixed by the subrepresentation, up to the swap outside the Steinberg case.'
+      status: proved
+      note: 'proved as nonSupercuspidalInputs_holds.subRigid: BH Ch. 2 section 9. The pair (chi1, chi2) is fixed by the subrepresentation, up to the swap outside the Steinberg case.'
     - name: Langlands.LocalGL2.PSSubSwap
       kind: def
-      status: known
-      note: 'known: BH Ch. 2 section 9. Outside the Steinberg case, Ind(chi1, chi2) and Ind(chi2, chi1) have the same subrepresentation.'
+      status: proved
+      note: 'proved as nonSupercuspidalInputs_holds.subSwap: BH Ch. 2 section 9. Outside the Steinberg case, Ind(chi1, chi2) and Ind(chi2, chi1) have the same subrepresentation.'
     - name: Langlands.LocalGL2.NonSupercuspidalExhaustion
       kind: def
-      status: known
-      note: 'known: BH Ch. 2 sections 9 and 10. Each irreducible representation that is not supercuspidal is a subrepresentation of a principal series.'
+      status: proved
+      note: 'proved as nonSupercuspidalInputs_holds.exhaustion: BH Ch. 2 sections 9 and 10. Each irreducible representation that is not supercuspidal is a subrepresentation of a principal series.'
     - name: Langlands.LocalGL2.PSSubNotSupercuspidal
       kind: def
-      status: known
-      note: 'known: BH Ch. 2 sections 9 and 10. A subrepresentation of a principal series is not supercuspidal.'
+      status: proved
+      note: 'proved as nonSupercuspidalInputs_holds.notSupercuspidal: BH Ch. 2 sections 9 and 10. A subrepresentation of a principal series is not supercuspidal.'
     - name: Langlands.LocalGL2.PSSubContragredient
       kind: def
-      status: known
-      note: 'known: BH Ch. 2 section 9. The contragredient of the subrepresentation of Ind(chi1, chi2) is the subrepresentation of Ind(chi2^-1, chi1^-1).'
+      status: proved
+      note: 'proved as nonSupercuspidalInputs_holds.contragredient: BH Ch. 2 section 9. The contragredient of the subrepresentation of Ind(chi1, chi2) is the subrepresentation of Ind(chi2^-1, chi1^-1).'
     - name: Langlands.LocalGL2.PSSubLFactor
       kind: def
-      status: known
-      note: 'known: BH section 26, Godement-Jacquet LNM 260 Thm 3.3. The Godement-Jacquet L-factor of a subrepresentation of a principal series.'
+      status: proved
+      note: 'proved as nonSupercuspidalInputs_holds.lFactor: BH section 26, Godement-Jacquet LNM 260 Thm 3.3. The Godement-Jacquet L-factor of a subrepresentation of a principal series.'
     - name: Langlands.LocalGL2.nsEquiv
       kind: def
       status: proved
@@ -3248,8 +3248,8 @@ status:
       note: 'proved as psLFactorDetChar_holds: BH section 26, Godement-Jacquet LNM 260. The L-factor of a character composed with det.'
     - name: Langlands.LocalGL2.PSLFactorSteinberg
       kind: def
-      status: known
-      note: 'known: BH section 26, Godement-Jacquet LNM 260. The L-factor of a twist of the Steinberg representation.'
+      status: proved
+      note: 'proved as psLFactorSteinberg_holds: BH section 26, Godement-Jacquet LNM 260. The L-factor of a twist of the Steinberg representation.'
     - name: Langlands.LocalGL2.nonSupercuspidalInputs_of_psInputProps
       kind: theorem
       status: proved-mod
@@ -3500,8 +3500,8 @@ status:
       note: 'test function and Steinberg vector whose zeta integral is a nonzero constant times L(s, chi_1)'
     - name: Langlands.LocalGL2.PSStZetaGood
       kind: def
-      status: open
-      note: 'open: BH section 26. In the unramified case, functions of the Steinberg subspace do not pick up the pole of L(s, chi_2).'
+      status: proved
+      note: 'proved as psStZetaGood_holds: BH section 26. In the unramified case, functions of the Steinberg subspace do not pick up the pole of L(s, chi_2).'
     - name: Langlands.LocalGL2.psst_good
       kind: theorem
       status: proved-mod
@@ -3566,6 +3566,70 @@ status:
       kind: theorem
       status: proved-mod
       note: 'proved-mod: PSStZetaGood'
+    - name: Langlands.LocalGL2.pssg_zeta_right
+      kind: theorem
+      status: proved
+      note: 'right translation of the GJ integral against psiMat by g in GL2(K)'
+    - name: Langlands.LocalGL2.pssg_integrable_mat
+      kind: theorem
+      status: proved
+      note: 'integrability of Phi times psiMat f s on M2(K) for Re(s) > psiBound'
+    - name: Langlands.LocalGL2.pssg_goodSub_stable
+      kind: theorem
+      status: proved
+      note: 'the subspace of vectors whose integrals are good for L(s, chi_1) is GL2(K)-stable'
+    - name: Langlands.LocalGL2.pssg_le_goodSub
+      kind: theorem
+      status: proved
+      note: 'a nonzero good vector gives W_0 inside the good subspace (normSteinbergSub_le_of_ne_bot)'
+    - name: Langlands.LocalGL2.pssg_good_tate
+      kind: theorem
+      status: proved
+      note: 'for int phi = 0, T_N(s, chi_2) Z(phi, chi_1, s) is good for L(s, chi_1): the zero of Z at the pole of L(s, chi_2)'
+    - name: Langlands.LocalGL2.PSStGoodVector
+      kind: def
+      status: proved
+      note: 'proved as psStGoodVector_holds: BH section 26, JL section 3. The vector v_M - q v_(M+1) is good for L(s, chi_1).'
+    - name: Langlands.LocalGL2.psStZetaGood_of_goodVector
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: PSStGoodVector'
+    - name: Langlands.LocalGL2.pssv_good_rhs
+      kind: theorem
+      status: proved
+      note: 'the integral of G against chi_2(a)|a|^(s-1) chi_1(d)|d|^(s-1) is good for L(s, chi_1) if the integral of G(0, b, t, d) is zero'
+    - name: Langlands.LocalGL2.pssv_vec_lower
+      kind: theorem
+      status: proved
+      note: 'pszVec of level varpi^M is the indicator of varpi^(M+1) O_K on the lower unipotent matrices'
+    - name: Langlands.LocalGL2.pssv_vec_w
+      kind: theorem
+      status: proved
+      note: 'pszVec of level varpi^M vanishes at n^-(t) w for t in varpi O_K'
+    - name: Langlands.LocalGL2.pssv_integral_zero
+      kind: theorem
+      status: proved
+      note: 'for f = v_M - q v_(M+1) the integral of psiSub 0 F f at a = 0 is zero'
+    - name: Langlands.LocalGL2.psStGoodVector_holds
+      kind: theorem
+      status: proved
+      note: 'PSStGoodVector: BH section 26, JL section 3'
+    - name: Langlands.LocalGL2.psStZetaGood_holds
+      kind: theorem
+      status: proved
+      note: 'PSStZetaGood: BH section 26'
+    - name: Langlands.LocalGL2.psLFactorSteinberg_holds
+      kind: theorem
+      status: proved
+      note: 'PSLFactorSteinberg: BH section 26'
+    - name: Langlands.LocalGL2.nonSupercuspidalInputs_holds
+      kind: theorem
+      status: proved
+      note: 'NonSupercuspidalInputs with no input'
+    - name: Langlands.LocalGL2.nonSupercuspidalLLC_holds
+      kind: theorem
+      status: proved
+      note: 'NonSupercuspidalLLC for a local Artin map, with no further input'
     - name: Langlands.Bridge.localExistence
       kind: theorem
       status: proved

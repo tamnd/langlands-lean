@@ -203,6 +203,8 @@ import Langlands.Local.PSLFactorSteinbergProof
 import Langlands.Local.PSZetaRealizeProof
 import Langlands.Local.PSZetaCoeffSpanProof
 import Langlands.Local.PSLFactorHolds
+import Langlands.Local.PSStZetaGoodProof
+import Langlands.Local.PSStGoodVectorProof
 
 /-!
 # The Langlands program in Lean
