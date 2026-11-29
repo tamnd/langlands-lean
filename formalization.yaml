@@ -3494,6 +3494,26 @@ status:
       kind: theorem
       status: proved-mod
       note: 'proved-mod: PSZetaCoeffSpan and PSZetaRealize'
+    - name: Langlands.LocalGL2.psst_exists_test
+      kind: theorem
+      status: proved
+      note: 'test function and Steinberg vector whose zeta integral is a nonzero constant times L(s, chi_1)'
+    - name: Langlands.LocalGL2.PSStZetaGood
+      kind: def
+      status: open
+      note: 'open: BH section 26. In the unramified case, functions of the Steinberg subspace do not pick up the pole of L(s, chi_2).'
+    - name: Langlands.LocalGL2.psst_good
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: PSStZetaGood (the ramified case is proved directly)'
+    - name: Langlands.LocalGL2.psst_isGJLFactor
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: PSZetaCoeffSpan, PSZetaRealize and PSStZetaGood'
+    - name: Langlands.LocalGL2.psLFactorSteinberg_of
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: PSZetaCoeffSpan, PSZetaRealize and PSStZetaGood'
     - name: Langlands.Bridge.localExistence
       kind: theorem
       status: proved
