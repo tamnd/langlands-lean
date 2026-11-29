@@ -3482,6 +3482,10 @@ status:
       kind: theorem
       status: proved
       note: 'Proves WildInertiaProP: the wild inertia subgroup is pro-p'
+    - name: Langlands.LocalGL2.tameInertiaProcyclic_holds
+      kind: theorem
+      status: proved
+      note: 'Proves TameInertiaProcyclic: the tame characters w(pi)/pi mod m_E, the Chinese remainder theorem and two compactness arguments on I_K'
     - name: Langlands.LocalGL2.galoisTameParametrization_of_remainingInputs
       kind: theorem
       status: proved-mod
