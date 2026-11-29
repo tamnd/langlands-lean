@@ -3186,6 +3186,34 @@ status:
       kind: theorem
       status: proved
       note: 'An admissible c-Ind_J Lambda of GL_2(K) is supercuspidal.'
+    - name: Langlands.SmoothRep.cIndRep
+      kind: def
+      status: proved
+      note: 'Compact induction c-Ind_J^G Lambda of a representation Lambda of an open subgroup J on a vector space W.'
+    - name: Langlands.span_translate_cIndRepBasic
+      kind: theorem
+      status: proved
+      note: 'The G-translates of the basic vectors span c-Ind_J^G Lambda.'
+    - name: Langlands.eq_smul_one_of_isIrreducible
+      kind: theorem
+      status: proved
+      note: 'The Schur lemma: an endomorphism of a finite-dimensional irreducible representation that commutes with Lambda is a scalar.'
+    - name: Langlands.isIrreducible_cIndRep
+      kind: theorem
+      status: proved
+      note: 'BH 11.4: if J is open and compact modulo the centre, Lambda is finite-dimensional and irreducible, and the intertwining of Lambda is J, then c-Ind_J^G Lambda is irreducible.'
+    - name: Langlands.exists_finset_of_finiteDimensional_cIndRep
+      kind: theorem
+      status: proved
+      note: 'If the K'-fixed vectors of c-Ind_J^G Lambda are finite-dimensional, only finitely many double cosets J h K' carry a nonzero fixed vector.'
+    - name: Langlands.isSupercuspidal_cIndRep_of_isAdmissible
+      kind: theorem
+      status: proved
+      note: 'An admissible c-Ind_J^G Lambda with J compact modulo the centre is supercuspidal.'
+    - name: Langlands.LocalGL2.isIrreducible_isSupercuspidal_cIndRep
+      kind: theorem
+      status: proved
+      note: 'For GL_2(K): if the intertwining of a finite-dimensional irreducible Lambda is J, then c-Ind_J^G Lambda is irreducible and supercuspidal.'
     - name: Langlands.LocalGL2.exists_compact_coeff_cInd
       kind: theorem
       status: proved
