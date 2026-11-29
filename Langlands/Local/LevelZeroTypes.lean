@@ -31,7 +31,6 @@ For level zero, write $g = k_1 \, \mathrm{diag}(a, d) \, k_2$ by the Cartan deco
 
 ## Still open
 
-* The inflation of a cuspidal representation of $GL_2(k_K)$ to $J_0$, and the check that it satisfies the hypotheses of `Langlands.LocalGL2.isIrreducible_isSupercuspidal_cIndRep_levelZero`.
 * The converse direction of Frobenius reciprocity, and the use of it for exhaustion (Bushnell and Henniart, 15.5 and 15.8).
 
 ## References

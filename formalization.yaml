@@ -3239,6 +3239,34 @@ status:
       kind: theorem
       status: proved
       note: 'Level zero types: c-Ind from K^x GL_2(O) of such a finite-dimensional irreducible Lambda is irreducible and supercuspidal.'
+    - name: Langlands.centralExt
+      kind: def
+      status: proved
+      note: 'The extension iota(z) k -> omega(z) sigma(k) of a representation sigma of H to iota(Z_0) H, for iota with central image.'
+    - name: Langlands.isIrreducible_centralExt
+      kind: theorem
+      status: proved
+      note: 'The extension of an irreducible representation by a central character is irreducible.'
+    - name: Langlands.LocalGL2.redGL
+      kind: def
+      status: proved
+      note: 'Reduction modulo p_K, the homomorphism GL_2(O_K) -> GL_2(k_K).'
+    - name: Langlands.LocalGL2.redGL_surjective
+      kind: theorem
+      status: proved
+      note: 'The reduction GL_2(O_K) -> GL_2(k_K) is surjective.'
+    - name: Langlands.LocalGL2.redGL_eq_one_of_mem_congruence
+      kind: theorem
+      status: proved
+      note: 'The reduction is trivial on the principal congruence subgroup.'
+    - name: Langlands.LocalGL2.levelZeroRep
+      kind: def
+      status: proved
+      note: 'The inflation of a representation of GL_2(k_K) to K^x GL_2(O_K), with a compatible central character.'
+    - name: Langlands.LocalGL2.isIrreducible_isSupercuspidal_cIndRep_levelZeroRep
+      kind: theorem
+      status: proved
+      note: 'Level zero supercuspidals: c-Ind of the inflation of an irreducible cuspidal representation of GL_2(k_K) is irreducible and supercuspidal.'
     - name: Langlands.LocalGL2.exists_compact_coeff_cInd
       kind: theorem
       status: proved
