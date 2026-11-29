@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Langlands.Local.GL2Reduction
 import Langlands.Local.TameGalois
+import Langlands.Local.WeilGroupOpen
 import Langlands.Reciprocity.Exists
 import Langlands.Reciprocity.Unique
 import Langlands.Ported.NYLL.ClassFieldTheory.LocalClassFieldTheory.Finite.LocalReciprocity.FixedFieldIntrinsicReciprocity.NormRestriction
@@ -17,7 +18,8 @@ This file proves `ArtinNormCompat F L` for a finite separable extension `L` of `
 finite Artin maps of the port. For the norm this is the norm restriction theorem on the compositum
 `LM` of `L` with a finite abelian extension `M` of `F`. For the conjugation this is the semilinear
 naturality theorem for the isomorphism `g(N) ≅ N` given by `s ∈ W_F`. With them `ArtinCompat`
-reduces to `ArtinTransferCompat` (`artinCompat_of_transfer`).
+reduces to `ArtinTransferCompat` (`artinCompat_of_transfer`), and
+`GaloisTameParametrization` to three inputs (`galoisTameParametrization_of_three`).
 -/
 
 open LocalClassFieldTheory LocalFieldTheory
@@ -399,6 +401,15 @@ theorem artinCompat_of_transfer (K : Type u) [Field K] [ValuativeRel K] [Topolog
       [Algebra.IsSeparable K L], ArtinTransferCompat K L) :
     ArtinCompat K :=
   fun L _ _ => ⟨artinConjCompat_holds K L, artinNormCompat_holds K L, h L⟩
+
+/-- `GaloisTameParametrization` reduces to the three inputs of
+`Langlands.LocalGL2.GaloisTameRemainingInputs` other than the conjugation compatibility. -/
+theorem galoisTameParametrization_of_three (K : Type u) [Field K] [ValuativeRel K]
+    [TopologicalSpace K] [IsNonarchimedeanLocalField K] (tame : TameInertiaProcyclic K)
+    (indexTwo : OpenIndexTwoQuad K) (wildArtin : WildArtinUnits K) :
+    GaloisTameParametrization K :=
+  galoisTameParametrization_of_remainingInputs
+    ⟨fun L _ _ => artinConjCompat_holds K L, tame, indexTwo, wildArtin⟩
 
 end Main
 

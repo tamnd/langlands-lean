@@ -2674,6 +2674,10 @@ status:
       kind: theorem
       status: proved
       note: 'ArtinCompat reduces to ArtinTransferCompat for the quadratic separable extensions'
+    - name: Langlands.LocalGL2.galoisTameParametrization_of_three
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: TameInertiaProcyclic, OpenIndexTwoQuad, WildArtinUnits (ArtinConjCompat is now proved)'
     - name: Langlands.LocalGL2.ArtinTransferCompat
       kind: statement
       status: known
