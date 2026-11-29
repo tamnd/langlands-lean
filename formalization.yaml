@@ -3510,6 +3510,10 @@ status:
       kind: theorem
       status: proved
       note: 'Proves OpenIndexTwoQuad (Tate, Number theoretic background, 1.4)'
+    - name: Langlands.LocalGL2.wildArtinUnits_holds
+      kind: theorem
+      status: proved
+      note: 'Proves WildArtinUnits: the pro-p property of P_K for one inclusion; for the other, Hensel roots in U1_L and the elements c^-1 i c i^-N of P_K, with c a Frobenius of L'
     - name: Langlands.LocalGL2.galoisTameParametrization_of_remainingInputs
       kind: theorem
       status: proved-mod

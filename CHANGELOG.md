@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Prove WildArtinUnits (`wildArtinUnits_holds`): the local Artin map sends the image of W_L meet P_K onto the principal units U1_L, by the pro-p property of the wild inertia group, the tame characters and Hensel's lemma.
 - Prove TameInertiaProcyclic (`tameInertiaProcyclic_holds`): the tame inertia group is procyclic, by the tame characters of the finite normal extensions and the compactness of the inertia group.
 - Prove that each irreducible smooth representation of GL(2) is admissible (`SmoothRep.isAdmissible_of_isIrreducible`, Jacquet), and with it CompactCoeffAdmissible (`compactCoeffAdmissible_holds`). The proof uses the Schur lemma in countable dimension, an embedding in a principal series when the Jacquet module is not zero, and the compactly supported coefficients when it is zero.
 - Prove SupercuspidalZetaLaurent (`supercuspidalZetaLaurent_holds`) and with it SupercuspidalLFactor (`supercuspidalLFactor_holds`): the zeta integrals of a supercuspidal representation of GL(2) are Laurent polynomials in q^-s, by the vanishing of the Jacquet module. Reduce LocalLanglandsGL2Odd to ArtinCompat, TameParametrizationGL2, GaloisTameParametrization and Rectifier (`localLanglandsGL2_odd_of_four`).
