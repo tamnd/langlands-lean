@@ -2656,12 +2656,28 @@ status:
       note: 'Frobenius reciprocity for the induced Weil-Deligne representation'
     - name: Langlands.LocalGL2.ArtinConjCompat
       kind: statement
-      status: known
-      note: 'known: the local Artin map of L is compatible with conjugation by W_F (Serre, Local fields, Ch. XI §3)'
+      status: proved
+      note: 'proved as artinConjCompat_holds: the local Artin map of L is compatible with conjugation by W_F (Serre, Local fields, Ch. XI §3)'
     - name: Langlands.LocalGL2.ArtinNormCompat
       kind: statement
-      status: known
-      note: 'known: the inclusion W_L into W_F corresponds to the norm N_{L/F} (Serre, Local fields, Ch. XI §3)'
+      status: proved
+      note: 'proved as artinNormCompat_holds for separable L: the inclusion W_L into W_F corresponds to the norm N_{L/F} (Serre, Local fields, Ch. XI §3)'
+    - name: Langlands.LocalGL2.artinConjCompat_holds
+      kind: theorem
+      status: proved
+      note: 'ArtinConjCompat: semilinear naturality of the finite Artin maps and uniqueness of the local Artin map'
+    - name: Langlands.LocalGL2.artinNormCompat_holds
+      kind: theorem
+      status: proved
+      note: 'ArtinNormCompat for separable L: norm restriction of the finite Artin maps on the compositum LM'
+    - name: Langlands.LocalGL2.artinCompat_of_transfer
+      kind: theorem
+      status: proved
+      note: 'ArtinCompat reduces to ArtinTransferCompat for the quadratic separable extensions'
+    - name: Langlands.LocalGL2.galoisTameParametrization_of_three
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: TameInertiaProcyclic, OpenIndexTwoQuad, WildArtinUnits (ArtinConjCompat is now proved)'
     - name: Langlands.LocalGL2.ArtinTransferCompat
       kind: statement
       status: known
