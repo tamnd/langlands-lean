@@ -3472,8 +3472,8 @@ status:
       note: 'open: each GJ zeta integral of the principal series is a finite sum of integrals against psiMat'
     - name: Langlands.LocalGL2.PSZetaRealize
       kind: def
-      status: open
-      note: 'open: each integral against psiMat is a GJ zeta integral of the principal series'
+      status: proved
+      note: 'proved as psZetaRealize_holds: each integral against psiMat is a GJ zeta integral of the principal series'
     - name: Langlands.LocalGL2.PSZetaGenerates
       kind: def
       status: proved
@@ -3514,6 +3514,30 @@ status:
       kind: theorem
       status: proved-mod
       note: 'proved-mod: PSZetaCoeffSpan, PSZetaRealize and PSStZetaGood'
+    - name: Langlands.LocalGL2.prz_map_left
+      kind: theorem
+      status: proved
+      note: 'left multiplication by an element of GL2(O_K) preserves the Haar measure of M2(K)'
+    - name: Langlands.LocalGL2.prz_integrable
+      kind: theorem
+      status: proved
+      note: 'the integrand of the principal series zeta integral is integrable for Re(s) large'
+    - name: Langlands.LocalGL2.prz_exists_subgroup
+      kind: theorem
+      status: proved
+      note: 'an open compact subgroup of GL2(O_K) fixes a Schwartz-Bruhat function under left translation'
+    - name: Langlands.LocalGL2.prz_mean_mem
+      kind: theorem
+      status: proved
+      note: 'the mean over an open compact subgroup is a smooth linear form'
+    - name: Langlands.LocalGL2.prz_gjZeta_eq
+      kind: theorem
+      status: proved
+      note: 'the zeta integral against the mean form is the integral against psiMat'
+    - name: Langlands.LocalGL2.psZetaRealize_holds
+      kind: theorem
+      status: proved
+      note: 'PSZetaRealize: GJ LNM 260 section 3'
     - name: Langlands.Bridge.localExistence
       kind: theorem
       status: proved

@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Prove PSZetaRealize (`psZetaRealize_holds`).
 - Reduce PSLFactorSteinberg to PSZetaCoeffSpan, PSZetaRealize and PSStZetaGood (`psLFactorSteinberg_of`).
 
 ## v0.5.3 (2026-11-29)
