@@ -7,6 +7,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Added
 
 - Prove WildArtinUnits (`wildArtinUnits_holds`): the local Artin map sends the image of W_L meet P_K onto the principal units U1_L, by the pro-p property of the wild inertia group, the tame characters and Hensel's lemma.
+- Prove the transfer compatibility of the finite local Artin maps (`TransferFinite.transfer_localArtin`): for `K ⊆ K' ⊆ L'` with `L'/K` Galois and `L'/K'` abelian, the transfer `Gal(L'/K) → Gal(L'/K')^ab` sends `art_K(a)` to `art_K'(a)`. This is the finite Galois form of ArtinTransferCompat.
 - Prove TameInertiaProcyclic (`tameInertiaProcyclic_holds`): the tame inertia group is procyclic, by the tame characters of the finite normal extensions and the compactness of the inertia group.
 - Prove that each irreducible smooth representation of GL(2) is admissible (`SmoothRep.isAdmissible_of_isIrreducible`, Jacquet), and with it CompactCoeffAdmissible (`compactCoeffAdmissible_holds`). The proof uses the Schur lemma in countable dimension, an embedding in a principal series when the Jacquet module is not zero, and the compactly supported coefficients when it is zero.
 - Prove Rectifier for odd residue characteristic (`rectifier_holds`): the rectifier is i^(ord N) on unramified pairs and a character R_L or its inverse, chosen by a well-order on xi / xi o sigma, on ramified pairs.

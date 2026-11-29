@@ -209,6 +209,7 @@ import Langlands.Local.PSStZetaGoodProof
 import Langlands.Local.PSStGoodVectorProof
 import Langlands.Local.SupercuspidalZetaLaurentProof
 import Langlands.Local.ArtinCompatProof
+import Langlands.Local.ArtinTransferFinite
 import Langlands.Local.OpenIndexTwoProof
 import Langlands.Local.CompactCoeffProof
 import Langlands.Local.RectifierProof

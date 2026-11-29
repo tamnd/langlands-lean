@@ -2678,6 +2678,10 @@ status:
       kind: theorem
       status: proved-mod
       note: 'proved-mod: TameInertiaProcyclic, OpenIndexTwoQuad, WildArtinUnits (ArtinConjCompat is now proved)'
+    - name: Langlands.LocalGL2.TransferFinite.transfer_localArtin
+      kind: theorem
+      status: proved
+      note: 'For K in K'' in L'' with L''/K Galois and L''/K'' abelian, the transfer Gal(L''/K) to Gal(L''/K'')^ab sends art_K(a) to art_K''(a)'
     - name: Langlands.LocalGL2.ArtinTransferCompat
       kind: statement
       status: known
