@@ -209,6 +209,7 @@ import Langlands.Local.PSStGoodVectorProof
 import Langlands.Local.SupercuspidalZetaLaurentProof
 import Langlands.Local.ArtinCompatProof
 import Langlands.Local.OpenIndexTwoProof
+import Langlands.Local.CompactCoeffProof
 
 /-!
 # The Langlands program in Lean
