@@ -3240,8 +3240,8 @@ status:
       note: 'proved as smoothDualExtends_holds: BH Ch. 1 section 2.10. A smooth linear form on a subrepresentation extends to a smooth linear form.'
     - name: Langlands.LocalGL2.PSLFactorIrreducible
       kind: def
-      status: known
-      note: 'known: BH section 26, Godement-Jacquet LNM 260 Thm 3.3. The L-factor of an irreducible principal series.'
+      status: proved
+      note: 'proved as psLFactorIrreducible_holds: BH section 26, Godement-Jacquet LNM 260 Thm 3.3. The L-factor of an irreducible principal series.'
     - name: Langlands.LocalGL2.PSLFactorDetChar
       kind: def
       status: proved
@@ -3468,8 +3468,8 @@ status:
       note: 'proved-mod: PSZetaCoeffSpan, PSZetaRealize and PSZetaGenerates'
     - name: Langlands.LocalGL2.PSZetaCoeffSpan
       kind: def
-      status: open
-      note: 'open: each GJ zeta integral of the principal series is a finite sum of integrals against psiMat'
+      status: proved
+      note: 'proved as psZetaCoeffSpan_holds: each GJ zeta integral of the principal series is a finite sum of integrals against psiMat'
     - name: Langlands.LocalGL2.PSZetaRealize
       kind: def
       status: proved
@@ -3538,6 +3538,34 @@ status:
       kind: theorem
       status: proved
       note: 'PSZetaRealize: GJ LNM 260 section 3'
+    - name: Langlands.LocalGL2.pzc_ext
+      kind: theorem
+      status: proved
+      note: 'a vector fixed by U is zero if it vanishes on representatives of GL2(O_K)/U (Iwasawa decomposition)'
+    - name: Langlands.LocalGL2.pzc_exists_coeff
+      kind: theorem
+      status: proved
+      note: 'a U-invariant linear form on the principal series is a finite combination of averaged evaluations'
+    - name: Langlands.LocalGL2.pzc_exists_subgroup
+      kind: theorem
+      status: proved
+      note: 'an open compact subgroup fixes both the Schwartz-Bruhat function and the smooth linear form'
+    - name: Langlands.LocalGL2.psZetaCoeffSpan_holds
+      kind: theorem
+      status: proved
+      note: 'PSZetaCoeffSpan: GJ LNM 260 section 3'
+    - name: Langlands.LocalGL2.psLFactorIrreducible_holds
+      kind: theorem
+      status: proved
+      note: 'PSLFactorIrreducible: GJ LNM 260 Thm 3.3'
+    - name: Langlands.LocalGL2.psLFactorSteinberg_of_good
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: PSStZetaGood'
+    - name: Langlands.LocalGL2.nonSupercuspidalInputs_of_stZetaGood
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: PSStZetaGood'
     - name: Langlands.Bridge.localExistence
       kind: theorem
       status: proved

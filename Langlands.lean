@@ -201,6 +201,8 @@ import Langlands.Local.WeilGroupOpen
 import Langlands.Local.PSZetaProps
 import Langlands.Local.PSLFactorSteinbergProof
 import Langlands.Local.PSZetaRealizeProof
+import Langlands.Local.PSZetaCoeffSpanProof
+import Langlands.Local.PSLFactorHolds
 
 /-!
 # The Langlands program in Lean
