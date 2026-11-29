@@ -3172,8 +3172,8 @@ status:
       note: 'The coefficient of the basic vector of c-Ind is nonzero and has support compact modulo the centre.'
     - name: Langlands.LocalGL2.CompactCoeffAdmissible
       kind: def
-      status: known
-      note: 'known: BH section 10, Jacquet, Bernstein. An irreducible smooth representation of GL_2(K) with a nonzero coefficient compactly supported modulo the centre is admissible.'
+      status: proved
+      note: 'proved as compactCoeffAdmissible_holds: BH section 10, Jacquet, Bernstein. An irreducible smooth representation of GL_2(K) with a nonzero coefficient compactly supported modulo the centre is admissible.'
     - name: Langlands.LocalGL2.isAdmissible_cInd
       kind: theorem
       status: proved-mod
@@ -3827,3 +3827,51 @@ status:
       kind: theorem
       status: proved
       note: The proof uses only that the local Artin map of L is an isomorphism of topological groups, Shapiro's lemma, and the isomorphism weilEquiv.
+    - name: Langlands.schur_of_rank_le
+      kind: theorem
+      status: proved
+      note: 'Schur''s lemma in countable dimension over C: an endomorphism of an irreducible module of countable dimension that commutes with the action is a scalar'
+    - name: Langlands.countable_quotient_of_isOpen
+      kind: theorem
+      status: proved
+      note: 'an open subgroup of a separable topological group has countable index'
+    - name: Langlands.SmoothRep.rank_le_aleph0
+      kind: theorem
+      status: proved
+      note: 'an irreducible smooth representation of a separable topological group has countable dimension'
+    - name: Langlands.LocalGL2.secondCountableTopology_GL
+      kind: theorem
+      status: proved
+      note: 'GL2(K) is second countable'
+    - name: Langlands.SmoothRep.exists_dual_char_of_fg
+      kind: theorem
+      status: proved
+      note: 'a finitely generated nonzero smooth representation of countable dimension of a commutative group has a quotient character'
+    - name: Langlands.SmoothRep.jacquetN_fg
+      kind: theorem
+      status: proved
+      note: 'the Jacquet module of an irreducible smooth representation of GL2(K) is finitely generated over the torus'
+    - name: Langlands.SmoothRep.exists_injective_principalSeriesInd_of_irreducible
+      kind: theorem
+      status: proved
+      note: 'an irreducible smooth representation of GL2(K) with nonzero Jacquet module embeds in a principal series representation (Jacquet)'
+    - name: Langlands.SmoothRep.isAdmissible_of_not_isJacquetCuspidal
+      kind: theorem
+      status: proved
+      note: 'an irreducible smooth representation of GL2(K) with nonzero Jacquet module is admissible'
+    - name: Langlands.SmoothRep.avgProj
+      kind: def
+      status: proved
+      note: 'the average over a compact subgroup, as a linear map'
+    - name: Langlands.SmoothRep.isAdmissible_of_isJacquetCuspidal
+      kind: theorem
+      status: proved
+      note: 'an irreducible smooth representation of GL2(K) with zero Jacquet module is admissible, by its compactly supported coefficients and the average over a compact open subgroup'
+    - name: Langlands.SmoothRep.isAdmissible_of_isIrreducible
+      kind: theorem
+      status: proved
+      note: 'each irreducible smooth representation of GL2(K) is admissible (Jacquet; BH 10.1 and 10.2)'
+    - name: Langlands.LocalGL2.compactCoeffAdmissible_holds
+      kind: theorem
+      status: proved
+      note: 'CompactCoeffAdmissible holds with no input'

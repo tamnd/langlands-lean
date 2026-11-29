@@ -7,6 +7,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Added
 
 - Prove TameInertiaProcyclic (`tameInertiaProcyclic_holds`): the tame inertia group is procyclic, by the tame characters of the finite normal extensions and the compactness of the inertia group.
+- Prove that each irreducible smooth representation of GL(2) is admissible (`SmoothRep.isAdmissible_of_isIrreducible`, Jacquet), and with it CompactCoeffAdmissible (`compactCoeffAdmissible_holds`). The proof uses the Schur lemma in countable dimension, an embedding in a principal series when the Jacquet module is not zero, and the compactly supported coefficients when it is zero.
 - Prove SupercuspidalZetaLaurent (`supercuspidalZetaLaurent_holds`) and with it SupercuspidalLFactor (`supercuspidalLFactor_holds`): the zeta integrals of a supercuspidal representation of GL(2) are Laurent polynomials in q^-s, by the vanishing of the Jacquet module. Reduce LocalLanglandsGL2Odd to ArtinCompat, TameParametrizationGL2, GaloisTameParametrization and Rectifier (`localLanglandsGL2_odd_of_four`).
 - Prove ArtinConjCompat (`artinConjCompat_holds`) and ArtinNormCompat for separable L (`artinNormCompat_holds`) from the finite Artin maps of the port, and reduce ArtinCompat to ArtinTransferCompat (`artinCompat_of_transfer`).
 - Prove OpenIndexTwoQuad (`openIndexTwoQuad_holds`): each open subgroup of index 2 of W_K is the Weil group of a quadratic separable extension, by the local existence theorem and the reciprocity map.
