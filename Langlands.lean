@@ -216,6 +216,8 @@ import Langlands.Local.CompactCoeffProof
 import Langlands.Local.EvenLevelGroups
 import Langlands.Local.CIndRep
 import Langlands.Local.LevelZeroTypes
+import Langlands.Local.EvenLevelHeisenberg
+import Langlands.Local.EvenLevelDegree
 import Langlands.Local.FiniteGL2Exhaustion
 import Langlands.Local.LevelZeroInflation
 import Langlands.Local.RectifierProof

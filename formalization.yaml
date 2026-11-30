@@ -3339,6 +3339,30 @@ status:
       kind: theorem
       status: proved
       note: 'A character of B that is trivial on the commutators of C extends to C.'
+    - name: Langlands.Heisenberg.exists_isHeisenbergDatum
+      kind: theorem
+      status: proved
+      note: 'A maximal isotropic subgroup for the pairing theta of the commutator gives a Heisenberg datum when the radical is B.'
+    - name: Langlands.LocalGL2.finiteIndex_hOne
+      kind: theorem
+      status: proved
+      note: 'H^1 has finite index in J^1.'
+    - name: Langlands.LocalGL2.exists_isHeisenbergDatum_jOne
+      kind: theorem
+      status: proved
+      note: 'The Heisenberg datum of J^1 over H^1 for the type character of even level.'
+    - name: Langlands.Heisenberg.IsHeisenbergDatum.finrank_indSpace
+      kind: theorem
+      status: proved
+      note: 'The Heisenberg representation has dimension [A : C].'
+    - name: Langlands.LocalGL2.pow_ringChar_mem_hOne
+      kind: theorem
+      status: proved
+      note: 'J^1 / H^1 has exponent p.'
+    - name: Langlands.LocalGL2.exists_index_hOne_eq_pow
+      kind: theorem
+      status: proved
+      note: '[J^1 : H^1] is a power of p.'
     - name: Langlands.Heisenberg.IsHeisenbergDatum.exists_eigenForm
       kind: theorem
       status: proved
