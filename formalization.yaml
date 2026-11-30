@@ -3323,6 +3323,22 @@ status:
       kind: theorem
       status: proved
       note: 'A representation whose restriction along a homomorphism is irreducible is irreducible.'
+    - name: Langlands.LocalGL2.mem_unitFilt_one_of_redUnits_eq_one
+      kind: theorem
+      status: proved
+      note: 'The kernel of the reduction U_K to k_K^x lies in U^1_K.'
+    - name: Langlands.LocalGL2.exists_isOfFinOrder_mem_zpowers
+      kind: theorem
+      status: proved
+      note: 'A homomorphism of E^x trivial on F^x U^1_E has cyclic image with a generator of finite order.'
+    - name: Langlands.LocalGL2.normal_fJOne
+      kind: theorem
+      status: proved
+      note: 'F^x J^1 is normal in J_alpha.'
+    - name: Langlands.LocalGL2.exists_cyclic_generator
+      kind: theorem
+      status: proved
+      note: 'J_alpha / F^x J^1 is cyclic of finite order, with an explicit generator.'
     - name: Langlands.CyclicExt.exists_extend
       kind: theorem
       status: proved
