@@ -223,6 +223,11 @@ import Langlands.Local.FiniteGL2Fourier
 import Langlands.Local.FiniteGL2Kirillov
 import Langlands.Local.FiniteGL2Cuspidal
 import Langlands.Local.FiniteGL2Iso
+import Langlands.Local.CIndRepTwist
+import Langlands.Local.LevelZeroChar
+import Langlands.Local.LevelZeroPairs
+import Langlands.Local.LevelZeroTwist
+import Langlands.Local.LevelZeroUncovered
 
 /-!
 # The Langlands program in Lean

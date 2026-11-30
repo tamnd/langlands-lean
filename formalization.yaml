@@ -3303,6 +3303,86 @@ status:
       kind: theorem
       status: proved
       note: 'The dual of rho_theta is isomorphic to rho of theta inverse.'
+    - name: Langlands.LocalGL2.residueChar
+      kind: def
+      status: proved
+      note: 'the character of k_E^x induced by a character of E^x trivial on U^1_E'
+    - name: Langlands.LocalGL2.residueChar_ne_comp_frob
+      kind: theorem
+      status: proved
+      note: 'for L/K unramified, the reduction of a level zero character that does not factor through the norm is regular'
+    - name: Langlands.LocalGL2.IsLevelZeroMinimal
+      kind: def
+      status: proved
+      note: 'a character of L^x trivial on U^1_L whose restriction to U^0_L does not factor through the norm'
+    - name: Langlands.LocalGL2.levelZeroPairRep
+      kind: def
+      status: proved
+      note: 'the compact induction from K^x GL_2(O_K) of the inflated cuspidal representation attached to xi (BH 19.1)'
+    - name: Langlands.LocalGL2.isIrreducible_isSupercuspidal_levelZeroPairRep
+      kind: theorem
+      status: proved
+      note: 'the level zero representation is irreducible and supercuspidal'
+    - name: Langlands.LocalGL2.hasCentralChar_levelZeroPairRep
+      kind: theorem
+      status: proved
+      note: 'the central character of the level zero representation is the restriction of xi to K^x'
+    - name: Langlands.SmoothRep.IsIrreducible.twist
+      kind: theorem
+      status: proved
+      note: 'a twist of an irreducible smooth representation by a character is irreducible'
+    - name: Langlands.SmoothRep.IsSupercuspidal.twist
+      kind: theorem
+      status: proved
+      note: 'a twist of a supercuspidal representation by a character is supercuspidal'
+    - name: Langlands.SmoothRep.cIndRep_twistRepr_iso
+      kind: theorem
+      status: proved
+      note: 'the compact induction of a twisted type is the twist of the compact induction'
+    - name: Langlands.LocalGL2.levelZeroPairRep_twistChar_iso
+      kind: theorem
+      status: proved
+      note: 'for phi trivial on U^1_K, the representation of xi (phi o N) is the twist of the representation of xi by phi o det'
+    - name: Langlands.LocalGL2.cIndRep_iso_of_iso_contragredient
+      kind: theorem
+      status: proved
+      note: 'the contragredient of an irreducible compact induction is the compact induction of the dual type'
+    - name: Langlands.LocalGL2.levelZeroPairRep_inv_iso
+      kind: theorem
+      status: proved
+      note: 'the contragredient of the level zero representation of xi is the level zero representation of xi^-1'
+    - name: Langlands.LocalGL2.levelZeroPairRep_comp_unitsMap
+      kind: theorem
+      status: proved
+      note: 'the level zero representation of xi o tau is the level zero representation of xi, for each K-automorphism tau of L'
+    - name: Langlands.LocalGL2.TamePair.IsLevelZero
+      kind: def
+      status: proved
+      note: 'L/K is unramified and a twist of xi by a smooth character of K^x is minimal of level zero'
+    - name: Langlands.LocalGL2.TamePair.levelZeroClass
+      kind: def
+      status: proved
+      note: 'the class pi_xi of a pair of level zero'
+    - name: Langlands.LocalGL2.levelZeroTwistRep_iso
+      kind: theorem
+      status: proved
+      note: 'for p odd, the representation of a pair of level zero does not depend on the choice of the twisting character'
+    - name: Langlands.LocalGL2.TamePair.levelZeroClass_eq_of_iso
+      kind: theorem
+      status: proved
+      note: 'for p odd, isomorphic pairs of level zero have the same class'
+    - name: Langlands.LocalGL2.TamePair.levelZeroClass_twist
+      kind: theorem
+      status: proved
+      note: 'for p odd, the twist rule for the pairs of level zero (BH 19.3)'
+    - name: Langlands.LocalGL2.TamePair.levelZeroClass_inv
+      kind: theorem
+      status: proved
+      note: 'for p odd, the contragredient rule for the pairs of level zero (BH 19.3)'
+    - name: Langlands.LocalGL2.uncoveredConstruction_withLevelZero
+      kind: theorem
+      status: proved
+      note: 'for p odd, UncoveredConstruction reduces to the pairs that are not covered and not of level zero'
     - name: Langlands.LocalGL2.exists_compact_coeff_cInd
       kind: theorem
       status: proved
