@@ -4239,6 +4239,46 @@ status:
       kind: theorem
       status: proved
       note: 'An element of $F$ of odd order is not a square.'
+    - name: Langlands.LocalGL2.entry_mem_of_mem_radPow_maximal'
+      kind: theorem
+      status: proved
+      note: 'An element of $\mathfrak{P}^N_{\mathfrak{M}}$ has its entries in $\mathfrak{p}^N_F$.'
+    - name: Langlands.LocalGL2.matDisc_sub_sub
+      kind: theorem
+      status: proved
+      note: 'The change of the discriminant under a change of $\beta$ by $\varepsilon$.'
+    - name: Langlands.LocalGL2.matDisc_sub_mem
+      kind: theorem
+      status: proved
+      note: 'The discriminant moves by an element of $\mathfrak{p}^{1-2n}_F$ when $\beta$ moves by an element of $\mathfrak{P}^{1-n}_{\mathfrak{M}}$.'
+    - name: Langlands.LocalGL2.matDisc_transfer
+      kind: theorem
+      status: proved
+      note: 'If $\alpha \in \mathfrak{P}^{-n}_{\mathfrak{M}}$ has a discriminant that is not a square modulo $\mathfrak{p}^{1-2n}_F$, then so has each $\beta$ with $\alpha - \beta \in \mathfrak{P}^{1-n}_{\mathfrak{M}}$.'
+    - name: Langlands.LocalGL2.corner_transfer
+      kind: theorem
+      status: proved
+      note: 'If $\alpha - \beta \in \mathfrak{P}^{-2m}_{\mathfrak{I}}$ and the corner entries of $\alpha$ have exact valuations $-m-1$ and $-m$, then so have those of $\beta$.'
+    - name: Langlands.LocalGL2.exists_pair_of_datum
+      kind: theorem
+      status: proved
+      note: 'A datum gives a pair with the same character.'
+    - name: Langlands.LocalGL2.exists_datum_of_maximal_odd
+      kind: theorem
+      status: proved
+      note: 'A representation that contains a nonsplit stratum of odd level on the maximal order is the representation of a cuspidal type datum.'
+    - name: Langlands.LocalGL2.exists_datum_of_iwahori
+      kind: theorem
+      status: proved
+      note: 'A representation that contains a ramified stratum on the Iwahori order is the representation of a cuspidal type datum.'
+    - name: Langlands.LocalGL2.iso_twist_inv_of_iso
+      kind: theorem
+      status: proved
+      note: 'A representation is isomorphic to the twist back of its twist.'
+    - name: Langlands.LocalGL2.exists_datum_of_twist
+      kind: theorem
+      status: proved
+      note: 'If a twist of $\pi$ by $\chi \circ \det$ is the representation of a datum, then so is $\pi$.'
     - name: Langlands.LocalGL2.exists_adapted_of_iwahori
       kind: theorem
       status: proved
