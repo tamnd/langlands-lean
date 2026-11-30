@@ -4087,6 +4087,82 @@ status:
       kind: theorem
       status: proved
       note: 'Membership in `eigenSub`.'
+    - name: Langlands.charLineRep
+      kind: def
+      status: proved
+      note: 'The representation of $J$ on the line $\mathbb{C}$ given by a character $\Lambda$.'
+    - name: Langlands.charLineRep_apply
+      kind: theorem
+      status: proved
+      note: 'The action of `charLineRep` is multiplication by $\Lambda(j)$.'
+    - name: Langlands.ker_charLineRep
+      kind: theorem
+      status: proved
+      note: 'The kernel of `charLineRep` is the kernel of $\Lambda$.'
+    - name: Langlands.up_mem_cIndRepSpace
+      kind: theorem
+      status: proved
+      note: 'A function of $c\text{-}\mathrm{Ind}_J^G \Lambda$, lifted to the line `ULift ℂ`, lies in the induced representation of `charLineRep`.'
+    - name: Langlands.down_mem_cIndSpace
+      kind: theorem
+      status: proved
+      note: 'A function of the induced representation of `charLineRep`, pushed down to $\mathbb{C}$, lies in $c\text{-}\mathrm{Ind}_J^G \Lambda$.'
+    - name: Langlands.cIndEquivCIndRep
+      kind: def
+      status: proved
+      note: 'The linear isomorphism between $c\text{-}\mathrm{Ind}_J^G \Lambda$ and the induced representation of `charLineRep`.'
+    - name: Langlands.cInd_iso_cIndRep
+      kind: theorem
+      status: proved
+      note: 'The representation $c\text{-}\mathrm{Ind}_J^G \Lambda$ of a character is isomorphic to the induced representation of `charLineRep`.'
+    - name: Langlands.cInd_iso_of_eigenvector
+      kind: theorem
+      status: proved
+      note: 'Frobenius reciprocity for the induction of a character.'
+    - name: Langlands.LocalGL2.trace_galConj
+      kind: theorem
+      status: proved
+      note: 'The trace does not change under the Galois conjugation: $\mathrm{tr}_{E/F}(\sigma(z)) = \mathrm{tr}_{E/F}(z)$.'
+    - name: Langlands.LocalGL2.psi_trace_mul_eq_one
+      kind: theorem
+      status: proved
+      note: 'If $\alpha \in \mathfrak{p}^{-k}_E$ and $z \in \mathfrak{p}^{k+1}_E$, then $\psi(\mathrm{tr}_{E/F}(\alpha z)) = 1$ for $\psi$ of level one.'
+    - name: Langlands.LocalGL2.IsCompatible.eq_one_of_mem
+      kind: theorem
+      status: proved
+      note: 'A compatible character is trivial on $U^{n+1}_E$.'
+    - name: Langlands.LocalGL2.IsCompatible.isSmoothChar
+      kind: theorem
+      status: proved
+      note: 'A compatible character is smooth.'
+    - name: Langlands.LocalGL2.IsCompatible.exists_norm_eq_one
+      kind: theorem
+      status: proved
+      note: 'The witness of minimality: an element of $U^n_E$ of norm $1$ at which $\xi$ is not $1$.'
+    - name: Langlands.LocalGL2.IsCompatible.isMinimal
+      kind: theorem
+      status: proved
+      note: 'A character compatible with a minimal element of level $n$ is minimal of level $n$.'
+    - name: Langlands.LocalGL2.embGL_mem_eigenSub_psiAlpha
+      kind: theorem
+      status: proved
+      note: 'The $\psi_\alpha$-eigenspace of $U^{[n/2]+1}_{\mathfrak{A}}$ is stable under $E^\times$.'
+    - name: Langlands.LocalGL2.eigenSub_psiAlpha_le_fixedVectors
+      kind: theorem
+      status: proved
+      note: 'The $\psi_\alpha$-eigenspace of $U^{[n/2]+1}_{\mathfrak{A}}$ consists of vectors fixed by $U^{n+1}_{\mathfrak{A}}$.'
+    - name: Langlands.LocalGL2.exists_cuspType_eigenvector
+      kind: theorem
+      status: proved
+      note: 'The type inside a representation that contains $\psi_\alpha$.'
+    - name: Langlands.LocalGL2.exists_tameDatum_iso_of_eigenvector
+      kind: theorem
+      status: proved
+      note: 'A cuspidal type for a minimal character of odd level gives a datum.'
+    - name: Langlands.LocalGL2.exists_tameDatum_iso_of_odd
+      kind: theorem
+      status: proved
+      note: 'Exhaustion at odd level.'
     - name: Langlands.LocalGL2.exists_split_eigenvector
       kind: theorem
       status: proved
