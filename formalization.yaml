@@ -3383,6 +3383,70 @@ status:
       kind: theorem
       status: proved
       note: 'for p odd, UncoveredConstruction reduces to the pairs that are not covered and not of level zero'
+    - name: Langlands.IntertwinesRep₂
+      kind: def
+      status: proved
+      note: 'an element g with a nonzero map T from W to W prime such that T Lambda(x) = Lambda prime(g x g^-1) T on J meet g^-1 J g'
+    - name: Langlands.exists_intertwinesRep₂_of_iso
+      kind: theorem
+      status: proved
+      note: 'isomorphic compact inductions from one open subgroup give an intertwining element (BH 11.4)'
+    - name: Langlands.exists_equiv_of_intertwinesRep₂_of_mem
+      kind: theorem
+      status: proved
+      note: 'the Schur lemma for two irreducible representations: an intertwining element of J gives Lambda isomorphic to Lambda prime'
+    - name: Langlands.LocalGL2.mem_of_intertwinesRep₂_levelZero
+      kind: theorem
+      status: proved
+      note: 'at level zero, each element that intertwines two cuspidal types lies in K^x GL_2(O_K)'
+    - name: Langlands.LocalGL2.exists_equiv_of_cIndRep_iso_levelZero
+      kind: theorem
+      status: proved
+      note: 'at level zero, isomorphic compact inductions come from isomorphic types'
+    - name: Langlands.LocalGL2.trivial_one_of_levelZeroSC_twist_iso
+      kind: theorem
+      status: proved
+      note: 'a twist pi_xi (phi o det) isomorphic to pi_xi prime forces phi trivial on U^1_K'
+    - name: Langlands.LocalGL2.eq_of_residueChar_eq
+      kind: theorem
+      status: proved
+      note: 'a character of L^x trivial on U^1_L is determined by its reduction and its restriction to K^x'
+    - name: Langlands.LocalGL2.exists_algEquiv_of_levelZeroSC_iso
+      kind: theorem
+      status: proved
+      note: 'pi_xi isomorphic to pi_xi prime gives xi prime = xi o tau for a K-automorphism tau of L (BH 20.2 at level zero)'
+    - name: Langlands.LocalGL2.TamePair.iso_of_levelZeroClass_eq
+      kind: theorem
+      status: proved
+      note: 'pairs of level zero with the same class are isomorphic'
+    - name: Langlands.LocalGL2.TamePair.levelZeroClass_eq_iff
+      kind: theorem
+      status: proved
+      note: 'for p odd, two pairs of level zero have the same class exactly when they are isomorphic'
+    - name: Langlands.LocalGL2.unitsFiltSL
+      kind: def
+      status: proved
+      note: 'the group of the elements of determinant 1 of U^1_M'
+    - name: Langlands.LocalGL2.TameDatum.not_trivialOnConj
+      kind: theorem
+      status: proved
+      note: 'the character of a datum is nontrivial on J_alpha meet g U g^-1 for U the elements of determinant 1 of U^1_M (BH 15.8)'
+    - name: Langlands.LocalGL2.TameDatum.not_exists_mem_fixedVectors
+      kind: theorem
+      status: proved
+      note: 'the representation of a datum has no nonzero vector fixed by the elements of determinant 1 of U^1_M'
+    - name: Langlands.LocalGL2.TamePair.not_iso_rep_of_isLevelZero
+      kind: theorem
+      status: proved
+      note: 'the representation of a pair of level zero is not isomorphic to the representation of a datum (BH 15.8 and 20.2)'
+    - name: Langlands.LocalGL2.TamePair.not_iso_rep_of_mk_eq_levelZeroClass
+      kind: theorem
+      status: proved
+      note: 'no representation in the class of a pair of level zero is the representation of a datum'
+    - name: Langlands.LocalGL2.uncoveredInjective_withLevelZero
+      kind: theorem
+      status: proved
+      note: 'for p odd, UncoveredInjective reduces to the pairs that are not covered and not of level zero, with the cross case against the classes pi_xi of level zero'
     - name: Langlands.LocalGL2.exists_compact_coeff_cInd
       kind: theorem
       status: proved
