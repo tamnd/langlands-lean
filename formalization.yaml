@@ -3343,6 +3343,58 @@ status:
       kind: theorem
       status: proved
       note: 'Exhaustion: every irreducible cuspidal representation of GL_2(k) is isomorphic to rho_theta for some regular character theta of l^x.'
+    - name: Langlands.Heisenberg.IsHeisenbergDatum.exists_isUnit_conj
+      kind: theorem
+      status: proved
+      note: 'Conjugate Heisenberg representations are equivalent.'
+    - name: Langlands.LocalGL2.conj_mem_jOne
+      kind: theorem
+      status: proved
+      note: 'The group $J_\alpha = E^\times U^m_{\mathfrak{A}}$ normalizes $J^1$.'
+    - name: Langlands.LocalGL2.conjJOne
+      kind: def
+      status: proved
+      note: 'Conjugation by $y \in J_\alpha$, as an automorphism of $J^1$.'
+    - name: Langlands.LocalGL2.coe_conjJOne
+      kind: theorem
+      status: proved
+      note: 'The value of `Langlands.LocalGL2.conjJOne`.'
+    - name: Langlands.LocalGL2.exists_evenType
+      kind: theorem
+      status: proved
+      note: 'The simple types of even level (BH §15.6, §19.3).'
+    - name: Langlands.LocalGL2.IsThetaScalar
+      kind: def
+      status: proved
+      note: 'The condition that $\Lambda$ acts on $H^1 = J_\alpha^{m+1} \cap U^1_{\mathfrak{A}}$ by the type character $\theta$.'
+    - name: Langlands.LocalGL2.IsThetaScalar.apply_unitsFilt
+      kind: theorem
+      status: proved
+      note: 'On $U^{m+1}_{\mathfrak{A}}$ a $\theta$-scalar representation acts by $\psi_\alpha$.'
+    - name: Langlands.LocalGL2.IsThetaScalar.isOpen_ker
+      kind: theorem
+      status: proved
+      note: 'A $\theta$-scalar representation is trivial on $U^{n+1}_{\mathfrak{A}}$, so its kernel is open.'
+    - name: Langlands.LocalGL2.IsThetaScalar.mem_jGroup_of_intertwinesRep
+      kind: theorem
+      status: proved
+      note: 'The intertwining of an even level type (BH §15.1 and §15.6).'
+    - name: Langlands.LocalGL2.isIrreducible_isSupercuspidal_evenType
+      kind: theorem
+      status: proved
+      note: 'Even level types give supercuspidal representations (BH §15.6 and 11.4).'
+    - name: Langlands.LocalGL2.exists_evenType_supercuspidal
+      kind: theorem
+      status: proved
+      note: 'Supercuspidal representations of even level (BH §15.6 and §19.3).'
+    - name: Langlands.LocalGL2.IsMinimal.isUnramifiedExt_of_even
+      kind: theorem
+      status: proved
+      note: 'A minimal character of even level lives on an unramified extension.'
+    - name: Langlands.LocalGL2.exists_evenPairRep
+      kind: theorem
+      status: proved
+      note: 'Minimal pairs of even level (BH §19.3).'
     - name: Langlands.SmoothRep.cIndRep_conj_iso
       kind: theorem
       status: proved
