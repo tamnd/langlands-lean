@@ -3271,6 +3271,10 @@ status:
       kind: def
       status: proved
       note: 'The cuspidal representation of GL_2(k) of a regular character theta of l^x, for a quadratic extension l/k of finite fields, in its Kirillov model on functions k^x -> C.'
+    - name: Langlands.FiniteGL2.exists_equiv_cuspidalRep
+      kind: theorem
+      status: proved
+      note: 'Exhaustion: every irreducible cuspidal representation of GL_2(k) is isomorphic to rho_theta for some regular character theta of l^x.'
     - name: Langlands.FiniteGL2.cuspidalRep_cuspidal
       kind: theorem
       status: proved

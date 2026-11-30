@@ -215,6 +215,7 @@ import Langlands.Local.OpenIndexTwoProof
 import Langlands.Local.CompactCoeffProof
 import Langlands.Local.CIndRep
 import Langlands.Local.LevelZeroTypes
+import Langlands.Local.FiniteGL2Exhaustion
 import Langlands.Local.LevelZeroInflation
 import Langlands.Local.RectifierProof
 import Langlands.Local.GaloisTameProof
