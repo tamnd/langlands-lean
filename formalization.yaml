@@ -3695,6 +3695,142 @@ status:
       kind: theorem
       status: proved
       note: 'Membership in the group $J_\alpha$ of a datum depends only on the chain order, the basis and the level.'
+    - name: Langlands.GL2.diagGL
+      kind: def
+      status: proved
+      note: 'The diagonal matrix $\mathrm{diag}(a, d)$ of $GL_2(k)$ for units $a, d$.'
+    - name: Langlands.GL2.unip_mul_diagGL
+      kind: theorem
+      status: proved
+      note: 'Moving $n(b)$ across $\mathrm{diag}(a, d)$.'
+    - name: Langlands.GL2.weyl_mul_unip_mul_weyl_eq
+      kind: theorem
+      status: proved
+      note: 'For $c \ne 0$.'
+    - name: Langlands.GL2.ρ_unip_sum_unip
+      kind: theorem
+      status: proved
+      note: 'The sum $\sum_c \rho(n(c)) y$ is fixed by each $n(d)$.'
+    - name: Langlands.GL2.sum_unip_ρ_unip
+      kind: theorem
+      status: proved
+      note: 'The sum $\sum_c \rho(n(c)) y$ does not change when $y$ is replaced by $\rho(n(d)) y$.'
+    - name: Langlands.GL2.sum_unip_ρ_diagGL
+      kind: theorem
+      status: proved
+      note: 'The sum $\sum_c \rho(n(c))$ commutes with $\rho(\mathrm{diag}(a, d))$.'
+    - name: Langlands.GL2.eq_zero_of_sum_unip_weyl
+      kind: theorem
+      status: proved
+      note: 'The finite lemma.'
+    - name: Langlands.SmoothRep.nAverage_eq_self
+      kind: theorem
+      status: proved
+      note: 'The average over a compact subgroup $U$ of a vector fixed by $U$ is the vector itself.'
+    - name: Langlands.SmoothRep.nAverage_nAverage_of_le
+      kind: theorem
+      status: proved
+      note: 'For compact subgroups $U_0 \le U_1$, the average over $U_1$ of the average over $U_0$ is the average over $U_1$.'
+    - name: Langlands.SmoothRep.ρ_nAverage_of_conj
+      kind: theorem
+      status: proved
+      note: 'Let $g$ conjugate the compact subgroup $U$ onto the compact subgroup $U$.'
+    - name: Langlands.SmoothRep.nAverage_mem
+      kind: theorem
+      status: proved
+      note: 'Let $W$ be a submodule stable under $\pi(n)$ for each $n$ in the compact subgroup $U$.'
+    - name: Langlands.LocalGL2.iwahoriPi
+      kind: def
+      status: proved
+      note: 'The matrix $\Pi = \begin{pmatrix} 0 & 1 \\ \varpi & 0 \end{pmatrix}$ of $GL_2(K)$.'
+    - name: Langlands.LocalGL2.iwahoriPi_mul_unip_mul_inv
+      kind: theorem
+      status: proved
+      note: 'Conjugation by $\Pi$.'
+    - name: Langlands.LocalGL2.iwahoriPi_mul_lowerUnip_mul_inv
+      kind: theorem
+      status: proved
+      note: 'Conjugation by $\Pi$.'
+    - name: Langlands.LocalGL2.iwahoriPi_mul_torus_mul_inv
+      kind: theorem
+      status: proved
+      note: 'On the diagonal torus, conjugation by $\Pi$ is conjugation by $w$.'
+    - name: Langlands.LocalGL2.weyl_mul_iwahoriPi_inv_conj_unip
+      kind: theorem
+      status: proved
+      note: 'Conjugation by $a^{-1} = w \Pi^{-1} = \mathrm{diag}(1, \varpi^{-1})$.'
+    - name: Langlands.LocalGL2.iwahoriFixed
+      kind: def
+      status: proved
+      note: 'The space of vectors fixed by $K_1$ and by $N(\mathcal{O}_K)$.'
+    - name: Langlands.LocalGL2.valuation_le_one_of_unip_mem
+      kind: theorem
+      status: proved
+      note: 'An element of $GL_2(\mathcal{O}_K)$ in $N$ has an integral upper right entry.'
+    - name: Langlands.LocalGL2.exists_redGL_unip
+      kind: theorem
+      status: proved
+      note: 'Each element of $k_K$ is the reduction of an integral element $x$, and the reduction of $n(x)$ is $n(\bar x)$.'
+    - name: Langlands.LocalGL2.redGL_weyl
+      kind: theorem
+      status: proved
+      note: 'The reduction of $w$ is $w$.'
+    - name: Langlands.LocalGL2.exists_levelZeroFixedRep_unip
+      kind: theorem
+      status: proved
+      note: 'The action of $n(c)$ on $V^{K_1}$ is the action of $n(x)$ for an integral lift $x$ of $c$.'
+    - name: Langlands.LocalGL2.nAverage_unipBall_one_eq
+      kind: theorem
+      status: proved
+      note: 'On $V^{K_1}$, the average over $N(\mathcal{O}_K)$ is the average over $N(k_K)$.'
+    - name: Langlands.LocalGL2.levelZeroFixedRep_unip_of_mem
+      kind: theorem
+      status: proved
+      note: 'An $I_1$-fixed vector is fixed by $N(k_K)$ in the representation on $V^{K_1}$.'
+    - name: Langlands.LocalGL2.mem_iwahoriFixed_of_forall
+      kind: theorem
+      status: proved
+      note: 'A vector of $V^{K_1}$ fixed by $N(k_K)$ is fixed by $I_1$.'
+    - name: Langlands.LocalGL2.eq_zero_of_nAverage_weyl_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Injectivity of $T$.'
+    - name: Langlands.LocalGL2.ρ_iwahoriPi_inv_mem
+      kind: theorem
+      status: proved
+      note: '$\Pi$ normalizes $I_1$.'
+    - name: Langlands.LocalGL2.unipBallNat
+      kind: def
+      status: proved
+      note: 'The subgroup $N_k$ of the $n(x)$ with $v(x) \le v(\varpi)^{-k}$.'
+    - name: Langlands.LocalGL2.unipBall_one_le_unipBallNat
+      kind: theorem
+      status: proved
+      note: 'The subgroup $N(\mathcal{O}_K)$ is in $N_k$.'
+    - name: Langlands.LocalGL2.conj_mem_unipBallNat
+      kind: theorem
+      status: proved
+      note: 'Conjugation by $a^{-1} = w \Pi^{-1}$ takes $N_{k + 1}$ into $N_k$.'
+    - name: Langlands.LocalGL2.conj_inv_mem_unipBallNat
+      kind: theorem
+      status: proved
+      note: 'Conjugation by $a = \Pi w$ takes $N_k$ into $N_{k + 1}$.'
+    - name: Langlands.LocalGL2.eq_zero_of_nAverage_unipBallNat_eq_zero
+      kind: theorem
+      status: proved
+      note: 'The induction.'
+    - name: Langlands.LocalGL2.exists_le_uniformizer_zpow
+      kind: theorem
+      status: proved
+      note: 'Each nonzero element of the value group is at most $v(\varpi)^{-k}$ for some $k \in \mathbb{N}$.'
+    - name: Langlands.LocalGL2.iwahoriFixed_eq_bot
+      kind: theorem
+      status: proved
+      note: 'The pro-$p$ Iwahori fixed vectors.'
+    - name: Langlands.LocalGL2.levelZeroFixedRep_cuspidal
+      kind: theorem
+      status: proved
+      note: 'The level zero part is cuspidal.'
     - name: Langlands.LocalGL2.EvenDatum.exists_eq_comp_of_iso_of_eq_basis
       kind: theorem
       status: proved
