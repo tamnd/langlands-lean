@@ -3407,6 +3407,174 @@ status:
       kind: theorem
       status: proved
       note: 'The determinant of a scalar operator.'
+    - name: Langlands.LocalGL2.EvenDatum
+      kind: structure
+      status: proved
+      note: 'A datum of even level for a pair $(L/K, \xi)$ (BH §19.3).'
+    - name: Langlands.LocalGL2.EvenDatum.J
+      kind: def
+      status: proved
+      note: 'The group $J_\alpha = L^\times U^m_{\mathfrak{A}}$ of a datum, $n = 2m$.'
+    - name: Langlands.LocalGL2.EvenDatum.indRep
+      kind: def
+      status: proved
+      note: 'The representation $c\text{-}\mathrm{Ind}_{J_\alpha}^{GL_2(K)} \Lambda_0$ of a datum, before the twist.'
+    - name: Langlands.LocalGL2.EvenDatum.rep
+      kind: def
+      status: proved
+      note: 'The representation $\pi_D = (c\text{-}\mathrm{Ind}_{J_\alpha}^{GL_2(K)} \Lambda_0) \otimes (\chi \circ \det)$ of a datum.'
+    - name: Langlands.LocalGL2.EvenDatum.indRep_props
+      kind: theorem
+      status: proved
+      note: 'The representation $c\text{-}\mathrm{Ind}_{J_\alpha}^{GL_2(K)} \Lambda_0$ is irreducible and supercuspidal.'
+    - name: Langlands.LocalGL2.EvenDatum.rep_props
+      kind: theorem
+      status: proved
+      note: 'The representation of a datum is irreducible, admissible and supercuspidal.'
+    - name: Langlands.LocalGL2.EvenDatum.hasCentralChar_indRep
+      kind: theorem
+      status: proved
+      note: 'The representation $c\text{-}\mathrm{Ind}_{J_\alpha}^{GL_2(K)} \Lambda_0$ has central character $\xi_0|_{K^\times}$.'
+    - name: Langlands.LocalGL2.EvenDatum.hasCentralChar_rep
+      kind: theorem
+      status: proved
+      note: 'The central character of a datum is $\xi|_{K^\times}$.'
+    - name: Langlands.LocalGL2.EvenDatum.twist
+      kind: def
+      status: proved
+      note: 'The twist of a datum by a smooth character $\varphi$ of $K^\times$.'
+    - name: Langlands.LocalGL2.EvenDatum.twist_rep_iso
+      kind: theorem
+      status: proved
+      note: 'The twist rule (BH §19).'
+    - name: Langlands.LocalGL2.EvenDatum.congrChar
+      kind: def
+      status: proved
+      note: 'The same datum, seen as a datum for an equal character $\xi$.'
+    - name: Langlands.LocalGL2.EvenDatum.congrChar_rep
+      kind: theorem
+      status: proved
+      note: 'The representation of `EvenDatum.congrChar` is the representation of the datum.'
+    - name: Langlands.LocalGL2.EvenDatum.nonempty_of_isMinimal
+      kind: theorem
+      status: proved
+      note: 'Data of even level exist (BH §19.3).'
+    - name: Langlands.LocalGL2.EvenDatum.nonempty_of_twistChar
+      kind: theorem
+      status: proved
+      note: 'Data of even level exist for twists (BH §19.3).'
+    - name: Langlands.isIrreducible_twistRepr
+      kind: theorem
+      status: proved
+      note: 'Twisting preserves irreducibility.'
+    - name: Langlands.LocalGL2.typeChar_eq_one
+      kind: theorem
+      status: proved
+      note: 'The type character is trivial on $U^{n+1}_{\mathfrak{A}}$.'
+    - name: Langlands.LocalGL2.det_embGL_eq_normUnits
+      kind: theorem
+      status: proved
+      note: 'The determinant of the image of $y \in E^\times$ is $N_{E/F}(y)$.'
+    - name: Langlands.LocalGL2.typeChar_eq_mul_detChar
+      kind: theorem
+      status: proved
+      note: 'Two type characters on one group (BH §15).'
+    - name: Langlands.LocalGL2.EvenDatum.n_eq
+      kind: theorem
+      status: proved
+      note: 'The level of a datum does not depend on the factorization.'
+    - name: Langlands.LocalGL2.EvenDatum.rep_iso_of_eq_basis
+      kind: theorem
+      status: proved
+      note: 'Data with the same basis (BH §15 and §19.3).'
+    - name: Langlands.isIrreducible_comp_of_surjective
+      kind: theorem
+      status: proved
+      note: 'Composition with a surjection preserves irreducibility.'
+    - name: Langlands.LocalGL2.conj_mem_unitsFilt_basisChange
+      kind: theorem
+      status: proved
+      note: 'The conjugate of $u \in U^m_{\mathfrak{A}}$ by the change of basis lies in $U^m_{\mathfrak{A}}$.'
+    - name: Langlands.LocalGL2.mem_jOne_basisChange_iff
+      kind: theorem
+      status: proved
+      note: 'Change of basis for $J^1$.'
+    - name: Langlands.LocalGL2.jGroupBasisChange_surjective
+      kind: theorem
+      status: proved
+      note: 'Conjugation by the change of basis is surjective onto $E^\times U^m_{\mathfrak{A}}$ for $v$.'
+    - name: Langlands.LocalGL2.jGroupBasisChange_embGL
+      kind: theorem
+      status: proved
+      note: 'The change of basis maps $\iota_v(y)$ to $\iota_{v}(y)$.'
+    - name: Langlands.LocalGL2.typeChar_basisChange
+      kind: theorem
+      status: proved
+      note: 'The type character under a change of basis.'
+    - name: Langlands.LocalGL2.jOneBasisChange
+      kind: def
+      status: proved
+      note: 'Conjugation by the change of basis, as a homomorphism between the groups $J^1$ inside $J$.'
+    - name: Langlands.LocalGL2.jOneBasisChange_surjective
+      kind: theorem
+      status: proved
+      note: 'Conjugation by the change of basis is surjective between the groups $J^1$.'
+    - name: Langlands.LocalGL2.EvenDatum.rebase
+      kind: def
+      status: proved
+      note: 'Rebasing an even datum.'
+    - name: Langlands.LocalGL2.EvenDatum.rebase_rep_iso
+      kind: theorem
+      status: proved
+      note: 'The representation of a rebased datum is isomorphic to the representation of the datum, because the two types are conjugate by the change of basis.'
+    - name: Langlands.LocalGL2.EvenDatum.A_eq
+      kind: theorem
+      status: proved
+      note: 'The chain order of an even datum is determined by $L$, because its period is $e(L|K)$.'
+    - name: Langlands.LocalGL2.EvenDatum.rep_iso
+      kind: theorem
+      status: proved
+      note: 'Independence for one pair (BH §19.3).'
+    - name: Langlands.LocalGL2.IsCompatible.comp_unitsMap
+      kind: theorem
+      status: proved
+      note: 'Transport of compatibility.'
+    - name: Langlands.LocalGL2.typeChar_basis_map
+      kind: theorem
+      status: proved
+      note: 'The type character of transported data.'
+    - name: Langlands.LocalGL2.EvenDatum.transport_jGroup_le
+      kind: theorem
+      status: proved
+      note: 'The group $J$ of the transported datum lies in the group $J$ of the datum.'
+    - name: Langlands.LocalGL2.EvenDatum.transport_inclusion_surjective
+      kind: theorem
+      status: proved
+      note: 'The inclusion of the group $J$ of the transported datum is surjective.'
+    - name: Langlands.LocalGL2.EvenDatum.transportJOne
+      kind: def
+      status: proved
+      note: 'The inclusion of the group $J^1$ of the transported datum, inside the groups $J$.'
+    - name: Langlands.LocalGL2.EvenDatum.transportJOne_surjective
+      kind: theorem
+      status: proved
+      note: 'The inclusion of the group $J^1$ of the transported datum is surjective.'
+    - name: Langlands.LocalGL2.EvenDatum.unitsMap_algebraMap
+      kind: theorem
+      status: proved
+      note: 'The map $j$ on units commutes with the inclusion of $K^\times$.'
+    - name: Langlands.LocalGL2.EvenDatum.transport
+      kind: def
+      status: proved
+      note: 'Transport of an even datum along a $K$-isomorphism $j .'
+    - name: Langlands.LocalGL2.EvenDatum.transport_rep_iso
+      kind: theorem
+      status: proved
+      note: 'The representation of a transported datum is isomorphic to the representation of the datum.'
+    - name: Langlands.LocalGL2.EvenDatum.rep_iso_of_iso
+      kind: theorem
+      status: proved
+      note: 'Independence for isomorphic pairs (BH §19.3).'
     - name: Langlands.LocalGL2.IsDetNormal
       kind: def
       status: proved
