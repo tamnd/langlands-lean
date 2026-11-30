@@ -3287,6 +3287,26 @@ status:
       kind: theorem
       status: proved
       note: 'The representation rho_theta has dimension q - 1.'
+    - name: Langlands.Heisenberg.exists_extend
+      kind: theorem
+      status: proved
+      note: 'A character of B that is trivial on the commutators of C extends to C.'
+    - name: Langlands.Heisenberg.IsHeisenbergDatum.exists_eigenForm
+      kind: theorem
+      status: proved
+      note: 'If B acts on W through chi, then W has a nonzero linear form on which C acts through chi.'
+    - name: Langlands.Heisenberg.IsHeisenbergDatum.isIrreducible_indRep
+      kind: theorem
+      status: proved
+      note: 'The Heisenberg representation Ind_C^A chi is irreducible.'
+    - name: Langlands.Heisenberg.IsHeisenbergDatum.finiteDimensional_indSpace
+      kind: theorem
+      status: proved
+      note: 'The Heisenberg representation has finite dimension.'
+    - name: Langlands.Heisenberg.IsHeisenbergDatum.exists_intertwiningMap_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Each representation on which B acts through chi has a nonzero A-map to the Heisenberg representation.'
     - name: Langlands.FiniteGL2.cuspidalRep_equiv_iff
       kind: theorem
       status: proved
