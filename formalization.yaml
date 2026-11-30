@@ -3815,6 +3815,94 @@ status:
       kind: theorem
       status: proved
       note: 'Conjugation by $a = \Pi w$ takes $N_k$ into $N_{k + 1}$.'
+    - name: Langlands.LocalGL2.exists_isIrreducible_subrep
+      kind: theorem
+      status: proved
+      note: 'A nonzero representation of finite dimension has an irreducible subrepresentation.'
+    - name: Langlands.LocalGL2.exists_isUnramifiedExt
+      kind: theorem
+      status: proved
+      note: 'The unramified quadratic extension exists.'
+    - name: Langlands.LocalGL2.ρ_mem_levelZeroFixed
+      kind: theorem
+      status: proved
+      note: 'A central element preserves $V^{K_1}$.'
+    - name: Langlands.LocalGL2.exists_smul_of_mem_center
+      kind: theorem
+      status: proved
+      note: 'Schurs lemma for the center at level zero.'
+    - name: Langlands.LocalGL2.exists_hasCentralChar
+      kind: theorem
+      status: proved
+      note: 'The central character at level zero.'
+    - name: Langlands.LocalGL2.exists_char_comp_eq
+      kind: theorem
+      status: proved
+      note: 'Extension of characters along a homomorphism.'
+    - name: Langlands.LocalGL2.scalarGL_mem_maxCompact
+      kind: theorem
+      status: proved
+      note: 'A scalar matrix of $U^0_K$ lies in $GL_2(\mathcal{O}_K)$.'
+    - name: Langlands.LocalGL2.mem_unitFilt_zero_of_inclUnits
+      kind: theorem
+      status: proved
+      note: 'For unramified $L / K$, an element of $K^\times$ whose image lies in $U^0_L$ lies in $U^0_K$.'
+    - name: Langlands.LocalGL2.not_factor_of_isRegular
+      kind: theorem
+      status: proved
+      note: 'A regular reduction does not factor through the norm.'
+    - name: Langlands.LocalGL2.exists_isLevelZeroMinimal
+      kind: theorem
+      status: proved
+      note: 'Characters of level zero with given reduction and restriction.'
+    - name: Langlands.LocalGL2.subrepIncl
+      kind: def
+      status: proved
+      note: 'The inclusion of a subrepresentation of $V^{K_1}$ into $V$.'
+    - name: Langlands.LocalGL2.subrepIncl_injective
+      kind: theorem
+      status: proved
+      note: 'The inclusion of a subrepresentation of $V^{K_1}$ is injective.'
+    - name: Langlands.LocalGL2.ρ_subrepIncl
+      kind: theorem
+      status: proved
+      note: 'The inclusion of a subrepresentation of $V^{K_1}$ carries the action of $\bar k$ to the action of $k \in GL_2(\mathcal{O}_K)$.'
+    - name: Langlands.LocalGL2.equivIncl
+      kind: def
+      status: proved
+      note: 'The linear map $W \to V$ given by an isomorphism of $\sigma$ with a subrepresentation of $V^{K_1}$.'
+    - name: Langlands.LocalGL2.equivIncl_injective
+      kind: theorem
+      status: proved
+      note: 'The map `equivIncl` is injective.'
+    - name: Langlands.LocalGL2.ρ_equivIncl
+      kind: theorem
+      status: proved
+      note: 'The map `equivIncl` carries the action of $\bar k$ to the action of $k \in GL_2(\mathcal{O}_K)$.'
+    - name: Langlands.LocalGL2.central_eq_of_equiv
+      kind: theorem
+      status: proved
+      note: 'The central character on $U^0_K$.'
+    - name: Langlands.LocalGL2.nonempty_equiv_levelZeroCusp
+      kind: theorem
+      status: proved
+      note: 'A cuspidal representation $\rho_\theta$ with $\theta$ the reduction of $\xi$ is a copy of the representation `levelZeroCusp` of $\xi$.'
+    - name: Langlands.LocalGL2.levelZeroPairRep_iso_of_equiv
+      kind: theorem
+      status: proved
+      note: 'Level zero representations from a cuspidal copy.'
+    - name: Langlands.LocalGL2.twist_iso_of_eq_one
+      kind: theorem
+      status: proved
+      note: 'The twist by a trivial character is isomorphic to the representation.'
+    - name: Langlands.LocalGL2.TamePair.not_covered_of_isLevelZero
+      kind: theorem
+      status: proved
+      note: 'Pairs of level zero are not covered.'
+    - name: Langlands.LocalGL2.exists_isLevelZero_iso
+      kind: theorem
+      status: proved
+      note: 'Exhaustion at level zero (Bushnell and Henniart, The local Langlands conjecture for GL(2), 14.5 and 19.1).'
     - name: Langlands.LocalGL2.eq_zero_of_nAverage_unipBallNat_eq_zero
       kind: theorem
       status: proved
