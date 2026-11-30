@@ -191,6 +191,8 @@ import Langlands.Local.PSInputPropsProof
 import Langlands.Local.TypeIndependent
 import Langlands.Local.TypeCharAgree
 import Langlands.Local.PSContragredient
+import Langlands.Local.StrataContained
+import Langlands.Local.StrataReduce
 import Langlands.Local.TypeInjective
 import Langlands.Local.TypeIntertwining
 import Langlands.Local.TypeNormalizerIso
