@@ -3307,6 +3307,14 @@ status:
       kind: theorem
       status: proved
       note: 'Exhaustion: every irreducible cuspidal representation of GL_2(k) is isomorphic to rho_theta for some regular character theta of l^x.'
+    - name: Langlands.SmoothRep.cIndRep_conj_iso
+      kind: theorem
+      status: proved
+      note: 'Compact induction of conjugate representations gives isomorphic representations.'
+    - name: Langlands.SmoothRep.cIndRep_congr_iso
+      kind: theorem
+      status: proved
+      note: 'Compact induction from equal subgroups of isomorphic representations.'
     - name: Langlands.FiniteGL2.cuspidalRep_cuspidal
       kind: theorem
       status: proved
