@@ -213,6 +213,7 @@ import Langlands.Local.ArtinTransferFinite
 import Langlands.Local.ArtinTransferProof
 import Langlands.Local.OpenIndexTwoProof
 import Langlands.Local.CompactCoeffProof
+import Langlands.Local.EvenLevelGroups
 import Langlands.Local.CIndRep
 import Langlands.Local.LevelZeroTypes
 import Langlands.Local.LevelZeroInflation
