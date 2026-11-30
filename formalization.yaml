@@ -4147,6 +4147,114 @@ status:
       kind: theorem
       status: proved
       note: 'The $\psi_\alpha$-eigenspace of $U^{[n/2]+1}_{\mathfrak{A}}$ is stable under $E^\times$.'
+    - name: Langlands.LocalGL2.commutator_mem_unitsFilt_two_mul
+      kind: theorem
+      status: proved
+      note: 'For $n \ge 1$ and $g, h \in U^n_{\mathfrak{A}}$, the commutator $g^{-1} h^{-1} g h$ lies in $U^{2n}_{\mathfrak{A}}$.'
+    - name: Langlands.LocalGL2.exists_refined_stratum
+      kind: theorem
+      status: proved
+      note: 'Let $\pi$ be admissible and let $\pi$ contain the stratum $(\mathfrak{A}, n, \alpha)$ with $\alpha \in \mathfrak{P}^{-n}_{\mathfrak{A}}$.'
+    - name: Langlands.LocalGL2.IsMinimalElt.div_sub
+      kind: theorem
+      status: proved
+      note: 'If $\gamma$ is minimal of level $n$, $c \in F$ with $c \in \mathfrak{p}^{-n}_E$, and $b \in F$ with $\mathrm{ord}_E(b) = k - n$, then $(\gamma - c) / b$ is minimal of level $k$.'
+    - name: Langlands.LocalGL2.IsMinimalElt.add_smul_mem_ordBall_iff
+      kind: theorem
+      status: proved
+      note: 'If $w$ is minimal of some level, then $c_0 + c_1 w \in \mathfrak{p}^N_E$ exactly when $c_0 \in \mathfrak{p}^N_E$ and $c_1 w \in \mathfrak{p}^N_E$.'
+    - name: Langlands.LocalGL2.linearIndependent_one_of_not_mem
+      kind: theorem
+      status: proved
+      note: 'If $w \notin F$, then $1$ and $w$ are linearly independent over $F$.'
+    - name: Langlands.LocalGL2.pairBasis
+      kind: def
+      status: proved
+      note: 'The basis $(1, w)$ of $E$ over $F$, for $w \notin F$.'
+    - name: Langlands.LocalGL2.pairBasis_apply
+      kind: theorem
+      status: proved
+      note: 'The vectors of the basis $(1, w)$.'
+    - name: Langlands.LocalGL2.leftMulMatrix_pairBasis
+      kind: theorem
+      status: proved
+      note: 'Let $\beta \in M_2(F)$ with $\beta_{10} \ne 0$, and let $\gamma \in E$ be a root of the characteristic polynomial of $\beta$.'
+    - name: Langlands.LocalGL2.isAdapted_pairBasis
+      kind: theorem
+      status: proved
+      note: 'Let $w$ be minimal of level $k$ with $k$ the weight $w_1$ of $\mathfrak{A}$, and let $e(E|F) = e_{\mathfrak{A}}$.'
+    - name: Langlands.LocalGL2.matDisc
+      kind: def
+      status: proved
+      note: 'The discriminant $(\beta_{00} - \beta_{11})^2 + 4 \beta_{01} \beta_{10}$ of the characteristic polynomial of $\beta \in M_2(F)$.'
+    - name: Langlands.LocalGL2.algebraMap_mem_ordBall
+      kind: theorem
+      status: proved
+      note: 'An element of $\mathfrak{p}^N_F$ lies in $\mathfrak{p}^{eN}_E$, with $e = e(E|F)$.'
+    - name: Langlands.LocalGL2.ord_two_eq_zero_ext
+      kind: theorem
+      status: proved
+      note: 'If the residue characteristic is not $2$, then $\mathrm{ord}_E(2) = 0$.'
+    - name: Langlands.LocalGL2.root_of_sq_eq_matDisc
+      kind: theorem
+      status: proved
+      note: 'If $\delta^2$ is the discriminant of $\beta$, then $\gamma = (\mathrm{tr}\,\beta + \delta) / 2$ is a root of the characteristic polynomial of $\beta$.'
+    - name: Langlands.LocalGL2.galConj_eq_neg_of_sq
+      kind: theorem
+      status: proved
+      note: 'A square root $\delta \notin F$ of an element of $F$ has $\sigma(\delta) = -\delta$.'
+    - name: Langlands.LocalGL2.isMinimalElt_of_sq
+      kind: theorem
+      status: proved
+      note: 'Let $\delta \notin F$ with $\delta^2 \in F$ and $\mathrm{ord}_E(\delta) = -n$, and let $t \in F$ with $t \in \mathfrak{p}^{-n}_E$.'
+    - name: Langlands.LocalGL2.ord_four_eq_zero
+      kind: theorem
+      status: proved
+      note: 'If the residue characteristic is not $2$, then $4 \in \mathcal{O}_F$ is a unit.'
+    - name: Langlands.LocalGL2.entry_mem_of_mem_radPow_maximal
+      kind: theorem
+      status: proved
+      note: 'The entries of an element of $\mathfrak{P}^{-n}_{\mathfrak{M}}$ lie in $\mathfrak{p}^{-n}_F$.'
+    - name: Langlands.LocalGL2.matDisc_mem_of_maximal
+      kind: theorem
+      status: proved
+      note: 'The discriminant of $\beta \in \mathfrak{P}^{-n}_{\mathfrak{M}}$ lies in $\mathfrak{p}^{-2n}_F$.'
+    - name: Langlands.LocalGL2.matDisc_ne_sq_of_maximal
+      kind: theorem
+      status: proved
+      note: 'Under the hypothesis of `exists_adapted_of_maximal`, the discriminant of $\beta$ is not a square in $F$.'
+    - name: Langlands.LocalGL2.exists_adapted_of_maximal
+      kind: theorem
+      status: proved
+      note: 'Let $\beta \in \mathfrak{P}^{-n}_{\mathfrak{M}}$ be such that $r^2 - D \notin \mathfrak{p}^{1-2n}_F$ for each $r \in \mathfrak{p}^{-n}_F$, where $D$ is the discriminant of $\beta$.'
+    - name: Langlands.LocalGL2.entry_mem_of_mem_radPow_iwahori
+      kind: theorem
+      status: proved
+      note: 'The entries of an element of $\mathfrak{P}^{-(2m+1)}_{\mathfrak{J}}$: the entries $\beta_{00}, \beta_{10}, \beta_{11}$ lie in $\mathfrak{p}^{-m}_F$ and $\beta_{01}$ lies in $\mathfrak{p}^{-m-1}_F$.'
+    - name: Langlands.LocalGL2.matDisc_ord_of_iwahori
+      kind: theorem
+      status: proved
+      note: 'Let $\beta \in \mathfrak{P}^{-(2m+1)}_{\mathfrak{J}}$ with $\beta_{01} \notin \mathfrak{p}^{-m}_F$ and $\beta_{10} \notin \mathfrak{p}^{1-m}_F$.'
+    - name: Langlands.LocalGL2.ne_sq_of_ord_odd
+      kind: theorem
+      status: proved
+      note: 'An element of $F$ of odd order is not a square.'
+    - name: Langlands.LocalGL2.exists_adapted_of_iwahori
+      kind: theorem
+      status: proved
+      note: 'Let $\beta \in \mathfrak{P}^{-(2m+1)}_{\mathfrak{J}}$ with $\beta_{01} \notin \mathfrak{p}^{-m}_F$ and $\beta_{10} \notin \mathfrak{p}^{1-m}_F$.'
+    - name: Langlands.LocalGL2.exists_quadratic_sq_eq
+      kind: theorem
+      status: proved
+      note: 'If $D \in K$ is not a square, then there is a quadratic extension $L \subseteq \bar K$ of $K$ and $\delta \in L$ with $\delta^2 = D$.'
+    - name: Langlands.LocalGL2.exists_field_of_maximal
+      kind: theorem
+      status: proved
+      note: 'Let $\beta \in \mathfrak{P}^{-n}_{\mathfrak{M}}$ be such that $r^2 - D \notin \mathfrak{p}^{1-2n}_K$ for each $r \in \mathfrak{p}^{-n}_K$, where $D$ is the discriminant of $\beta$.'
+    - name: Langlands.LocalGL2.exists_field_of_iwahori
+      kind: theorem
+      status: proved
+      note: 'Let $\beta \in \mathfrak{P}^{-(2m+1)}_{\mathfrak{J}}$ with $\beta_{01} \notin \mathfrak{p}^{-m}_K$ and $\beta_{10} \notin \mathfrak{p}^{1-m}_K$.'
     - name: Langlands.LocalGL2.eigenSub_psiAlpha_le_fixedVectors
       kind: theorem
       status: proved
