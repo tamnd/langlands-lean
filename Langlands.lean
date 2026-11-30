@@ -221,6 +221,7 @@ import Langlands.Local.GaloisTameProof
 import Langlands.Local.LocalLanglandsOddUncovered
 import Langlands.Local.FiniteGL2Fourier
 import Langlands.Local.FiniteGL2Kirillov
+import Langlands.Local.LevelZeroFixed
 import Langlands.Local.FiniteGL2Cuspidal
 import Langlands.Local.FiniteGL2Iso
 import Langlands.Local.CIndRepTwist
