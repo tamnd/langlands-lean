@@ -33,6 +33,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - Prove OpenIndexTwoQuad (`openIndexTwoQuad_holds`): each open subgroup of index 2 of W_K is the Weil group of a quadratic separable extension, by the local existence theorem and the reciprocity map.
 - Prove PSStZetaGood (`psStZetaGood_holds`) with the good vector v_M - q v_(M+1), and with it PSLFactorSteinberg (`psLFactorSteinberg_holds`), NonSupercuspidalInputs (`nonSupercuspidalInputs_holds`) and NonSupercuspidalLLC for a local Artin map (`nonSupercuspidalLLC_holds`).
 - Reduce PSStZetaGood to PSStGoodVector, the existence of one nonzero good vector (`psStZetaGood_of_goodVector`), and prove the stability of the good subspace and the Tate cancellation of the pole of L(s, chi_2).
+- `Langlands.Local.CyclicExtensionUnique`: two extensions of an irreducible representation of $N$ to $G$, with $G / N$ cyclic, differ by a character of $G / N$ (`CyclicExt.exists_eq_smul_of_restrict_eq`, `CyclicExt.exists_iso_twist`).
 - Prove PSZetaCoeffSpan (`psZetaCoeffSpan_holds`) and PSLFactorIrreducible (`psLFactorIrreducible_holds`), and reduce NonSupercuspidalInputs to PSStZetaGood.
 - Prove PSZetaRealize (`psZetaRealize_holds`).
 - Reduce PSLFactorSteinberg to PSZetaCoeffSpan, PSZetaRealize and PSStZetaGood (`psLFactorSteinberg_of`).
