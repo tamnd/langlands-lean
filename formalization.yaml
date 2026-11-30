@@ -3263,6 +3263,38 @@ status:
       kind: def
       status: proved
       note: 'The inflation of a representation of GL_2(k_K) to K^x GL_2(O_K), with a compatible central character.'
+    - name: Langlands.LocalGL2.conjSubHom_eq_one_iff
+      kind: theorem
+      status: proved
+      note: 'The kernel of g to g^-1 alpha g - alpha on J^1 is H^1.'
+    - name: Langlands.LocalGL2.normal_hOne
+      kind: theorem
+      status: proved
+      note: 'H^1 is normal in J^1.'
+    - name: Langlands.LocalGL2.commutator_mem_hOne
+      kind: theorem
+      status: proved
+      note: 'Commutators of J^1 lie in H^1.'
+    - name: Langlands.LocalGL2.exists_mem_hOne_mul
+      kind: theorem
+      status: proved
+      note: 'J^1 is H^1 U^m.'
+    - name: Langlands.LocalGL2.conj_mem_hOne
+      kind: theorem
+      status: proved
+      note: 'J_alpha normalizes H^1.'
+    - name: Langlands.LocalGL2.typeChar_conj
+      kind: theorem
+      status: proved
+      note: 'The type character is invariant under conjugation by J_alpha.'
+    - name: Langlands.LocalGL2.typeChar_commutator
+      kind: theorem
+      status: proved
+      note: 'The type character on commutators of U^m is psi of the trace of alpha times the commutator of the two matrices u - 1.'
+    - name: Langlands.LocalGL2.mem_jGroup_succ_of_forall_psi
+      kind: theorem
+      status: proved
+      note: 'The radical of the commutator pairing on U^m lies in E^x U^(m+1).'
     - name: Langlands.LocalGL2.isIrreducible_isSupercuspidal_cIndRep_levelZeroRep
       kind: theorem
       status: proved
