@@ -3559,6 +3559,98 @@ status:
       kind: theorem
       status: proved
       note: 'The inclusion of the group $J^1$ of the transported datum is surjective.'
+    - name: Langlands.isIrreducible_dual
+      kind: theorem
+      status: proved
+      note: 'The dual of an irreducible representation.'
+    - name: Langlands.LocalGL2.IsCompatible.neg_inv
+      kind: theorem
+      status: proved
+      note: 'Compatibility of the inverse.'
+    - name: Langlands.LocalGL2.leftMulMatrix_neg_mem
+      kind: theorem
+      status: proved
+      note: 'The matrix of $-\alpha$ lies in $\mathfrak{P}^{-n}_{\mathfrak{A}}$ when the matrix of $\alpha$ does.'
+    - name: Langlands.LocalGL2.typeChar_neg_inv
+      kind: theorem
+      status: proved
+      note: 'The type character of the inverse.'
+    - name: Langlands.LocalGL2.EvenDatum.inv
+      kind: def
+      status: proved
+      note: 'The inverse datum.'
+    - name: Langlands.LocalGL2.EvenDatum.inv_rep_iso
+      kind: theorem
+      status: proved
+      note: 'The contragredient rule (BH §19.3).'
+    - name: Langlands.LocalGL2.TamePair.nonempty_evenDatum
+      kind: theorem
+      status: proved
+      note: 'Even data exist (BH §19.3).'
+    - name: Langlands.LocalGL2.TamePair.evenRep
+      kind: def
+      status: proved
+      note: 'The representation of a chosen even datum, as an irreducible admissible representation.'
+    - name: Langlands.LocalGL2.TamePair.evenClass
+      kind: def
+      status: proved
+      note: 'The class $\pi_\xi$ of the representation of a chosen even datum.'
+    - name: Langlands.LocalGL2.TamePair.mk_eq_evenClass_iff
+      kind: theorem
+      status: proved
+      note: 'A representation lies in the class of a pair exactly when it is isomorphic to the representation of any datum for the pair.'
+    - name: Langlands.LocalGL2.TamePair.evenClass_mem_scClasses
+      kind: theorem
+      status: proved
+      note: 'The class of a pair of even level is supercuspidal.'
+    - name: Langlands.LocalGL2.TamePair.hasCentralChar_of_mk_eq_evenClass
+      kind: theorem
+      status: proved
+      note: 'Each representation in the class of a pair of even level has central character $\xi|_{K^\times}$.'
+    - name: Langlands.LocalGL2.TamePair.nonempty_evenDatum_twist
+      kind: theorem
+      status: proved
+      note: 'The twist of a pair with an even datum has an even datum.'
+    - name: Langlands.LocalGL2.TamePair.nonempty_evenDatum_inv
+      kind: theorem
+      status: proved
+      note: 'The inverse of a pair with an even datum has an even datum.'
+    - name: Langlands.LocalGL2.TamePair.evenClass_twist
+      kind: theorem
+      status: proved
+      note: 'The twist rule for the pairs of even level (BH §19).'
+    - name: Langlands.LocalGL2.TamePair.evenClass_inv
+      kind: theorem
+      status: proved
+      note: 'The contragredient rule for the pairs of even level (BH §19.3).'
+    - name: Langlands.LocalGL2.evenParam
+      kind: def
+      status: proved
+      note: 'The map that is $\pi_\xi$ of `Langlands.LocalGL2.TamePair.evenClass` on the pairs with an even datum and $x_0$ on the other pairs.'
+    - name: Langlands.LocalGL2.evenParam_of_nonempty
+      kind: theorem
+      status: proved
+      note: 'The value of `evenParam` at a pair with an even datum.'
+    - name: Langlands.LocalGL2.uncoveredConstruction_evenParam
+      kind: theorem
+      status: proved
+      note: 'The construction for the pairs that are not covered (BH §19.1 and §19.3).'
+    - name: Langlands.LocalGL2.EvenDatum.apply_toFun_eq_of_mem_fixedVectors
+      kind: theorem
+      status: proved
+      note: 'The test condition.'
+    - name: Langlands.LocalGL2.EvenDatum.not_exists_mem_fixedVectors
+      kind: theorem
+      status: proved
+      note: 'The representation of an even datum has no nonzero vector fixed by $U$, for $U = U^1_{\mathfrak{M}} \cap SL_2(K)$ (BH §15.8).'
+    - name: Langlands.LocalGL2.EvenDatum.not_iso_of_isLevelZero
+      kind: theorem
+      status: proved
+      note: 'The representation of a pair of level zero is not the representation of an even datum.'
+    - name: Langlands.LocalGL2.TamePair.evenClass_ne_levelZeroClass
+      kind: theorem
+      status: proved
+      note: 'The class of a pair of even level is not of level zero (BH §15.8 and §20.2).'
     - name: Langlands.LocalGL2.EvenDatum.unitsMap_algebraMap
       kind: theorem
       status: proved
