@@ -208,6 +208,7 @@ import Langlands.Local.PSLFactorHolds
 import Langlands.Local.PSStZetaGoodProof
 import Langlands.Local.PSStGoodVectorProof
 import Langlands.Local.SupercuspidalZetaLaurentProof
+import Langlands.Local.CIndRepConj
 import Langlands.Local.ArtinCompatProof
 import Langlands.Local.ArtinTransferFinite
 import Langlands.Local.ArtinTransferProof
