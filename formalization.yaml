@@ -3999,6 +3999,110 @@ status:
       kind: theorem
       status: proved
       note: 'The group of level $n$ is $U^{n+1}_{\mathfrak{M}}$.'
+    - name: Langlands.LocalGL2.eigenSub
+      kind: def
+      status: proved
+      note: 'The vectors $v$ with $\pi(g) v = f(g) v$ for each $g \in U$.'
+    - name: Langlands.LocalGL2.smul_ne_zero_of_ρ_eq
+      kind: theorem
+      status: proved
+      note: 'If $\pi(g) w = \kappa w$ with $w \ne 0$, then $\kappa \ne 0$.'
+    - name: Langlands.LocalGL2.vecLineStab
+      kind: def
+      status: proved
+      note: 'The subgroup of elements $g$ with $\pi(g) w \in \mathbb{C} w$, for a nonzero vector $w$.'
+    - name: Langlands.LocalGL2.eig
+      kind: def
+      status: proved
+      note: 'The eigenvalue of $g$ on $w$, or $0$ if $w$ is not an eigenvector of $g$.'
+    - name: Langlands.LocalGL2.eig_spec
+      kind: theorem
+      status: proved
+      note: 'For $g$ in the line stabilizer, $\pi(g) w = \mathrm{eig}(g) w$.'
+    - name: Langlands.LocalGL2.eig_eq
+      kind: theorem
+      status: proved
+      note: 'The eigenvalue is determined by the equation $\pi(g) w = \kappa w$.'
+    - name: Langlands.LocalGL2.eig_mul
+      kind: theorem
+      status: proved
+      note: 'The eigenvalue is multiplicative on the line stabilizer.'
+    - name: Langlands.LocalGL2.eig_ne_zero
+      kind: theorem
+      status: proved
+      note: 'The eigenvalue does not vanish on the line stabilizer.'
+    - name: Langlands.LocalGL2.twistProj
+      kind: def
+      status: proved
+      note: 'The operator $\sum_l \mathrm{eig}(l)^{-1} \pi(l)$, where $l$ runs over representatives of $L / (L \cap M)$.'
+    - name: Langlands.LocalGL2.twistProj_apply_self
+      kind: theorem
+      status: proved
+      note: 'The operator sends $w$ to the number of cosets times $w$.'
+    - name: Langlands.LocalGL2.twistProj_apply_ρ
+      kind: theorem
+      status: proved
+      note: 'For $x$ fixed by $M$ and $h \in L$, the operator sends $\pi(h) x$ to $\mathrm{eig}(h)$ times the image of $x$.'
+    - name: Langlands.LocalGL2.mem_radPow_iwahori_of
+      kind: theorem
+      status: proved
+      note: 'A criterion for membership in $\mathfrak{P}^k_{\mathfrak{J}}$ through lower bounds for the orders of the entries.'
+    - name: Langlands.LocalGL2.unitsFilt_iwahori_le_maximal_zero
+      kind: theorem
+      status: proved
+      note: 'The group $U^k_{\mathfrak{J}}$ lies in $U^0_{\mathfrak{M}} = GL_2(\mathcal{O}_F)$.'
+    - name: Langlands.LocalGL2.lowerGL_mem_iwahori_one
+      kind: theorem
+      status: proved
+      note: 'For $c \in \mathfrak{p}_F$, the lower unipotent element with entry $c$ lies in $U^1_{\mathfrak{J}}$.'
+    - name: Langlands.LocalGL2.lowerGL_mul_comm
+      kind: theorem
+      status: proved
+      note: 'Lower unipotent elements commute.'
+    - name: Langlands.LocalGL2.unip_mem_iwahori
+      kind: theorem
+      status: proved
+      note: 'For $u \in \mathfrak{p}^n_F$, the upper unipotent element with entry $u$ lies in $U^{2n+1}_{\mathfrak{J}}$.'
+    - name: Langlands.LocalGL2.diagGL_mem_iwahori
+      kind: theorem
+      status: proved
+      note: 'If $a - 1$ and $b - 1$ lie in $\mathfrak{p}^n_F$ with $n \ge 1$, then $\mathrm{diag}(a, b) \in U^{2n}_{\mathfrak{J}}$.'
+    - name: Langlands.LocalGL2.psiAlphaFun_diagGL
+      kind: theorem
+      status: proved
+      note: 'The value of $\psi_\alpha$ at a diagonal element.'
+    - name: Langlands.LocalGL2.psiAlphaFun_eq_of_sub_mem
+      kind: theorem
+      status: proved
+      note: 'If $\alpha - \beta \in \mathfrak{P}^{1-k}_{\mathfrak{A}}$, then $\psi_\alpha$ and $\psi_\beta$ agree on $U^k_{\mathfrak{A}}$.'
+    - name: Langlands.LocalGL2.conj_sub_mem_radPow
+      kind: theorem
+      status: proved
+      note: 'For $k \in U^1_{\mathfrak{A}}$ and $\alpha \in \mathfrak{P}^m_{\mathfrak{A}}$, we have $k \alpha k^{-1} - \alpha \in \mathfrak{P}^{m+1}_{\mathfrak{A}}$.'
+    - name: Langlands.LocalGL2.psiAlphaFun_conj_of_mem
+      kind: theorem
+      status: proved
+      note: 'Conjugation by $k \in U^1_{\mathfrak{A}}$ preserves $\psi_\alpha$ on $U^j_{\mathfrak{A}}$ for $\alpha \in \mathfrak{P}^{-j}_{\mathfrak{A}}$.'
+    - name: Langlands.LocalGL2.mem_eigenSub
+      kind: theorem
+      status: proved
+      note: 'Membership in `eigenSub`.'
+    - name: Langlands.LocalGL2.exists_split_eigenvector
+      kind: theorem
+      status: proved
+      note: 'A common eigenvector.'
+    - name: Langlands.LocalGL2.exists_split_witness
+      kind: theorem
+      status: proved
+      note: 'The witness.'
+    - name: Langlands.LocalGL2.not_isJacquetCuspidal_of_split
+      kind: theorem
+      status: proved
+      note: 'Split strata are not cuspidal.'
+    - name: Langlands.LocalGL2.exists_reduced_stratum_of_supercuspidal
+      kind: theorem
+      status: proved
+      note: 'Reduced strata of a supercuspidal representation.'
     - name: Langlands.LocalGL2.levelGroup_two_mul_add_one
       kind: theorem
       status: proved

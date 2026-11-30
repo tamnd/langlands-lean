@@ -189,6 +189,7 @@ import Langlands.Local.TypeContragredient
 import Langlands.Local.WeilGroupFacts
 import Langlands.Local.PSInputPropsProof
 import Langlands.Local.TypeIndependent
+import Langlands.Local.StrataSplit
 import Langlands.Local.TypeCharAgree
 import Langlands.Local.PSContragredient
 import Langlands.Local.StrataContained
