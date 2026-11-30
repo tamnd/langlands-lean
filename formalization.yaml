@@ -3291,6 +3291,14 @@ status:
       kind: theorem
       status: proved
       note: 'The type character on commutators of U^m is psi of the trace of alpha times the commutator of the two matrices u - 1.'
+    - name: Langlands.CyclicExt.exists_eq_smul_of_restrict_eq
+      kind: theorem
+      status: proved
+      note: 'Two extensions of tau across a cyclic quotient differ by a character trivial on N.'
+    - name: Langlands.CyclicExt.exists_iso_twist
+      kind: theorem
+      status: proved
+      note: 'Two irreducible representations of G with a nonzero N-map differ by a character trivial on N.'
     - name: Langlands.LocalGL2.mem_jGroup_succ_of_forall_psi
       kind: theorem
       status: proved

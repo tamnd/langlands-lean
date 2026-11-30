@@ -204,6 +204,7 @@ import Langlands.Local.PSZetaProps
 import Langlands.Local.PSLFactorSteinbergProof
 import Langlands.Local.PSZetaRealizeProof
 import Langlands.Local.PSZetaCoeffSpanProof
+import Langlands.Local.CyclicExtensionUnique
 import Langlands.Local.PSLFactorHolds
 import Langlands.Local.PSStZetaGoodProof
 import Langlands.Local.PSStGoodVectorProof
