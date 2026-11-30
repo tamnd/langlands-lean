@@ -200,6 +200,9 @@ import Langlands.Local.PSLFactorInduced
 import Langlands.Local.WeilGroupOpen
 import Langlands.Local.TameInertiaProof
 import Langlands.Local.WildArtinProof
+import Langlands.Local.EvenDatumInv
+import Langlands.Local.EvenLevelClass
+import Langlands.Local.EvenDatumFixed
 import Langlands.Local.EvenDatum
 import Langlands.Local.EvenDatumBasis
 import Langlands.Local.EvenDatumRebase
