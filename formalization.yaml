@@ -3275,6 +3275,34 @@ status:
       kind: theorem
       status: proved
       note: 'Commutators of J^1 lie in H^1.'
+    - name: Langlands.LocalGL2.IsMinimalElt.odd_of_ramIdx_eq_two
+      kind: theorem
+      status: proved
+      note: 'A minimal element over a ramified quadratic extension has odd level.'
+    - name: Langlands.LocalGL2.IsMinimalElt.eq_maximal_of_even
+      kind: theorem
+      status: proved
+      note: 'A minimal stratum of even level is for the maximal order.'
+    - name: Langlands.LocalGL2.IntertwinesPsi
+      kind: def
+      status: proved
+      note: 'Intertwining of the characters of two strata on the elements of determinant one.'
+    - name: Langlands.LocalGL2.IntertwinesPsi.level_eq_of_A_eq
+      kind: theorem
+      status: proved
+      note: 'Intertwining strata of one order have the same level (BH 15.7).'
+    - name: Langlands.LocalGL2.IntertwinesPsi.A_eq_and_level_eq
+      kind: theorem
+      status: proved
+      note: 'Intertwining strata have the same order and the same level (BH 15.7).'
+    - name: Langlands.exists_intertwining_of_iso_cInd
+      kind: theorem
+      status: proved
+      note: 'An isomorphism onto an induced character gives a nonzero intertwining form (BH 11.4).'
+    - name: Langlands.exists_intertwining_of_iso_cIndRep
+      kind: theorem
+      status: proved
+      note: 'An isomorphism between twisted induced representations gives a nonzero intertwiner (BH 11.4).'
     - name: Langlands.LocalGL2.exists_mem_hOne_mul
       kind: theorem
       status: proved
