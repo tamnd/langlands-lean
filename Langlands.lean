@@ -217,6 +217,7 @@ import Langlands.Local.CIndRep
 import Langlands.Local.LevelZeroTypes
 import Langlands.Local.LevelZeroInflation
 import Langlands.Local.RectifierProof
+import Langlands.Local.CyclicExtension
 import Langlands.Local.GaloisTameProof
 import Langlands.Local.LocalLanglandsOddUncovered
 import Langlands.Local.FiniteGL2Fourier

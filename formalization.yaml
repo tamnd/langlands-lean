@@ -3279,6 +3279,18 @@ status:
       kind: theorem
       status: proved
       note: 'The scalar matrix c acts on rho_theta by theta(c).'
+    - name: Langlands.CyclicExt.eq_smul_one_of_commute
+      kind: theorem
+      status: proved
+      note: 'Schur lemma: an operator commuting with an irreducible finite-dimensional representation is a scalar.'
+    - name: Langlands.CyclicExt.isIrreducible_of_restrict
+      kind: theorem
+      status: proved
+      note: 'A representation whose restriction along a homomorphism is irreducible is irreducible.'
+    - name: Langlands.CyclicExt.exists_extend
+      kind: theorem
+      status: proved
+      note: 'An irreducible representation of a normal subgroup with cyclic quotient extends, given an intertwining operator for the conjugate by a generator.'
     - name: Langlands.FiniteGL2.cuspidalRep_isIrreducible
       kind: theorem
       status: proved
