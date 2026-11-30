@@ -3635,6 +3635,82 @@ status:
       kind: theorem
       status: proved
       note: 'The construction for the pairs that are not covered (BH §19.1 and §19.3).'
+    - name: Langlands.LocalGL2.EvenDatum.exists_intertwinesPsi_of_iso
+      kind: theorem
+      status: proved
+      note: 'An isomorphism with a tame datum intertwines the strata.'
+    - name: Langlands.LocalGL2.EvenDatum.not_iso_tameDatum
+      kind: theorem
+      status: proved
+      note: 'The representation of an even datum is not the representation of a tame datum (BH §15.7).'
+    - name: Langlands.LocalGL2.not_iso_tameDatum_of_mk_eq_evenParam
+      kind: theorem
+      status: proved
+      note: 'A class of even level is not the class of a tame datum (BH §20.2).'
+    - name: Langlands.LocalGL2.IntertwinesPsi.exists_smul_conj_sub_mem
+      kind: theorem
+      status: proved
+      note: 'The congruence of two intertwining strata (BH 15.7).'
+    - name: Langlands.LocalGL2.EvenDatum.intertwinesPsi_of_intertwining
+      kind: theorem
+      status: proved
+      note: 'Intertwining of the strata of two even data.'
+    - name: Langlands.LocalGL2.EvenDatum.exists_finrank_eq_pow
+      kind: theorem
+      status: proved
+      note: 'The dimension of the type of an even datum is a power of $p$.'
+    - name: Langlands.LocalGL2.detChar_embGL
+      kind: theorem
+      status: proved
+      note: 'The value of `detChar` at $\iota(z)$ is $\chi(N z)$.'
+    - name: Langlands.LocalGL2.detChar_conj
+      kind: theorem
+      status: proved
+      note: 'The character `detChar` is invariant under conjugation.'
+    - name: Langlands.LocalGL2.EvenDatum.apply_eq
+      kind: theorem
+      status: proved
+      note: 'The character $\xi$ of an even datum is $\xi_0 \cdot (\chi \circ N)$.'
+    - name: Langlands.LocalGL2.EvenDatum.det_twist_embGL
+      kind: theorem
+      status: proved
+      note: 'The determinant of the twisted type at $\iota(z)$ is $\xi(z)^d$, with $d$ the dimension of the type.'
+    - name: Langlands.LocalGL2.EvenDatum.Λ₀_embGL_of_mem_fJOne
+      kind: theorem
+      status: proved
+      note: 'On the elements $\iota(z)$ of $K^\times J^1$, the type acts by the scalar $\xi_0(z)$.'
+    - name: Langlands.LocalGL2.EvenDatum.twist_embGL_of_mem_fJOne
+      kind: theorem
+      status: proved
+      note: 'On the elements $\iota(z)$ of $K^\times J^1$, the twisted type acts by the scalar $\xi(z)$.'
+    - name: Langlands.LocalGL2.EvenDatum.eq_comp_of_equiv
+      kind: theorem
+      status: proved
+      note: 'Characters from an isomorphism of types (BH 15.7 and 20.2).'
+    - name: Langlands.LocalGL2.EvenDatum.exists_equiv_of_intertwining
+      kind: theorem
+      status: proved
+      note: 'An isomorphism of twisted types from an intertwining element (BH 15.7).'
+    - name: Langlands.LocalGL2.EvenDatum.mem_J_iff_of_eq
+      kind: theorem
+      status: proved
+      note: 'Membership in the group $J_\alpha$ of a datum depends only on the chain order, the basis and the level.'
+    - name: Langlands.LocalGL2.EvenDatum.exists_eq_comp_of_iso_of_eq_basis
+      kind: theorem
+      status: proved
+      note: 'Injectivity for one basis (BH 15.7 and 20.2).'
+    - name: Langlands.LocalGL2.TamePair.iso_of_rep_iso
+      kind: theorem
+      status: proved
+      note: 'Isomorphic representations come from isomorphic pairs (BH 15.7 and 20.2).'
+    - name: Langlands.LocalGL2.evenParam_eq_iff
+      kind: theorem
+      status: proved
+      note: 'Injectivity of `evenParam` (BH 20.2).'
+    - name: Langlands.LocalGL2.uncoveredInjective_evenParam
+      kind: theorem
+      status: proved
+      note: '`UncoveredInjective` for the map of even level (BH 20.2).'
     - name: Langlands.LocalGL2.EvenDatum.apply_toFun_eq_of_mem_fixedVectors
       kind: theorem
       status: proved
