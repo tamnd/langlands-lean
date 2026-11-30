@@ -3287,6 +3287,22 @@ status:
       kind: theorem
       status: proved
       note: 'The representation rho_theta has dimension q - 1.'
+    - name: Langlands.FiniteGL2.cuspidalRep_equiv_iff
+      kind: theorem
+      status: proved
+      note: 'rho_theta and rho_theta'' are isomorphic exactly when theta'' is theta or theta composed with the Frobenius.'
+    - name: Langlands.FiniteGL2.character_cuspidalRep_ellip
+      kind: theorem
+      status: proved
+      note: 'The character of rho_theta at the elliptic element of l^x is -(theta + theta o sigma).'
+    - name: Langlands.FiniteGL2.cuspidalRep_twist
+      kind: theorem
+      status: proved
+      note: 'Twist: rho of theta (chi o N) is isomorphic to rho_theta twisted by chi o det.'
+    - name: Langlands.FiniteGL2.cuspidalRep_dual
+      kind: theorem
+      status: proved
+      note: 'The dual of rho_theta is isomorphic to rho of theta inverse.'
     - name: Langlands.LocalGL2.exists_compact_coeff_cInd
       kind: theorem
       status: proved
