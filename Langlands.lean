@@ -199,6 +199,8 @@ import Langlands.Local.TypeNormalizerProps
 import Langlands.Local.PSLFactorInduced
 import Langlands.Local.WeilGroupOpen
 import Langlands.Local.TameInertiaProof
+import Langlands.Local.EvenDatumTame
+import Langlands.Local.EvenDatumInjective
 import Langlands.Local.WildArtinProof
 import Langlands.Local.EvenDatumInv
 import Langlands.Local.EvenLevelClass
