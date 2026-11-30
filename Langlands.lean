@@ -202,6 +202,8 @@ import Langlands.Local.TameInertiaProof
 import Langlands.Local.WildArtinProof
 import Langlands.Local.StratumCompare
 import Langlands.Local.CIndRepMackey
+import Langlands.Local.EvenLevelUnique
+import Langlands.Local.EvenLevelNormal
 import Langlands.Local.PSZetaProps
 import Langlands.Local.EvenLevelExtension
 import Langlands.Local.EvenLevelTypes

@@ -3379,6 +3379,50 @@ status:
       kind: theorem
       status: proved
       note: 'The intertwining of an even level type (BH §15.1 and §15.6).'
+    - name: Langlands.LocalGL2.evenType_iso_twist
+      kind: theorem
+      status: proved
+      note: 'Even level types are unique up to twist (BH 15.6 and 19.3).'
+    - name: Langlands.LocalGL2.ringChar_eq_zero_residue
+      kind: theorem
+      status: proved
+      note: 'The residue characteristic $p$ of $F$ is zero in the residue field of $E$.'
+    - name: Langlands.LocalGL2.coprime_ringChar
+      kind: theorem
+      status: proved
+      note: 'The residue characteristic is prime to $2 (q_E - 1)$.'
+    - name: Langlands.LocalGL2.pow_mem_fJOne
+      kind: theorem
+      status: proved
+      note: '$J_\alpha / F^\times J^1$ is killed by $2 |k_E^\times|$.'
+    - name: Langlands.LocalGL2.exists_embGL_inv_mul_mem_fJOne
+      kind: theorem
+      status: proved
+      note: 'Each $g \in J_\alpha$ lies in $y F^\times J^1$ for some $y \in E^\times$.'
+    - name: Langlands.LocalGL2.exists_mul_of_embGL_mem_fJOne
+      kind: theorem
+      status: proved
+      note: 'An element $y \in E^\times$ with $y \in F^\times J^1$ lies in $F^\times U^1_E$.'
+    - name: Langlands.LocalGL2.det_smul_one
+      kind: theorem
+      status: proved
+      note: 'The determinant of a scalar operator.'
+    - name: Langlands.LocalGL2.IsDetNormal
+      kind: def
+      status: proved
+      note: 'A representation $\Lambda$ of $J_\alpha$ is *determinant normalized* for a character $\xi$ of $E^\times$ if $\det \Lambda(x) = \xi(x)^{\dim \Lambda}$ for each $x \in E^\times$.'
+    - name: Langlands.LocalGL2.exists_evenType_detNormal
+      kind: theorem
+      status: proved
+      note: 'Normalized types of even level (BH 19.3).'
+    - name: Langlands.LocalGL2.evenType_equiv_of_detNormal
+      kind: theorem
+      status: proved
+      note: 'Normalized even level types are unique (BH 19.3).'
+    - name: Langlands.LocalGL2.cIndRep_iso_of_detNormal
+      kind: theorem
+      status: proved
+      note: 'The normalized even level type determines the representation (BH 19.3).'
     - name: Langlands.LocalGL2.isIrreducible_isSupercuspidal_evenType
       kind: theorem
       status: proved
