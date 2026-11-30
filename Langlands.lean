@@ -228,6 +228,9 @@ import Langlands.Local.LevelZeroChar
 import Langlands.Local.LevelZeroPairs
 import Langlands.Local.LevelZeroTwist
 import Langlands.Local.LevelZeroUncovered
+import Langlands.Local.LevelZeroInjective
+import Langlands.Local.LevelZeroDistinct
+import Langlands.Local.LevelZeroNotDatum
 
 /-!
 # The Langlands program in Lean
