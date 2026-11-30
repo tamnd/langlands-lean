@@ -3887,6 +3887,134 @@ status:
       kind: theorem
       status: proved
       note: 'A cuspidal representation $\rho_\theta$ with $\theta$ the reduction of $\xi$ is a copy of the representation `levelZeroCusp` of $\xi$.'
+    - name: Langlands.LocalGL2.exists_common_eigenvector
+      kind: theorem
+      status: proved
+      note: 'Common eigenvectors.'
+    - name: Langlands.LocalGL2.exists_eq_psi_trace_radPow
+      kind: theorem
+      status: proved
+      note: 'Trace duality for $M_2(F)$ (BH §12.8).'
+    - name: Langlands.LocalGL2.commutator_mem_unitsFilt
+      kind: theorem
+      status: proved
+      note: 'Commutators of $U^n_{\mathfrak{A}}$.'
+    - name: Langlands.LocalGL2.ContainsStratum
+      kind: def
+      status: proved
+      note: 'The representation $\pi$ contains the stratum $(\mathfrak{A}, n, \alpha)$ (BH §12.5).'
+    - name: Langlands.LocalGL2.exists_containsStratum
+      kind: theorem
+      status: proved
+      note: 'Representations contain strata (BH §12.5 and §12.8).'
+    - name: Langlands.LocalGL2.ContainsOn
+      kind: def
+      status: proved
+      note: 'The representation $\pi$ contains the function $f$ on $U$.'
+    - name: Langlands.LocalGL2.ContainsOn.mono
+      kind: theorem
+      status: proved
+      note: 'Containment passes to a smaller subgroup.'
+    - name: Langlands.LocalGL2.ContainsOn.congr
+      kind: theorem
+      status: proved
+      note: 'Containment only depends on the values on the subgroup.'
+    - name: Langlands.LocalGL2.ContainsOn.conj
+      kind: theorem
+      status: proved
+      note: 'Conjugate characters.'
+    - name: Langlands.LocalGL2.containsOn_one_iff
+      kind: theorem
+      status: proved
+      note: 'Containment of the constant function $1$ is a nonzero fixed vector.'
+    - name: Langlands.LocalGL2.twist_ρ_apply
+      kind: theorem
+      status: proved
+      note: 'The action of a twist on a vector.'
+    - name: Langlands.LocalGL2.ContainsOn.twist_mul
+      kind: theorem
+      status: proved
+      note: 'Twisting a contained character.'
+    - name: Langlands.LocalGL2.exists_isSmoothChar_eq_psi
+      kind: theorem
+      status: proved
+      note: 'A character of $F^\times$ with a given restriction to $U^n_F$.'
+    - name: Langlands.LocalGL2.trace_mem_ordBall_of_mem_radPow_maximal
+      kind: theorem
+      status: proved
+      note: 'The trace of a matrix with entries in $\mathfrak{p}^n_F$ lies in $\mathfrak{p}^n_F$.'
+    - name: Langlands.LocalGL2.mem_radPow_maximal_iff
+      kind: theorem
+      status: proved
+      note: 'The entries of an element of $\mathfrak{P}^n_{\mathfrak{M}}$ lie in $\mathfrak{p}^n_F$.'
+    - name: Langlands.LocalGL2.radPow_iwahori_two_mul_le
+      kind: theorem
+      status: proved
+      note: '$\mathfrak{P}^{2n}_{\mathfrak{J}} \subseteq \mathfrak{P}^n_{\mathfrak{M}}$.'
+    - name: Langlands.LocalGL2.unitsFilt_iwahori_two_mul_le
+      kind: theorem
+      status: proved
+      note: '$U^{2n}_{\mathfrak{J}} \subseteq U^n_{\mathfrak{M}}$ for $n \ge 1$.'
+    - name: Langlands.LocalGL2.detChar_eq_psi_trace
+      kind: theorem
+      status: proved
+      note: 'The twist on $U^n_{\mathfrak{M}}$.'
+    - name: Langlands.LocalGL2.psiAlphaFun_add_scalar
+      kind: theorem
+      status: proved
+      note: 'The function $\psi_{\alpha + a}$ is $\psi(a \, \mathrm{tr}(g - 1)) \psi_\alpha$.'
+    - name: Langlands.LocalGL2.ContainsOn.twist_scalar
+      kind: theorem
+      status: proved
+      note: 'Twisting a stratum.'
+    - name: Langlands.LocalGL2.exists_unitsFilt_maximal_le
+      kind: theorem
+      status: proved
+      note: 'Open subgroups contain a congruence subgroup.'
+    - name: Langlands.LocalGL2.ContainsOn.conj_psiAlpha
+      kind: theorem
+      status: proved
+      note: 'Conjugating a contained $\psi_\alpha$ by $k$ gives a contained $\psi_{k \alpha k^{-1}}$.'
+    - name: Langlands.LocalGL2.ContainsOn.conj_normalizer
+      kind: theorem
+      status: proved
+      note: 'Conjugating by an element of the normalizer of $\mathfrak{A}$ keeps a stratum on $U^n_{\mathfrak{A}}$.'
+    - name: Langlands.LocalGL2.ContainsOn.fixed_ne_bot
+      kind: theorem
+      status: proved
+      note: 'If $\psi_\alpha$ is contained on $U$ and trivial there, then $\pi$ has a nonzero vector fixed by $U$.'
+    - name: Langlands.LocalGL2.exists_conj_lower_mem
+      kind: theorem
+      status: proved
+      note: 'Moving the lower left entry.'
+    - name: Langlands.LocalGL2.mem_radPow_iwahori_iff
+      kind: theorem
+      status: proved
+      note: 'The entries of an element of $\mathfrak{P}^n_{\mathfrak{J}}$.'
+    - name: Langlands.LocalGL2.levelGroup
+      kind: def
+      status: proved
+      note: 'The group of level $k/2$.'
+    - name: Langlands.LocalGL2.levelGroup_two_mul
+      kind: theorem
+      status: proved
+      note: 'The group of level $n$ is $U^{n+1}_{\mathfrak{M}}$.'
+    - name: Langlands.LocalGL2.levelGroup_two_mul_add_one
+      kind: theorem
+      status: proved
+      note: 'The group of level $m + 1/2$ is $U^{2m+2}_{\mathfrak{J}}$.'
+    - name: Langlands.LocalGL2.HasLevelTwist
+      kind: def
+      status: proved
+      note: 'Some twist $\pi \otimes (\chi \circ \det)$ by a smooth character has a nonzero vector fixed by the group of level $k/2$.'
+    - name: Langlands.LocalGL2.exists_hasLevelTwist
+      kind: theorem
+      status: proved
+      note: 'A nonzero smooth representation has a twist with a vector fixed by the group of some level.'
+    - name: Langlands.LocalGL2.exists_reduced_stratum
+      kind: theorem
+      status: proved
+      note: 'Reduction to a normal form (BH §12 and §13).'
     - name: Langlands.LocalGL2.levelZeroPairRep_iso_of_equiv
       kind: theorem
       status: proved
