@@ -216,6 +216,7 @@ import Langlands.Local.ArtinCompatProof
 import Langlands.Local.ArtinTransferFinite
 import Langlands.Local.ArtinTransferProof
 import Langlands.Local.OpenIndexTwoProof
+import Langlands.Local.EvenLevelCyclic
 import Langlands.Local.CompactCoeffProof
 import Langlands.Local.EvenLevelGroups
 import Langlands.Local.CIndRep
