@@ -5,11 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Langlands.Local.TameGalois
 import Langlands.Local.GL1LFactor
 import Langlands.Reciprocity.Exists
+import Langlands.Statements.LocalLanglandsGL2Odd
 
 /-!
 # A reduction of the local Langlands correspondence for GL(2), p odd
 
-Let $K$ be a nonarchimedean local field with residue characteristic $p \ne 2$. This file defines the statement `Langlands.LocalLanglandsGL2Odd` of the local Langlands correspondence for $GL_2(K)$, and it proves that the statement follows from six named published theorems. Each theorem is a closed hypothesis of type `Prop` with a citation.
+Let $K$ be a nonarchimedean local field with residue characteristic $p \ne 2$. This file proves that the statement `Langlands.LocalLanglandsGL2Odd` of the local Langlands correspondence for $GL_2(K)$, pinned in `Langlands.Statements.LocalLanglandsGL2Odd`, follows from six named published theorems. Each theorem is a closed hypothesis of type `Prop` with a citation.
 
 * `Langlands.LocalGL2.ArtinCompat`: compatibility of the local Artin maps of quadratic extensions with conjugation, norm and transfer (Serre, Neukirch, Tate).
 * `Langlands.LocalGL2.TameParametrizationGL2`: the parametrization of the supercuspidal representations by admissible pairs, with central character, twists and contragredients (Bushnell and Henniart, 19 and 20.2).
@@ -22,7 +23,6 @@ The reduction does these steps. It glues the two parts of the correspondence. On
 
 ## Main definitions
 
-* `Langlands.LocalLanglandsGL2Odd`: the local Langlands correspondence for $GL_m(K)$, $m \le 2$, for all $K$ with $p \ne 2$.
 * `Langlands.LocalGL2.TamePair`: an admissible pair $(L/K, \xi)$ with $L$ a quadratic separable extension inside $\bar K$.
 * `Langlands.LocalGL2.TamePair.Iso`, `Langlands.LocalGL2.TamePair.twist`, `Langlands.LocalGL2.TamePair.inv`, `Langlands.LocalGL2.TamePair.rectify`: isomorphism, twist, inverse and rectification of pairs.
 * `Langlands.LocalGL2.TamePair.param`: the parameter $\sigma(L, \xi)$ for a chosen local Artin map of $L$.
@@ -63,12 +63,6 @@ open Langlands.WeilGroup Langlands.WeilGroup.FiniteExt ValuativeRel Matrix
 open scoped commutatorElement
 
 universe u
-
-/-- **The local Langlands correspondence for $GL_2$, $p$ odd** (Kutzko; Bushnell and Henniart, The local Langlands conjecture for GL(2), Chapter 8). This is `Langlands.LocalLanglandsGL` for $n = 2$, for the nonarchimedean local fields $K$ whose residue characteristic is not $2$. -/
-def LocalLanglandsGL2Odd : Prop :=
-  ∀ (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
-    (art : Kˣ ≃ₜ* WeilGroup.Ab K), IsLocalArtinMap K art → (2 : 𝓀[K]) ≠ 0 →
-      ∃ rec : ∀ m ≤ 2, IrrSmooth (GL (Fin m) K) ≃ WDIso K m, IsLanglandsFamily K art 2 rec
 
 namespace LocalGL2
 
