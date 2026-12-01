@@ -37,8 +37,7 @@ For the supercuspidality, let $l$ be a linear form fixed by a compact open subgr
 
 ## Still open
 
-* The comparison of two induced representations (BH 11.5) and the Frobenius reciprocity for $c\text{-}\mathrm{Ind}_J^G \Lambda$.
-* The types of level zero and of even level of BH 15, which are inputs of `Langlands.LocalGL2.UncoveredParametrization`.
+* Nothing in this file. The comparison of induced representations is `Langlands.cIndRep_iso_of_hom`, and the types of level zero and of even level are in `Langlands.Local.UncoveredExhaustion`.
 
 ## References
 

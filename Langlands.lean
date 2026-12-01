@@ -175,6 +175,8 @@ import Langlands.Local.CuspidalTypes
 import Langlands.Local.AdaptedUnramified
 import Langlands.Local.CIndIrreducible
 import Langlands.Local.JGroupCompact
+import Langlands.Local.UncoveredExhaustion
+import Langlands.Local.LocalLanglandsOdd
 import Langlands.Local.StrataIntertwining
 import Langlands.Local.IntertwiningNormalizer
 import Langlands.Local.GL2Reduction

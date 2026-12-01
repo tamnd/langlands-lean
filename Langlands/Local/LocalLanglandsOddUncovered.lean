@@ -27,7 +27,7 @@ The inputs are `Langlands.LocalGL2.artinCompat_holds`, `Langlands.LocalGL2.galoi
 
 ## Still open
 
-* `Langlands.LocalGL2.UncoveredParametrization`: the level zero and even level types, exhaustion (Bushnell and Henniart, 15.5 and 15.8) and injectivity.
+* Nothing in this file. `Langlands.LocalGL2.uncoveredParametrization` proves the hypothesis, and `Langlands.localLanglandsGL2_odd` is the result with no hypothesis.
 
 ## References
 

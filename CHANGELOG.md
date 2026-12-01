@@ -49,6 +49,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - Reduce PSStZetaGood to PSStGoodVector, the existence of one nonzero good vector (`psStZetaGood_of_goodVector`), and prove the stability of the good subspace and the Tate cancellation of the pole of L(s, chi_2).
 - Prove the exhaustion at even level: an irreducible admissible representation of $GL_2(K)$ that contains $\psi_\alpha$ for a minimal element $\alpha$ of even level is the representation of an even datum.
 - `Langlands.Local.CyclicExtensionUnique`: two extensions of an irreducible representation of $N$ to $G$, with $G / N$ cyclic, differ by a character of $G / N$ (`CyclicExt.exists_eq_smul_of_restrict_eq`, `CyclicExt.exists_iso_twist`).
+- Prove `UncoveredParametrization`: the pairs of level zero and of even level give the supercuspidal representations of $GL_2(K)$ that are not representations of tame data. Prove `localLanglandsGL2_odd`: the local Langlands correspondence for $GL_2$ with $2 \ne 0$ in the residue field, with no hypothesis.
 - Prove PSZetaCoeffSpan (`psZetaCoeffSpan_holds`) and PSLFactorIrreducible (`psLFactorIrreducible_holds`), and reduce NonSupercuspidalInputs to PSStZetaGood.
 - Prove PSZetaRealize (`psZetaRealize_holds`).
 - Reduce PSLFactorSteinberg to PSZetaCoeffSpan, PSZetaRealize and PSStZetaGood (`psLFactorSteinberg_of`).
