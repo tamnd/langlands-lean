@@ -26,6 +26,7 @@ import Langlands.Statements.GSp4
 import Langlands.Statements.GlobalGL
 import Langlands.Statements.GodementJacquet
 import Langlands.Statements.HasseWeil
+import Langlands.Statements.HeisenbergWeil
 import Langlands.Statements.Hecke
 import Langlands.Statements.LocalLanglands
 import Langlands.Statements.LocalLanglandsGL2Odd
