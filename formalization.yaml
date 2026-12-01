@@ -5776,3 +5776,19 @@ status:
       kind: theorem
       status: proved
       note: 'sgn_F(-a^2) = sgn_L(a) = -sgn_F(-1) for a^q = -a in a quadratic extension of finite fields, the residue field step of Lemma 2.5.1 of arXiv:2611.31396'
+    - name: Langlands.quadraticCharC
+      kind: def
+      status: proved
+      note: 'the quadratic character of a finite field with values in C'
+    - name: Langlands.sum_addChar_mul_sq
+      kind: theorem
+      status: proved
+      note: 'the sum of psi(a x^2) over a finite field is sgn(a) times the Gauss sum g(sgn, psi)'
+    - name: Langlands.sum_addChar_mul_sq_eq
+      kind: theorem
+      status: proved
+      note: 'the sum of psi(a x^2) is sgn(a) times the sum of psi(x^2)'
+    - name: Langlands.sum_addChar_sq_sq
+      kind: theorem
+      status: proved
+      note: 'the square of the sum of psi(x^2) is sgn(-1) q'
