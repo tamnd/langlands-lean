@@ -5832,3 +5832,67 @@ status:
       kind: theorem
       status: proved
       note: 'the square of the sum of psi(x^2) is sgn(-1) q'
+    - name: Langlands.Quaternion.orbitMap
+      kind: def
+      status: proved
+      note: 'the K-linear map d to rho(d) v from D to L^2 for a K-algebra map rho from D to M_2(L)'
+    - name: Langlands.Quaternion.orbitMap_apply
+      kind: theorem
+      status: proved
+      note: 'the value of orbitMap at d is rho(d) v'
+    - name: Langlands.Quaternion.orbitMap_injective
+      kind: theorem
+      status: proved
+      note: 'd to rho(d) v is injective on a division algebra D when v ne 0'
+    - name: Langlands.Quaternion.finrank_fin_two_fun
+      kind: theorem
+      status: proved
+      note: 'L^2 has dimension 4 over K when [L : K] = 2'
+    - name: Langlands.Quaternion.orbitEquiv
+      kind: def
+      status: proved
+      note: 'the K-linear bijection d to rho(d) (1, 0) from D of dimension 4 to L^2'
+    - name: Langlands.Quaternion.orbitEquiv_apply
+      kind: theorem
+      status: proved
+      note: 'the value of orbitEquiv at d is rho(d) (1, 0)'
+    - name: Langlands.Quaternion.embedding
+      kind: def
+      status: proved
+      note: 'the K-algebra map from L to D given by a K-algebra map from D to M_2(L), for [L : K] = 2 and dim D = 4'
+    - name: Langlands.Quaternion.nonempty_algHom_of_algEquiv
+      kind: theorem
+      status: proved
+      note: 'a quadratic extension L with L tensor D isomorphic to M_2(L) embeds in the division algebra D of dimension 4'
+    - name: Langlands.Quaternion.aeval_eq_zero_of_sq_eq_charpoly
+      kind: theorem
+      status: proved
+      note: 'if p^2 is the characteristic polynomial of left multiplication by d on a division algebra, then p(d) = 0'
+    - name: Langlands.isMatching_iff_minpoly_eq
+      kind: theorem
+      status: proved
+      note: 'for g with irreducible characteristic polynomial, g matches d exactly when the minimal polynomial of d is the characteristic polynomial of g'
+    - name: Langlands.exists_isMatching_iff_nonempty_algHom
+      kind: theorem
+      status: proved
+      note: 'g with irreducible characteristic polynomial matches some d exactly when K[X]/(charpoly g) embeds in D'
+    - name: Langlands.isSeparable_adjoinRoot
+      kind: theorem
+      status: proved
+      note: 'K[X]/(f) is separable over K for f monic, irreducible and separable'
+    - name: Langlands.exists_isMatching_of_splits
+      kind: theorem
+      status: proved
+      note: 'over any field, if each separable quadratic extension splits D, then each regular elliptic g matches some d'
+    - name: Langlands.LocalQuaternionSplitting
+      kind: def
+      status: proved
+      note: 'each separable quadratic extension of a nonarchimedean local field splits the quaternion division algebra, the named hypothesis of exists_isMatching_of_isRegularElliptic (Serre, Local fields XIII.3)'
+    - name: Langlands.exists_algHom_of_localQuaternionSplitting
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: LocalQuaternionSplitting. Each separable quadratic extension of a nonarchimedean local field embeds in the quaternion division algebra'
+    - name: Langlands.exists_isMatching_of_isRegularElliptic
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: LocalQuaternionSplitting. Each regular elliptic g in GL_2(K) matches some d in D^x for the quaternion division algebra D over a nonarchimedean local field K'
