@@ -42,7 +42,7 @@ The witness for `LocalLanglandsGLFull 1` is the family `Langlands.LocalGL1.recFa
 
 The ε-factor in `LocalLanglandsGLFull` is a parameter with the conditions of `IsWDEpsilon`. These conditions do not determine it in dimension $m \ge 2$: `galEpsSign` is a second ε-factor with these conditions, and it is different from `galEps` in dimension two. For $n = 1$ both give the conditions of `IsLanglandsFamilyPairs` for the same family, so the ε-factor in a witness of `LocalLanglandsGLFull 1` is not unique. For $n \ge 2$ the ε-factor of the tensor products $\rho \otimes \rho'$ of dimension $m m' \ge 2$ is free up to the conditions of `IsWDEpsilon`. Thus condition 6 compares the Rankin-Selberg ε-factor with a function that the statement chooses, not with the ε-factor of Deligne and Langlands. This is the weakness that the implementation notes of `Langlands.Local.LanglandsFamilyPairs` state; the results here prove it.
 
-The variant of spec 06.3, a second family that satisfies `IsLanglandsFamily` (a twist by an unramified quadratic character for $n = 2$), needs a correspondence for $GL_2$, which is not in the library. For $n = 1$ there is no such second family: `recFamily_unique` proves that the conditions of `IsLanglandsFamily` determine $\mathrm{rec}_0$ and $\mathrm{rec}_1$.
+The variant of spec 06.3, a second family that satisfies `IsLanglandsFamily` (a twist by an unramified quadratic character for $n = 2$), is in `Langlands.Fidelity.LocalLanglandsGL2Twist`: each family for $n = 2$ gives a second one, `Langlands.Fidelity.twistFamily`, which twists $\mathrm{rec}_2$ on the irreducible images. For $n = 1$ there is no such second family: `recFamily_unique` proves that the conditions of `IsLanglandsFamily` determine $\mathrm{rec}_0$ and $\mathrm{rec}_1$.
 
 ## F4
 
@@ -57,7 +57,7 @@ The statement is not true for a trivial reason:
 
 * `LocalLanglandsGLFull n` for $n \ge 2$.
 * A Galois ε-factor that is determined by its conditions, with the additivity and the inductivity in degree zero.
-* A second family with the conditions of `IsLanglandsFamily` for $n = 2$.
+* A family with the conditions of `IsLanglandsFamily` for $n = 2$, and so, by `Langlands.Fidelity.LocalLanglandsGL2Twist`, a second one.
 -/
 
 namespace Langlands.Fidelity

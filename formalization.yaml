@@ -2142,6 +2142,26 @@ status:
       kind: theorem
       status: proved
       note: for n = 1 the conditions of IsLanglandsFamily fix rec
+    - name: Langlands.Fidelity.isIrreducible_of_conj_smul
+      kind: theorem
+      status: proved
+      note: a twist of a conjugate of an irreducible Weil-Deligne representation is irreducible
+    - name: Langlands.Fidelity.isIrreducible_of_dual
+      kind: theorem
+      status: proved
+      note: in dimension 2 the dual of an irreducible Weil-Deligne representation is irreducible
+    - name: Langlands.Fidelity.twistIrr_involutive
+      kind: theorem
+      status: proved
+      note: the twist by eta with eta^2 = 1 on the irreducible classes of dimension 2 is an involution
+    - name: Langlands.Fidelity.isLanglandsFamily_twistFamily
+      kind: theorem
+      status: proved
+      note: 'F3 for LocalLanglandsGL2Odd: twisting rec_2 by eta on the irreducible images keeps the conditions of IsLanglandsFamily'
+    - name: Langlands.Fidelity.exists_ne_isLanglandsFamily
+      kind: theorem
+      status: proved
+      note: 'F3: a second family with the conditions of IsLanglandsFamily for n = 2, given an irreducible rho not isomorphic to its twist by eta'
     - name: Langlands.Fidelity.nonempty_irrSmooth_one
       kind: theorem
       status: proved
