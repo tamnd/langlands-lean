@@ -23,7 +23,7 @@ An isomorphism $\pi_D \cong \pi_{D'}$ gives, by `Langlands.exists_intertwining_o
 
 ## Still open
 
-* The exhaustion (BH §15.5 and §15.8).
+* Nothing in this file. The exhaustion is in `Langlands.Local.UncoveredExhaustion`.
 
 ## References
 

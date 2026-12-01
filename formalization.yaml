@@ -2989,8 +2989,8 @@ status:
       note: 'The same result for ramified E, odd n and the Iwahori order, with no minimality hypothesis.'
     - name: Langlands.LocalLanglandsGL2Odd
       kind: statement
-      status: known
-      note: 'known: the local Langlands correspondence for GL(2) over a nonarchimedean local field of odd residue characteristic (Kutzko 1980; Bushnell and Henniart 2006, Chapter 8)'
+      status: proved
+      note: 'proved as localLanglandsGL2_odd: the local Langlands correspondence for GL(2) over a nonarchimedean local field of odd residue characteristic (Kutzko 1980; Bushnell and Henniart 2006, Chapter 8)'
     - name: Langlands.LocalGL2.TamePair
       kind: definition
       status: proved
@@ -3005,8 +3005,8 @@ status:
       note: 'proved as artinCompat_holds: the three compatibilities of the local Artin map for each quadratic separable L (Serre, Local fields, Ch. XI; Neukirch, Ch. IV and V)'
     - name: Langlands.LocalGL2.TameParametrizationGL2
       kind: statement
-      status: known
-      note: 'known: for p odd, tame pairs parametrize the supercuspidal classes of GL(2, K), compatibly with central characters, twists and contragredients (Bushnell and Henniart, 19 and 20.2)'
+      status: proved
+      note: 'proved as tameParametrizationGL2: for p odd, tame pairs parametrize the supercuspidal classes of GL(2, K), compatibly with central characters, twists and contragredients (Bushnell and Henniart, 19 and 20.2)'
     - name: Langlands.LocalGL2.GaloisTameParametrization
       kind: statement
       status: proved
@@ -3165,8 +3165,8 @@ status:
       note: 'proved as typeRepContragredient: BH 19.4. The contragredient of the representation of a pair is the representation of the inverse pair.'
     - name: Langlands.LocalGL2.UncoveredParametrization
       kind: def
-      status: known
-      note: 'known: BH 15.5, 15.8, 19.1, 19.3 and 20.2. The pairs of level zero and of even level give the remaining supercuspidal representations.'
+      status: proved
+      note: 'proved as uncoveredParametrization: BH 15.5, 15.8, 19.1, 19.3 and 20.2. The pairs of level zero and of even level give the remaining supercuspidal representations.'
     - name: Langlands.LocalGL2.tameParametrizationGL2_of_inputs
       kind: theorem
       status: proved-mod
@@ -4287,6 +4287,46 @@ status:
       kind: theorem
       status: proved
       note: 'Two compatible characters that agree on each $y \in E^\times$ with $y \in U^1_{\mathfrak{A}}$ have the same type character on $H^1$.'
+    - name: Langlands.LocalGL2.congruence_le_unitsFilt_maximal_one
+      kind: theorem
+      status: proved
+      note: 'The principal congruence subgroup $K_1$ lies in $U^1_{\mathfrak{M}}$.'
+    - name: Langlands.LocalGL2.levelZeroFixed_ne_bot
+      kind: theorem
+      status: proved
+      note: 'A representation with a vector fixed by $U^1_{\mathfrak{M}}$ has a vector fixed by $K_1$.'
+    - name: Langlands.LocalGL2.TamePair.not_isLevelZero_of_evenDatum
+      kind: theorem
+      status: proved
+      note: 'A pair with an even datum is not of level zero.'
+    - name: Langlands.LocalGL2.TamePair.not_covered_of_evenDatum
+      kind: theorem
+      status: proved
+      note: 'A pair with an even datum is not covered, since minimal twists of a character have the same level.'
+    - name: Langlands.LocalGL2.iso_twist_detChar_inv
+      kind: theorem
+      status: proved
+      note: 'A representation is isomorphic to the twist back of its twist by $\chi \circ \det$.'
+    - name: Langlands.LocalGL2.exhaustion_evenParam
+      kind: theorem
+      status: proved
+      note: 'For $2 \ne 0$ in $k_K$, the map `withLevelZero (evenParam x₀)` satisfies `Exhaustion`.'
+    - name: Langlands.LocalGL2.uncoveredParametrization
+      kind: theorem
+      status: proved
+      note: '`UncoveredParametrization` holds for each nonarchimedean local field $K$ (BH 15.5, 15.8, 19.1, 19.3 and 20.2).'
+    - name: Langlands.LocalGL2.tameTypeInputs
+      kind: theorem
+      status: proved
+      note: 'The inputs on cuspidal types hold.'
+    - name: Langlands.LocalGL2.tameParametrizationGL2
+      kind: theorem
+      status: proved
+      note: 'proved: TameParametrizationGL2 holds (BH 19 and 20.2).'
+    - name: Langlands.localLanglandsGL2_odd
+      kind: theorem
+      status: proved
+      note: 'proved: LocalLanglandsGL2Odd holds with no hypothesis (Kutzko 1980; Bushnell and Henniart 2006, Chapter 8).'
     - name: Langlands.LocalGL2.exists_evenType_of_rep
       kind: theorem
       status: proved
