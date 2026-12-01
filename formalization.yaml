@@ -5596,3 +5596,19 @@ status:
       kind: theorem
       status: proved
       note: 'the trace formula for a finite group (T7-01): tr R(f) on the functions on Gamma\G is the sum over the conjugacy classes of Gamma of |Gamma_gamma|^-1 times the sum of f over the conjugates of gamma'
+    - name: Langlands.TraceFormula.finite_quotient
+      kind: theorem
+      status: proved
+      note: 'the double coset space Gamma\G/K is finite for a cocompact Gamma and an open K'
+    - name: Langlands.TraceFormula.isNeat_of_torsionFree
+      kind: theorem
+      status: proved
+      note: 'a discrete torsion free subgroup is neat with respect to a compact subgroup'
+    - name: Langlands.TraceFormula.trace_heckeOp
+      kind: theorem
+      status: proved
+      note: 'the Selberg trace formula for a neat cocompact subgroup and a compact open K (T7-02), as a sum over the double cosets'
+    - name: Langlands.TraceFormula.trace_heckeOp_of_torsionFree
+      kind: theorem
+      status: proved
+      note: 'the Selberg trace formula for a discrete torsion free cocompact subgroup and a compact open K (T7-02)'

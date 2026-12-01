@@ -77,6 +77,7 @@ import Langlands.Torus.Induced
 import Langlands.Torus.Split
 import Langlands.TraceFormula.Finite
 import Langlands.TraceFormula.PreTrace
+import Langlands.TraceFormula.Selberg
 import Langlands.WeilGroup.Ab
 import Langlands.WeilGroup.Degree
 import Langlands.WeilGroup.Dense
