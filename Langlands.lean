@@ -278,6 +278,7 @@ import Langlands.Local.LevelZeroUncovered
 import Langlands.Local.LevelZeroInjective
 import Langlands.Local.LevelZeroDistinct
 import Langlands.Local.LevelZeroNotDatum
+import Langlands.Local.LocalLanglandsGL2Explicit
 
 /-!
 # The Langlands program in Lean
