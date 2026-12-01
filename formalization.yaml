@@ -2146,6 +2146,34 @@ status:
       kind: theorem
       status: proved
       note: 'F4 check: the type of irreducible smooth representations of GL_1 is nonempty'
+    - name: Langlands.Fidelity.localLanglandsGL2Odd_of_localLanglandsGL
+      kind: theorem
+      status: proved
+      note: 'F2 for LocalLanglandsGL2Odd: LocalLanglandsGL 2 gives the odd statement'
+    - name: Langlands.Fidelity.isLanglandsFamily_restrict_one
+      kind: theorem
+      status: proved
+      note: 'a family for n = 2 restricts to a family for n = 1'
+    - name: Langlands.Fidelity.rec_one_eq_recFamily
+      kind: theorem
+      status: proved
+      note: 'F2 for LocalLanglandsGL2Odd: rec_1 in a witness is the class field theory map'
+    - name: Langlands.Fidelity.coe_two_integer_padic
+      kind: theorem
+      status: proved
+      note: '2 in the integers of Q_p maps to 2'
+    - name: Langlands.Fidelity.residue_two_ne_zero_padic
+      kind: theorem
+      status: proved
+      note: 'F4 for LocalLanglandsGL2Odd: 2 is not zero in the residue field of Q_p for p odd'
+    - name: Langlands.Fidelity.residue_two_eq_zero_padic_two
+      kind: theorem
+      status: proved
+      note: 'F3 for LocalLanglandsGL2Odd: 2 is zero in the residue field of Q_2'
+    - name: Langlands.Fidelity.exists_hypotheses_localLanglandsGL2Odd
+      kind: theorem
+      status: proved
+      note: 'F4 for LocalLanglandsGL2Odd: the hypotheses hold together for Q_3'
     - name: Langlands.typeMultiplicityOf_coeffRed_trivial
       kind: theorem
       status: proved
