@@ -155,6 +155,7 @@ import Langlands.Padic.Semistable2
 import Langlands.Fidelity.LocalLanglandsFull
 import Langlands.Statements.BreuilMezardFull
 import Langlands.Fidelity.GlobalGL
+import Langlands.Fidelity.LocalLanglandsGL2Odd
 import Langlands.Modular.Hecke
 import Langlands.Modular.HeckeMul
 import Langlands.Bridge.AnthropicFLT
