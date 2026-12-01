@@ -27,6 +27,7 @@ import Langlands.Statements.GodementJacquet
 import Langlands.Statements.HasseWeil
 import Langlands.Statements.Hecke
 import Langlands.Statements.LocalLanglands
+import Langlands.Statements.LocalLanglandsGL2Odd
 import Langlands.Statements.Maass
 import Langlands.Statements.Modularity
 import Langlands.Statements.NumberFieldGL

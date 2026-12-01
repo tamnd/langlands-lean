@@ -2990,7 +2990,7 @@ status:
     - name: Langlands.LocalLanglandsGL2Odd
       kind: statement
       status: proved
-      note: 'proved as localLanglandsGL2_odd: the local Langlands correspondence for GL(2) over a nonarchimedean local field of odd residue characteristic (Kutzko 1980; Bushnell and Henniart 2006, Chapter 8)'
+      note: 'proved as localLanglandsGL2_odd: the local Langlands correspondence for GL(2) over a nonarchimedean local field of odd residue characteristic (Kutzko 1980; Bushnell and Henniart 2006, Chapter 8), pinned in Langlands/Statements/LocalLanglandsGL2Odd.lean'
     - name: Langlands.LocalGL2.TamePair
       kind: definition
       status: proved
