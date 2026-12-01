@@ -4679,6 +4679,14 @@ status:
       kind: theorem
       status: proved
       note: 'Each representation on which B acts through chi has a nonzero A-map to the Heisenberg representation.'
+    - name: Langlands.ProjectiveLift.exists_scalar
+      kind: theorem
+      status: proved
+      note: 'Schur: an operator that commutes with an irreducible finite dimensional complex representation is a scalar.'
+    - name: Langlands.ProjectiveLift.exists_rep
+      kind: theorem
+      status: proved
+      note: 'A projective representation by intertwiners lifts to a linear one when it lifts on a subgroup of index prime to the dimension, by the transfer.'
     - name: Langlands.FiniteGL2.cuspidalRep_equiv_iff
       kind: theorem
       status: proved
