@@ -208,8 +208,8 @@ status:
       note: The L-packets of SL(2) as the restrictions of the irreducible representations of GL(2), in the form of Labesse and Langlands. The parametrization of a packet by the component group is not in the statement.
     - name: Langlands.HeisenbergWeilFinite
       kind: statement
-      status: known
-      note: Target T step 2, the finite core of the Fintzen-Kaletha construction. Over a finite field of odd characteristic, the Heisenberg group of a nondegenerate alternating form has an irreducible representation with a given nontrivial central character, of dimension q^n, unique up to isomorphism, and it extends to the symplectic group (Stone-von Neumann and Weil, Gerardin 1977). The double cover, the Fourier model and the twisting character are not in the statement.
+      status: proved
+      note: proved as heisenbergWeilFinite. Target T step 2, the finite core of the Fintzen-Kaletha construction. Over a finite field of odd characteristic, the Heisenberg group of a nondegenerate alternating form has an irreducible representation with a given nontrivial central character, of dimension q^n, unique up to isomorphism, and it extends to the symplectic group (Stone-von Neumann and Weil, Gerardin 1977). The double cover, the Fourier model and the twisting character are not in the statement.
     - name: Langlands.JacquetLanglandsGL2
       kind: statement
       status: known
@@ -4667,6 +4667,30 @@ status:
       kind: theorem
       status: proved
       note: 'Stone-von Neumann over F_q, q odd: the Heisenberg representation with a nontrivial central character exists, has dimension d with d^2 = |W|, and is unique (parts 1 and 3 of HeisenbergWeilFinite).'
+    - name: Langlands.HeisenbergWeil.parRep_comm
+      kind: theorem
+      status: proved
+      note: 'The parabolic subgroup of a Lagrangian L acts on the Schrodinger model by f to f o g^-1, compatibly with the Heisenberg representation.'
+    - name: Langlands.HeisenbergWeil.exists_intw
+      kind: theorem
+      status: proved
+      note: 'For each g in Sp(W) there is an invertible operator T with T rho(h) = rho(g h) T, by Stone-von Neumann.'
+    - name: Langlands.HeisenbergWeil.isPGroup_unipotent
+      kind: theorem
+      status: proved
+      note: 'The unipotent radical of the parabolic subgroup of a Lagrangian is a p-group, where p is the characteristic.'
+    - name: Langlands.HeisenbergWeil.fixedPoints_unipotent
+      kind: theorem
+      status: proved
+      note: 'The only fixed point of the unipotent radical on Sp(W) / P is the base point.'
+    - name: Langlands.HeisenbergWeil.coprime_index
+      kind: theorem
+      status: proved
+      note: 'The index of the parabolic subgroup is 1 mod p, so it is prime to the dimension q^n of the Heisenberg representation.'
+    - name: Langlands.heisenbergWeilFinite
+      kind: theorem
+      status: proved
+      note: 'proved: HeisenbergWeilFinite holds with no hypothesis. The projective Weil action lifts to Sp(W) by the transfer to the parabolic subgroup (Gerardin 1977).'
     - name: Langlands.LocalGL2.finiteIndex_hOne
       kind: theorem
       status: proved
