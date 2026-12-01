@@ -5832,3 +5832,203 @@ status:
       kind: theorem
       status: proved
       note: 'the square of the sum of psi(x^2) is sgn(-1) q'
+    - name: Langlands.SmoothRep.HasCharacter
+      kind: def
+      status: proved
+      note: 'the character values of a smooth representation are given by a function theta'
+    - name: Langlands.HasJLCharacterIdentity
+      kind: def
+      status: proved
+      note: 'the character identity theta_pi(g) = -theta_pi''(d) for regular elliptic g and matching d, the condition of JacquetLanglandsGL2'
+    - name: Langlands.JLCharacterIdentityExists
+      kind: def
+      status: proved
+      note: 'hypothesis: the local character identity of Jacquet and Langlands in both directions, each discrete series has a partner on D^x and each irreducible representation of D^x has a partner in the discrete series (Jacquet-Langlands 1970, Deligne-Kazhdan-Vigneras 1984, Badulescu 2002)'
+    - name: Langlands.DiscreteSeriesHasEllipticCharacter
+      kind: def
+      status: proved
+      note: 'hypothesis: the character of a discrete series of GL_2(K) has a value at each regular elliptic element (Harish-Chandra, Jacquet-Langlands 1970 section 7)'
+    - name: Langlands.DiscreteSeriesEllipticDetermined
+      kind: def
+      status: proved
+      note: 'hypothesis: two discrete series of GL_2(K) with the same character on the regular elliptic set are isomorphic (orthogonality relations, Kazhdan 1986, Clozel 1991)'
+    - name: Langlands.QuaternionCharacterTheory
+      kind: def
+      status: proved
+      note: 'hypothesis: the characters of irreducible representations of D^x are functions, and they determine the representation on the elements that match a regular elliptic element (finite dimension and linear independence of characters, Bushnell-Henniart section 54)'
+    - name: Langlands.EllipticHasQuaternionMatch
+      kind: def
+      status: proved
+      note: 'hypothesis: each regular elliptic g in GL_2(K) matches some d in D^x, since each separable quadratic extension of K embeds in D (Hasse, Serre Local fields XIII)'
+    - name: Langlands.HasJLCharacterIdentity.of_iso
+      kind: theorem
+      status: proved
+      note: 'the character identity only depends on the isomorphism classes'
+    - name: Langlands.HasJLCharacterIdentity.iso_right
+      kind: theorem
+      status: proved
+      note: 'two representations of D^x in the character identity with the same discrete series are isomorphic'
+    - name: Langlands.HasJLCharacterIdentity.iso_left
+      kind: theorem
+      status: proved
+      note: 'two discrete series in the character identity with the same representation of D^x are isomorphic'
+    - name: Langlands.IrrSmooth.iso_of_mk_eq
+      kind: theorem
+      status: proved
+      note: 'two irreducible representations with the same class are isomorphic'
+    - name: Langlands.IrrSmooth.mk_eq_of_iso
+      kind: theorem
+      status: proved
+      note: 'two isomorphic irreducible representations have the same class'
+    - name: Langlands.IrrSmooth.exists_mk_eq
+      kind: theorem
+      status: proved
+      note: 'each class of irreducible representations has a representative'
+    - name: Langlands.jacquetLanglandsGL2_of_hypotheses
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: JacquetLanglandsGL2 from JLCharacterIdentityExists, DiscreteSeriesHasEllipticCharacter, DiscreteSeriesEllipticDetermined, QuaternionCharacterTheory and EllipticHasQuaternionMatch. The bijection, its uniqueness and the independence of representatives are proved.'
+    - name: Langlands.Quaternion.orbitMap
+      kind: def
+      status: proved
+      note: 'the K-linear map d to rho(d) v from D to L^2 for a K-algebra map rho from D to M_2(L)'
+    - name: Langlands.Quaternion.orbitMap_apply
+      kind: theorem
+      status: proved
+      note: 'the value of orbitMap at d is rho(d) v'
+    - name: Langlands.Quaternion.orbitMap_injective
+      kind: theorem
+      status: proved
+      note: 'd to rho(d) v is injective on a division algebra D when v ne 0'
+    - name: Langlands.Quaternion.finrank_fin_two_fun
+      kind: theorem
+      status: proved
+      note: 'L^2 has dimension 4 over K when [L : K] = 2'
+    - name: Langlands.Quaternion.orbitEquiv
+      kind: def
+      status: proved
+      note: 'the K-linear bijection d to rho(d) (1, 0) from D of dimension 4 to L^2'
+    - name: Langlands.Quaternion.orbitEquiv_apply
+      kind: theorem
+      status: proved
+      note: 'the value of orbitEquiv at d is rho(d) (1, 0)'
+    - name: Langlands.Quaternion.embedding
+      kind: def
+      status: proved
+      note: 'the K-algebra map from L to D given by a K-algebra map from D to M_2(L), for [L : K] = 2 and dim D = 4'
+    - name: Langlands.Quaternion.nonempty_algHom_of_algEquiv
+      kind: theorem
+      status: proved
+      note: 'a quadratic extension L with L tensor D isomorphic to M_2(L) embeds in the division algebra D of dimension 4'
+    - name: Langlands.Quaternion.aeval_eq_zero_of_sq_eq_charpoly
+      kind: theorem
+      status: proved
+      note: 'if p^2 is the characteristic polynomial of left multiplication by d on a division algebra, then p(d) = 0'
+    - name: Langlands.isMatching_iff_minpoly_eq
+      kind: theorem
+      status: proved
+      note: 'for g with irreducible characteristic polynomial, g matches d exactly when the minimal polynomial of d is the characteristic polynomial of g'
+    - name: Langlands.exists_isMatching_iff_nonempty_algHom
+      kind: theorem
+      status: proved
+      note: 'g with irreducible characteristic polynomial matches some d exactly when K[X]/(charpoly g) embeds in D'
+    - name: Langlands.isSeparable_adjoinRoot
+      kind: theorem
+      status: proved
+      note: 'K[X]/(f) is separable over K for f monic, irreducible and separable'
+    - name: Langlands.exists_isMatching_of_splits
+      kind: theorem
+      status: proved
+      note: 'over any field, if each separable quadratic extension splits D, then each regular elliptic g matches some d'
+    - name: Langlands.LocalQuaternionSplitting
+      kind: def
+      status: proved
+      note: 'each separable quadratic extension of a nonarchimedean local field splits the quaternion division algebra, the named hypothesis of exists_isMatching_of_isRegularElliptic (Serre, Local fields XIII.3)'
+    - name: Langlands.exists_algHom_of_localQuaternionSplitting
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: LocalQuaternionSplitting. Each separable quadratic extension of a nonarchimedean local field embeds in the quaternion division algebra'
+    - name: Langlands.exists_isMatching_of_isRegularElliptic
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: LocalQuaternionSplitting. Each regular elliptic g in GL_2(K) matches some d in D^x for the quaternion division algebra D over a nonarchimedean local field K'
+    - name: Langlands.ellipticHasQuaternionMatch_of_localQuaternionSplitting
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: LocalQuaternionSplitting. The matching hypothesis EllipticHasQuaternionMatch of the Jacquet-Langlands reduction'
+    - name: Langlands.jacquetLanglandsGL2_of_splitting
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: JacquetLanglandsGL2 from JLCharacterIdentityExists, DiscreteSeriesHasEllipticCharacter, DiscreteSeriesEllipticDetermined, QuaternionCharacterTheory and LocalQuaternionSplitting'
+    - name: Langlands.LocalGL2.trivial_unitFilt_one_of_comp_normUnits
+      kind: theorem
+      status: proved
+      note: 'for L/K unramified and phi smooth, phi trivial on N(U^1_L) is trivial on U^1_K, for all p'
+    - name: Langlands.LocalGL2.TamePair.levelZeroClass_eq_of_iso'
+      kind: theorem
+      status: proved
+      note: 'isomorphic pairs of level zero have the same class, without 2 ne 0'
+    - name: Langlands.LocalGL2.TamePair.levelZeroClass_twist'
+      kind: theorem
+      status: proved
+      note: 'the twist rule for the classes of level zero, without 2 ne 0'
+    - name: Langlands.LocalGL2.TamePair.levelZeroClass_inv'
+      kind: theorem
+      status: proved
+      note: 'the contragredient rule for the classes of level zero, without 2 ne 0'
+    - name: Langlands.LocalGL2.levelZeroClasses
+      kind: def
+      status: proved
+      note: 'the classes pi_xi of the pairs of level zero, the twists of the depth zero supercuspidals'
+    - name: Langlands.LocalGL2.levelZeroParams
+      kind: def
+      status: proved
+      note: 'the classes of the tame parameters sigma(L, xi) of the pairs of level zero'
+    - name: Langlands.LocalGL2.levelZeroSetoid
+      kind: def
+      status: proved
+      note: 'the isomorphism of pairs, on the pairs of level zero'
+    - name: Langlands.LocalGL2.IsSupercuspidalEquiv
+      kind: def
+      status: proved
+      note: 'the properties of a bijection from the supercuspidal classes to the irreducible classes'
+    - name: Langlands.LocalGL2.IsPositiveLevelEquiv
+      kind: def
+      status: proved
+      note: 'the properties of a bijection between the classes that are not of level zero'
+    - name: Langlands.LocalGL2.exists_isSupercuspidalEquiv_of_isPositiveLevelEquiv
+      kind: theorem
+      status: proved
+      note: 'a bijection off level zero extends to all supercuspidal classes by pi_{xi mu_L} to sigma(L, xi), for all p'
+    - name: Langlands.LocalGL2.exists_isLanglandsMap_of_isSupercuspidalEquiv
+      kind: theorem
+      status: proved
+      note: 'a bijection on the supercuspidal classes glues with nsEquiv to a Langlands map, for all p'
+    - name: Langlands.localLanglandsGL2_of_isSupercuspidalEquiv
+      kind: theorem
+      status: proved
+      note: 'the body of LocalLanglandsGL2 for K from a bijection on the supercuspidal classes, for all p'
+    - name: Langlands.LocalLanglandsGL2DyadicSupercuspidal
+      kind: def
+      status: proved
+      note: 'for 2 = 0 in the residue field, a bijection on the supercuspidal classes with IsSupercuspidalEquiv'
+    - name: Langlands.LocalLanglandsGL2DyadicPositiveLevel
+      kind: def
+      status: proved
+      note: 'for 2 = 0 in the residue field, a bijection off level zero with IsPositiveLevelEquiv'
+    - name: Langlands.localLanglandsGL2DyadicSupercuspidal_of_positiveLevel
+      kind: theorem
+      status: proved
+      note: 'the positive level hypothesis gives the supercuspidal hypothesis, level zero being proved for all p'
+    - name: Langlands.localLanglandsGL2_of_dyadicSupercuspidal
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: LocalLanglandsGL2 from LocalLanglandsGL2DyadicSupercuspidal, the non-supercuspidal part being proved for all p'
+    - name: Langlands.localLanglandsGL2_of_dyadicPositiveLevel
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: LocalLanglandsGL2 from LocalLanglandsGL2DyadicPositiveLevel, the non-supercuspidal and level zero parts being proved for all p'
+    - name: Langlands.localLanglandsGL2Dyadic_of_positiveLevel
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: LocalLanglandsGL2Dyadic from LocalLanglandsGL2DyadicPositiveLevel'
