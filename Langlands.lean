@@ -75,6 +75,7 @@ import Langlands.Tate.PoissonSummation
 import Langlands.Tate.PoissonTheta
 import Langlands.Torus.Induced
 import Langlands.Torus.Split
+import Langlands.TraceFormula.Classes
 import Langlands.TraceFormula.Finite
 import Langlands.TraceFormula.PreTrace
 import Langlands.TraceFormula.Selberg
