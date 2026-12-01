@@ -281,6 +281,7 @@ import Langlands.Local.LevelZeroNotDatum
 import Langlands.Local.LocalLanglandsGL2Explicit
 import Langlands.Local.CharacterValue
 import Langlands.Local.QuaternionMatching
+import Langlands.Local.QuadraticCharNorm
 
 /-!
 # The Langlands program in Lean

@@ -5768,3 +5768,11 @@ status:
       kind: theorem
       status: proved
       note: 'in a central division algebra of dimension 4 each d not in K matches the companion matrix of its minimal polynomial'
+    - name: Langlands.mem_range_algebraMap_of_pow_card
+      kind: theorem
+      status: proved
+      note: 'an element c of a finite extension L of F with c^q = c lies in F'
+    - name: Langlands.quadraticChar_neg_sq_eq
+      kind: theorem
+      status: proved
+      note: 'sgn_F(-a^2) = sgn_L(a) = -sgn_F(-1) for a^q = -a in a quadratic extension of finite fields, the residue field step of Lemma 2.5.1 of arXiv:2611.31396'
