@@ -42,7 +42,7 @@ On $\eta$ itself, $(P f)(x) = f(x) \sum_{q} \chi([x, q])$. By the maximality of 
 
 ## Still open
 
-The dimension formula $\dim \eta = [A : C]$ and the extension of $\eta$ to a larger group are not proved here.
+The dimension formula $\dim \eta = [A : C]$ is `Langlands.Heisenberg.IsHeisenbergDatum.finrank_indSpace` in `Langlands.Local.EvenLevelDegree`. The extension of $\eta$ to a larger group is not proved here. For the Heisenberg group of a symplectic space over a finite field, `Langlands.HeisenbergWeil` proves the uniqueness of $\eta$.
 
 ## References
 

@@ -208,8 +208,8 @@ status:
       note: The L-packets of SL(2) as the restrictions of the irreducible representations of GL(2), in the form of Labesse and Langlands. The parametrization of a packet by the component group is not in the statement.
     - name: Langlands.HeisenbergWeilFinite
       kind: statement
-      status: known
-      note: Target T step 2, the finite core of the Fintzen-Kaletha construction. Over a finite field of odd characteristic, the Heisenberg group of a nondegenerate alternating form has an irreducible representation with a given nontrivial central character, of dimension q^n, unique up to isomorphism, and it extends to the symplectic group (Stone-von Neumann and Weil, Gerardin 1977). The double cover, the Fourier model and the twisting character are not in the statement.
+      status: proved
+      note: proved as heisenbergWeilFinite. Target T step 2, the finite core of the Fintzen-Kaletha construction. Over a finite field of odd characteristic, the Heisenberg group of a nondegenerate alternating form has an irreducible representation with a given nontrivial central character, of dimension q^n, unique up to isomorphism, and it extends to the symplectic group (Stone-von Neumann and Weil, Gerardin 1977). The double cover, the Fourier model and the twisting character are not in the statement.
     - name: Langlands.JacquetLanglandsGL2
       kind: statement
       status: known
@@ -4647,6 +4647,46 @@ status:
       kind: theorem
       status: proved
       note: 'A maximal isotropic subgroup for the pairing theta of the commutator gives a Heisenberg datum when the radical is B.'
+    - name: Langlands.HeisenbergWeil.exists_isLagrangian
+      kind: theorem
+      status: proved
+      note: 'An alternating form on a finite dimensional space has a Lagrangian subspace.'
+    - name: Langlands.HeisenbergWeil.card_quotient_sq
+      kind: theorem
+      status: proved
+      note: 'For a Lagrangian L of a nondegenerate form on a finite space, |W / L|^2 = |W|.'
+    - name: Langlands.HeisenbergWeil.isHeisenbergDatum
+      kind: theorem
+      status: proved
+      note: 'For a Lagrangian L and psi nontrivial, ({0} x F, L x F, psi) is a Heisenberg datum, in odd characteristic.'
+    - name: Langlands.HeisenbergWeil.stoneVonNeumann
+      kind: theorem
+      status: proved
+      note: 'Stone-von Neumann over F_q, q odd: the Heisenberg representation with a nontrivial central character exists, has dimension d with d^2 = |W|, and is unique (parts 1 and 3 of HeisenbergWeilFinite).'
+    - name: Langlands.HeisenbergWeil.parRep_comm
+      kind: theorem
+      status: proved
+      note: 'The parabolic subgroup of a Lagrangian L acts on the Schrodinger model by f to f o g^-1, compatibly with the Heisenberg representation.'
+    - name: Langlands.HeisenbergWeil.exists_intw
+      kind: theorem
+      status: proved
+      note: 'For each g in Sp(W) there is an invertible operator T with T rho(h) = rho(g h) T, by Stone-von Neumann.'
+    - name: Langlands.HeisenbergWeil.isPGroup_unipotent
+      kind: theorem
+      status: proved
+      note: 'The unipotent radical of the parabolic subgroup of a Lagrangian is a p-group, where p is the characteristic.'
+    - name: Langlands.HeisenbergWeil.fixedPoints_unipotent
+      kind: theorem
+      status: proved
+      note: 'The only fixed point of the unipotent radical on Sp(W) / P is the base point.'
+    - name: Langlands.HeisenbergWeil.coprime_index
+      kind: theorem
+      status: proved
+      note: 'The index of the parabolic subgroup is 1 mod p, so it is prime to the dimension q^n of the Heisenberg representation.'
+    - name: Langlands.heisenbergWeilFinite
+      kind: theorem
+      status: proved
+      note: 'proved: HeisenbergWeilFinite holds with no hypothesis. The projective Weil action lifts to Sp(W) by the transfer to the parabolic subgroup (Gerardin 1977).'
     - name: Langlands.LocalGL2.finiteIndex_hOne
       kind: theorem
       status: proved
@@ -5668,3 +5708,127 @@ status:
       kind: theorem
       status: proved
       note: 'LocalLanglandsGL2 is equivalent to its dyadic case'
+    - name: Langlands.SmoothRep.sum_dual_eq_trace
+      kind: theorem
+      status: proved
+      note: 'A spanning family with a dual family is a basis, and sum_i l_i(f x_i) is the trace of f.'
+    - name: Langlands.SmoothRep.IsCharacterValue.of_iso
+      kind: theorem
+      status: proved
+      note: 'A character value in the pointwise form is kept by an isomorphism.'
+    - name: Langlands.SmoothRep.isOpen_ker
+      kind: theorem
+      status: proved
+      note: 'A finite dimensional smooth representation has an open kernel.'
+    - name: Langlands.SmoothRep.isCharacterValue_iff_trace
+      kind: theorem
+      status: proved
+      note: 'For a finite dimensional smooth representation of a group in which each open subgroup contains a compact open subgroup, the character value at g is the trace of pi(g).'
+    - name: Langlands.SmoothRep.IsCharacterValue.unique
+      kind: theorem
+      status: proved
+      note: 'In that setting the character value is unique.'
+    - name: Langlands.Quaternion.companion
+      kind: def
+      status: proved
+      note: 'the companion matrix of X^2 + aX + b'
+    - name: Langlands.Quaternion.charpoly_companion
+      kind: theorem
+      status: proved
+      note: 'the companion matrix of X^2 + aX + b has characteristic polynomial X^2 + aX + b'
+    - name: Langlands.Quaternion.iota
+      kind: def
+      status: proved
+      note: 'the map K^2 to D sending w to w_0 + w_1 d'
+    - name: Langlands.Quaternion.iota_apply
+      kind: theorem
+      status: proved
+      note: 'iota w is w_0 + w_1 d'
+    - name: Langlands.Quaternion.iota_mul
+      kind: theorem
+      status: proved
+      note: 'the span of 1 and d is closed under multiplication, by the companion matrix'
+    - name: Langlands.Quaternion.iota_companion
+      kind: theorem
+      status: proved
+      note: 'd times iota w is iota of the companion matrix applied to w'
+    - name: Langlands.Quaternion.iota_injective
+      kind: theorem
+      status: proved
+      note: '1 and d are linearly independent when d is not in K'
+    - name: Langlands.Quaternion.iota_inv_mem
+      kind: theorem
+      status: proved
+      note: 'the inverse of a nonzero element of the span of 1 and d lies in that span, by the conjugate and the norm'
+    - name: Langlands.Quaternion.phi
+      kind: def
+      status: proved
+      note: 'the map K^2 x K^2 to D sending (x, y) to x + y e'
+    - name: Langlands.Quaternion.phi_apply
+      kind: theorem
+      status: proved
+      note: 'phi (x, y) is iota x + iota y times e'
+    - name: Langlands.Quaternion.phi_injective
+      kind: theorem
+      status: proved
+      note: 'x + y e = 0 forces x = y = 0 when e is not in the span of 1 and d'
+    - name: Langlands.Quaternion.phi_comm
+      kind: theorem
+      status: proved
+      note: 'phi turns left multiplication by d into two copies of the companion matrix'
+    - name: Langlands.Quaternion.charpoly_mulLeft
+      kind: theorem
+      status: proved
+      note: 'left multiplication by d on a division algebra of dimension 4 has characteristic polynomial (X^2 + aX + b)^2'
+    - name: Langlands.Quaternion.minpoly_eq_of_natDegree_two
+      kind: theorem
+      status: proved
+      note: 'a monic polynomial of degree 2 written by its coefficients'
+    - name: Langlands.Quaternion.charpoly_lmul_eq_minpoly_sq
+      kind: theorem
+      status: proved
+      note: 'left multiplication by d of degree 2 has characteristic polynomial the square of the minimal polynomial'
+    - name: Langlands.Quaternion.evalRoot
+      kind: def
+      status: proved
+      note: 'the map K[X]/(mu_d) to D sending X to d'
+    - name: Langlands.Quaternion.natDegree_minpoly_dvd
+      kind: theorem
+      status: proved
+      note: 'the degree of d over K divides the dimension of D, by the tower law over K[X]/(mu_d)'
+    - name: Langlands.Quaternion.natDegree_minpoly_eq_two
+      kind: theorem
+      status: proved
+      note: 'in a central division algebra of dimension 4 each d not in K has degree 2'
+    - name: Langlands.exists_isMatching
+      kind: theorem
+      status: proved
+      note: 'each d of degree 2 in D of dimension 4 matches the companion matrix of its minimal polynomial, regular elliptic when the polynomial is separable'
+    - name: Langlands.exists_isMatching_of_isCentral
+      kind: theorem
+      status: proved
+      note: 'in a central division algebra of dimension 4 each d not in K matches the companion matrix of its minimal polynomial'
+    - name: Langlands.mem_range_algebraMap_of_pow_card
+      kind: theorem
+      status: proved
+      note: 'an element c of a finite extension L of F with c^q = c lies in F'
+    - name: Langlands.quadraticChar_neg_sq_eq
+      kind: theorem
+      status: proved
+      note: 'sgn_F(-a^2) = sgn_L(a) = -sgn_F(-1) for a^q = -a in a quadratic extension of finite fields, the residue field step of Lemma 2.5.1 of arXiv:2611.31396'
+    - name: Langlands.quadraticCharC
+      kind: def
+      status: proved
+      note: 'the quadratic character of a finite field with values in C'
+    - name: Langlands.sum_addChar_mul_sq
+      kind: theorem
+      status: proved
+      note: 'the sum of psi(a x^2) over a finite field is sgn(a) times the Gauss sum g(sgn, psi)'
+    - name: Langlands.sum_addChar_mul_sq_eq
+      kind: theorem
+      status: proved
+      note: 'the sum of psi(a x^2) is sgn(a) times the sum of psi(x^2)'
+    - name: Langlands.sum_addChar_sq_sq
+      kind: theorem
+      status: proved
+      note: 'the square of the sum of psi(x^2) is sgn(-1) q'

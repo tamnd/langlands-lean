@@ -265,6 +265,8 @@ import Langlands.Local.GaloisTameProof
 import Langlands.Local.LocalLanglandsOddUncovered
 import Langlands.Local.Heisenberg
 import Langlands.Local.ProjectiveLift
+import Langlands.Local.StoneVonNeumann
+import Langlands.Local.Weil
 import Langlands.Local.FiniteGL2Fourier
 import Langlands.Local.FiniteGL2Kirillov
 import Langlands.Local.LevelZeroFixed
@@ -279,6 +281,10 @@ import Langlands.Local.LevelZeroInjective
 import Langlands.Local.LevelZeroDistinct
 import Langlands.Local.LevelZeroNotDatum
 import Langlands.Local.LocalLanglandsGL2Explicit
+import Langlands.Local.CharacterValue
+import Langlands.Local.QuaternionMatching
+import Langlands.Local.QuadraticCharNorm
+import Langlands.Local.QuadraticGaussSum
 
 /-!
 # The Langlands program in Lean
