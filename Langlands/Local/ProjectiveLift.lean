@@ -52,13 +52,16 @@ variable {H G V : Type*} [Group H] [Group G] [AddCommGroup V] [Module ℂ V]
 noncomputable def scal : ℂˣ →* (Module.End ℂ V)ˣ :=
   Units.map (algebraMap ℂ (Module.End ℂ V)).toMonoidHom
 
+/-- The operator `scal c` is $c$ times the identity. -/
 @[simp] theorem coe_scal (c : ℂˣ) : ((scal c : (Module.End ℂ V)ˣ) : Module.End ℂ V) = (c : ℂ) • 1 := by
   simp [scal, Algebra.algebraMap_eq_smul_one]
 
+/-- A scalar operator commutes with each operator. -/
 theorem scal_comm (c : ℂˣ) (T : Module.End ℂ V) :
     ((scal c : (Module.End ℂ V)ˣ) : Module.End ℂ V) * T = T * (scal c : (Module.End ℂ V)ˣ) := by
   simp
 
+/-- On a nonzero space, distinct scalars give distinct operators. -/
 theorem scal_injective [Nontrivial V] : Function.Injective (scal : ℂˣ → (Module.End ℂ V)ˣ) := by
   intro a b h
   have h' := congrArg (fun u : (Module.End ℂ V)ˣ => (u : Module.End ℂ V)) h
@@ -73,11 +76,13 @@ def Intw (g : G) (T : (Module.End ℂ V)ˣ) : Prop :=
 
 variable {ρ act}
 
+/-- The product of intertwiners for $g$ and $g'$ is an intertwiner for $g g'$. -/
 theorem Intw.mul {g g' : G} {T T' : (Module.End ℂ V)ˣ} (hT : Intw ρ act g T)
     (hT' : Intw ρ act g' T') : Intw ρ act (g * g') (T * T') := by
   intro h
   rw [Units.val_mul, mul_assoc, hT' h, ← mul_assoc, hT, map_mul, MulAut.mul_apply, mul_assoc]
 
+/-- The inverse of an intertwiner for $g$ is an intertwiner for $g^{-1}$. -/
 theorem Intw.inv {g : G} {T : (Module.End ℂ V)ˣ} (hT : Intw ρ act g T) :
     Intw ρ act g⁻¹ T⁻¹ := by
   intro h
@@ -88,11 +93,13 @@ theorem Intw.inv {g : G} {T : (Module.End ℂ V)ˣ} (hT : Intw ρ act g T) :
     _ = ↑T⁻¹ * (↑T * ρ (act g⁻¹ h)) * ↑T⁻¹ := by rw [e]
     _ = ρ (act g⁻¹ h) * ↑T⁻¹ := by rw [← mul_assoc, Units.inv_mul, one_mul]
 
+/-- A scalar multiple of an intertwiner for $g$ is an intertwiner for $g$. -/
 theorem Intw.scal {g : G} {T : (Module.End ℂ V)ˣ} (hT : Intw ρ act g T) (c : ℂˣ) :
     Intw ρ act g (scal c * T) := by
   intro h
   rw [Units.val_mul, mul_assoc, hT h, ← mul_assoc, ← mul_assoc, scal_comm]
 
+/-- An intertwiner for $1$ is an operator that commutes with $\rho$. -/
 theorem intw_one_iff {T : (Module.End ℂ V)ˣ} :
     Intw ρ act 1 T ↔ ∀ h, (T : Module.End ℂ V) * ρ h = ρ h * T := by
   simp [Intw]
@@ -123,6 +130,7 @@ theorem exists_scalar (hρ : ρ.IsIrreducible) {T : (Module.End ℂ V)ˣ}
   exact ⟨Units.mk0 c hc0, Units.ext (by simp [hTc])⟩
 
 omit [FiniteDimensional ℂ V] in
+/-- A scalar unit commutes with each unit of $\mathrm{End}(V)$. -/
 theorem scal_comm_units (c : ℂˣ) (T : (Module.End ℂ V)ˣ) : scal c * T = T * scal c :=
   Units.ext (by rw [Units.val_mul, Units.val_mul, scal_comm])
 
@@ -151,9 +159,11 @@ variable (ρ act) in
 def proj : hatG ρ act →* G := (MonoidHom.fst _ _).comp (hatG ρ act).subtype
 
 omit [FiniteDimensional ℂ V] in
+/-- The formula for `proj`. -/
 theorem proj_apply (x : hatG ρ act) : proj ρ act x = (x : G × (Module.End ℂ V)ˣ).1 := rfl
 
 omit [FiniteDimensional ℂ V] in
+/-- An irreducible representation acts on a nonzero space. -/
 theorem nontrivial_of_irreducible (hρ : ρ.IsIrreducible) : Nontrivial V := by
   by_contra hV
   rw [not_nontrivial_iff_subsingleton] at hV
@@ -211,6 +221,7 @@ variable (P) in
 def hatP : Subgroup (hatG ρ act) := P.comap (proj ρ act)
 
 omit [FiniteDimensional ℂ V] in
+/-- For $(g, T)$ over $P$, the operator $T \tau(g)^{-1}$ commutes with $\rho$. -/
 theorem intw_div (hτ : ∀ (g : P) h, τ g * ρ h = ρ (act g h) * τ g) (y : hatP (ρ := ρ) (act := act) P) :
     Intw ρ act 1 (((y : hatG ρ act) : G × (Module.End ℂ V)ˣ).2 *
       (τ.toHomUnits ⟨((y : hatG ρ act) : G × (Module.End ℂ V)ˣ).1, y.2⟩)⁻¹) := by
@@ -227,6 +238,7 @@ variable (hρ : ρ.IsIrreducible) (hτ : ∀ (g : P) h, τ g * ρ h = ρ (act g 
 noncomputable def phiFun (y : hatP (ρ := ρ) (act := act) P) : ℂˣ :=
   Classical.choose (exists_scalar hρ (intw_one_iff.1 (intw_div hτ y)))
 
+/-- The scalar `phiFun y` is $T \tau(g)^{-1}$ for $y = (g, T)$. -/
 theorem scal_phiFun (y : hatP (ρ := ρ) (act := act) P) :
     scal (phiFun hρ hτ y) = ((y : hatG ρ act) : G × (Module.End ℂ V)ˣ).2 *
       (τ.toHomUnits ⟨((y : hatG ρ act) : G × (Module.End ℂ V)ˣ).1, y.2⟩)⁻¹ :=
