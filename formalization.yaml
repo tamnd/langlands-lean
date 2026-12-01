@@ -5668,3 +5668,23 @@ status:
       kind: theorem
       status: proved
       note: 'LocalLanglandsGL2 is equivalent to its dyadic case'
+    - name: Langlands.SmoothRep.sum_dual_eq_trace
+      kind: theorem
+      status: proved
+      note: 'A spanning family with a dual family is a basis, and sum_i l_i(f x_i) is the trace of f.'
+    - name: Langlands.SmoothRep.IsCharacterValue.of_iso
+      kind: theorem
+      status: proved
+      note: 'A character value in the pointwise form is kept by an isomorphism.'
+    - name: Langlands.SmoothRep.isOpen_ker
+      kind: theorem
+      status: proved
+      note: 'A finite dimensional smooth representation has an open kernel.'
+    - name: Langlands.SmoothRep.isCharacterValue_iff_trace
+      kind: theorem
+      status: proved
+      note: 'For a finite dimensional smooth representation of a group in which each open subgroup contains a compact open subgroup, the character value at g is the trace of pi(g).'
+    - name: Langlands.SmoothRep.IsCharacterValue.unique
+      kind: theorem
+      status: proved
+      note: 'In that setting the character value is unique.'
