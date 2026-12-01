@@ -47,6 +47,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - Prove PSStZetaGood (`psStZetaGood_holds`) with the good vector v_M - q v_(M+1), and with it PSLFactorSteinberg (`psLFactorSteinberg_holds`), NonSupercuspidalInputs (`nonSupercuspidalInputs_holds`) and NonSupercuspidalLLC for a local Artin map (`nonSupercuspidalLLC_holds`).
 - Prove the exhaustion for the strata that give tame data: an irreducible admissible representation of $GL_2(K)$ that contains a nonsplit stratum of odd level on the maximal order, or a ramified stratum on the Iwahori order, is the representation of a cuspidal type datum.
 - Reduce PSStZetaGood to PSStGoodVector, the existence of one nonzero good vector (`psStZetaGood_of_goodVector`), and prove the stability of the good subspace and the Tate cancellation of the pole of L(s, chi_2).
+- Prove the exhaustion at even level: an irreducible admissible representation of $GL_2(K)$ that contains $\psi_\alpha$ for a minimal element $\alpha$ of even level is the representation of an even datum.
 - `Langlands.Local.CyclicExtensionUnique`: two extensions of an irreducible representation of $N$ to $G$, with $G / N$ cyclic, differ by a character of $G / N$ (`CyclicExt.exists_eq_smul_of_restrict_eq`, `CyclicExt.exists_iso_twist`).
 - Prove PSZetaCoeffSpan (`psZetaCoeffSpan_holds`) and PSLFactorIrreducible (`psLFactorIrreducible_holds`), and reduce NonSupercuspidalInputs to PSStZetaGood.
 - Prove PSZetaRealize (`psZetaRealize_holds`).

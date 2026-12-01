@@ -4263,6 +4263,46 @@ status:
       kind: theorem
       status: proved
       note: 'A datum gives a pair with the same character.'
+    - name: Langlands.LocalGL2.exists_typeChar_eigenvector
+      kind: theorem
+      status: proved
+      note: 'Let $\pi$ be an admissible representation of $GL_2(F)$ with a nonzero vector on which $U^{[n/2]+1}_{\mathfrak{A}}$ acts by $\psi_\alpha$.'
+    - name: Langlands.LocalGL2.evenSub
+      kind: def
+      status: proved
+      note: 'The vectors of $\pi$ on which $H^1 = E^\times U^{[n/2]+1}_{\mathfrak{A}} \cap U^1_{\mathfrak{A}}$ acts by the type character $\theta$ of $\xi$ and $F^\times$ acts by $\xi$.'
+    - name: Langlands.LocalGL2.mem_evenSub
+      kind: theorem
+      status: proved
+      note: 'Membership in `evenSub`.'
+    - name: Langlands.LocalGL2.evenSub_le_eigenSub
+      kind: theorem
+      status: proved
+      note: 'The space `evenSub` lies in the $\psi_\alpha$-eigenspace of $U^{[n/2]+1}_{\mathfrak{A}}$.'
+    - name: Langlands.LocalGL2.evenSub_stable
+      kind: theorem
+      status: proved
+      note: 'The space `evenSub` is stable under $J_\alpha = E^\times U^{n/2}_{\mathfrak{A}}$ when $n$ is even and $\alpha \in \mathfrak{p}_E^{-n}$.'
+    - name: Langlands.LocalGL2.typeChar_eq_of_unitsFilt_one
+      kind: theorem
+      status: proved
+      note: 'Two compatible characters that agree on each $y \in E^\times$ with $y \in U^1_{\mathfrak{A}}$ have the same type character on $H^1$.'
+    - name: Langlands.LocalGL2.exists_evenType_of_rep
+      kind: theorem
+      status: proved
+      note: 'Let $2 \ne 0$ in $k_F$, let $\alpha \in E$ be minimal of even level $n \ge 2$ with $\alpha \in \mathfrak{P}^{-n}_{\mathfrak{A}}$, and let $\pi$ be an admissible representation of $GL_2(F)$ with a nonzero vector on which $U^{n/2+1}_{\mathfrak{A}}$ acts by $\psi_\alpha$.'
+    - name: Langlands.LocalGL2.exists_evenDatum_iso
+      kind: theorem
+      status: proved
+      note: 'Let $2 \ne 0$ in $k_K$, let $\alpha \in L$ be minimal of even level $n \ge 2$ with $\alpha \in \mathfrak{P}^{-n}_{\mathfrak{A}}$ for a basis adapted to $\mathfrak{A}$, and let $\pi$ be an irreducible admissible representation of $GL_2(K)$ with a nonzero vector on which $U^{n/2+1}_{\mathfrak{A}}$ acts by $\psi_\alpha$.'
+    - name: Langlands.LocalGL2.exists_evenPair_of_datum
+      kind: theorem
+      status: proved
+      note: 'An even datum gives a pair with the same character.'
+    - name: Langlands.LocalGL2.exists_evenDatum_of_maximal
+      kind: theorem
+      status: proved
+      note: 'A representation that contains a nonsplit stratum of even level $n \ge 2$ on the maximal order is the representation of an even datum.'
     - name: Langlands.LocalGL2.exists_datum_of_maximal_odd
       kind: theorem
       status: proved
