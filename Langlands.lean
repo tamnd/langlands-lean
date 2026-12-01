@@ -265,6 +265,7 @@ import Langlands.Local.GaloisTameProof
 import Langlands.Local.LocalLanglandsOddUncovered
 import Langlands.Local.Heisenberg
 import Langlands.Local.ProjectiveLift
+import Langlands.Local.StoneVonNeumann
 import Langlands.Local.FiniteGL2Fourier
 import Langlands.Local.FiniteGL2Kirillov
 import Langlands.Local.LevelZeroFixed
