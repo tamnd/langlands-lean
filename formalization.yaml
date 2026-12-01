@@ -4647,6 +4647,26 @@ status:
       kind: theorem
       status: proved
       note: 'A maximal isotropic subgroup for the pairing theta of the commutator gives a Heisenberg datum when the radical is B.'
+    - name: Langlands.Heisenberg.IsHeisenbergDatum.finrank_indSpace
+      kind: theorem
+      status: proved
+      note: 'The Heisenberg representation Ind_C^A chi has dimension [A : C].'
+    - name: Langlands.HeisenbergWeil.exists_isLagrangian
+      kind: theorem
+      status: proved
+      note: 'An alternating form on a finite dimensional space has a Lagrangian subspace.'
+    - name: Langlands.HeisenbergWeil.card_quotient_sq
+      kind: theorem
+      status: proved
+      note: 'For a Lagrangian L of a nondegenerate form on a finite space, |W / L|^2 = |W|.'
+    - name: Langlands.HeisenbergWeil.isHeisenbergDatum
+      kind: theorem
+      status: proved
+      note: 'For a Lagrangian L and psi nontrivial, ({0} x F, L x F, psi) is a Heisenberg datum, in odd characteristic.'
+    - name: Langlands.HeisenbergWeil.stoneVonNeumann
+      kind: theorem
+      status: proved
+      note: 'Stone-von Neumann over F_q, q odd: the Heisenberg representation with a nontrivial central character exists, has dimension d with d^2 = |W|, and is unique (parts 1 and 3 of HeisenbergWeilFinite).'
     - name: Langlands.LocalGL2.finiteIndex_hOne
       kind: theorem
       status: proved
