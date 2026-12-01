@@ -206,6 +206,10 @@ status:
       kind: statement
       status: known
       note: The L-packets of SL(2) as the restrictions of the irreducible representations of GL(2), in the form of Labesse and Langlands. The parametrization of a packet by the component group is not in the statement.
+    - name: Langlands.HeisenbergWeilFinite
+      kind: statement
+      status: known
+      note: Target T step 2, the finite core of the Fintzen-Kaletha construction. Over a finite field of odd characteristic, the Heisenberg group of a nondegenerate alternating form has an irreducible representation with a given nontrivial central character, of dimension q^n, unique up to isomorphism, and it extends to the symplectic group (Stone-von Neumann and Weil, Gerardin 1977). The double cover, the Fourier model and the twisting character are not in the statement.
     - name: Langlands.JacquetLanglandsGL2
       kind: statement
       status: known
