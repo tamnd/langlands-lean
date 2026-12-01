@@ -3,9 +3,11 @@ Copyright (c) 2026 The langlands-lean authors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Langlands.Statements.LocalLanglands
+import Mathlib.Algebra.Central.Defs
 import Mathlib.FieldTheory.Minpoly.Field
 import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+import Mathlib.RingTheory.AdjoinRoot
 
 /-!
 # Matching elements of GL(2) and of a quaternion algebra
@@ -15,21 +17,26 @@ The statement `Langlands.JacquetLanglandsGL2` compares characters at an element 
 ## Main definitions
 
 * `Langlands.Quaternion.companion`: the companion matrix $\begin{pmatrix} 0 & -b \\ 1 & -a \end{pmatrix}$ of $X^2 + aX + b$.
+* `Langlands.Quaternion.evalRoot`: the map $K[X]/(\mu_d) \to D$ that sends $X$ to $d$.
 
 ## Main results
 
 * `Langlands.Quaternion.charpoly_companion`: its characteristic polynomial is $X^2 + aX + b$.
 * `Langlands.Quaternion.charpoly_mulLeft`: let $D$ be a division algebra of dimension $4$ over a field $K$, and let $d \in D$ with $d \notin K$ and $d^2 + ad + b = 0$. Then left multiplication by $d$ on $D$ has the characteristic polynomial $(X^2 + aX + b)^2$.
 * `Langlands.Quaternion.charpoly_lmul_eq_minpoly_sq`: if the minimal polynomial of $d$ has degree $2$, then the characteristic polynomial of left multiplication by $d$ is its square.
+* `Langlands.Quaternion.natDegree_minpoly_dvd`: the degree of each $d \in D$ over $K$ divides the dimension of $D$.
+* `Langlands.Quaternion.natDegree_minpoly_eq_two`: in a central division algebra of dimension $4$, each $d \notin K$ has degree $2$.
 * `Langlands.exists_isMatching`: over any field, each $d \in D^\times$ of degree $2$ matches the companion matrix of its minimal polynomial, which is regular elliptic when that polynomial is separable.
+* `Langlands.exists_isMatching_of_isCentral`: in a central division algebra of dimension $4$, each $d \notin K$ matches some $g$.
 
 ## Proof notes
 
 Let $A$ be the span of $1$ and $d$. It is closed under multiplication, and each nonzero $y = w_0 + w_1 d$ in $A$ has the conjugate $\bar y = (w_0 - a w_1) - w_1 d$ with $\bar y y = w_0^2 - a w_0 w_1 + b w_1^2 \ne 0$. So the inverse of $y$ is in $A$. Take $e \notin A$. The map $A \times A \to D$, $(x, y) \mapsto x + y e$, is injective: if $x + y e = 0$ with $y \ne 0$, then $e = -y^{-1} x \in A$. Both sides have dimension $4$, so it is a bijection. It turns left multiplication by $d$ into the product of two copies of multiplication by $d$ on $A$, whose matrix is the companion matrix.
 
+For the degree, $D$ is a vector space over the field $K[X]/(\mu_d)$, so the degree $n$ of $\mu_d$ divides $4$. If $n = 1$ then $d \in K$. If $n = 4$ then $K[X]/(\mu_d) \to D$ is a bijection, so $D$ is commutative and $d$ is central, hence in $K$.
+
 ## Still open
 
-* Each $d \notin K$ has degree $2$. This needs the tower law for the field $K[d]$ inside $D$ and the fact that $D$ is central.
 * Each regular elliptic $g$ matches some $d$. This needs the embedding of each quadratic extension of $K$ in $D$ (Hasse).
 
 ## References
@@ -256,6 +263,56 @@ theorem charpoly_lmul_eq_minpoly_sq (h4 : finrank K D = 4) {d : D}
     simp
   rw [hl, charpoly_mulLeft h4 hq hd, ← hμ]
 
+/-- The map $K[X]/(\mu_d) \to D$ that sends $X$ to $d$, for $\mu_d$ the minimal polynomial of $d$. -/
+noncomputable def evalRoot (d : D) : AdjoinRoot (minpoly K d) →ₐ[K] D :=
+  Ideal.Quotient.liftₐ _ (aeval d) fun a ha => by
+    obtain ⟨b, rfl⟩ := Ideal.mem_span_singleton'.1 ha
+    rw [map_mul, minpoly.aeval, mul_zero]
+
+/-- The degree of the minimal polynomial of $d$ divides the dimension of $D$: $D$ is a vector space over the field $K[X]/(\mu_d)$. -/
+theorem natDegree_minpoly_dvd (d : D) : (minpoly K d).natDegree ∣ finrank K D := by
+  have hint : IsIntegral K d := IsIntegral.of_finite K d
+  have : Fact (Irreducible (minpoly K d)) := ⟨minpoly.irreducible hint⟩
+  let : Module (AdjoinRoot (minpoly K d)) D := Module.compHom D (evalRoot d).toRingHom
+  have : IsScalarTower K (AdjoinRoot (minpoly K d)) D := ⟨fun c l x => by
+    change evalRoot d (c • l) * x = c • (evalRoot d l * x)
+    rw [map_smul, smul_mul_assoc]⟩
+  have h := Module.finrank_mul_finrank K (AdjoinRoot (minpoly K d)) D
+  rw [(AdjoinRoot.powerBasis (minpoly.ne_zero hint)).finrank, AdjoinRoot.powerBasis_dim] at h
+  exact ⟨_, h.symm⟩
+
+/-- In a central division algebra of dimension $4$, each $d \notin K$ has a minimal polynomial of degree $2$. -/
+theorem natDegree_minpoly_eq_two [Algebra.IsCentral K D] (h4 : finrank K D = 4) {d : D}
+    (hd : d ∉ Set.range (algebraMap K D)) : (minpoly K d).natDegree = 2 := by
+  have hint : IsIntegral K d := IsIntegral.of_finite K d
+  have hdvd := natDegree_minpoly_dvd (K := K) d
+  rw [h4] at hdvd
+  have hpos := minpoly.natDegree_pos hint
+  have hle : (minpoly K d).natDegree ≤ 4 := Nat.le_of_dvd (by norm_num) hdvd
+  have h1 : (minpoly K d).natDegree ≠ 1 := fun h => hd (minpoly.natDegree_eq_one_iff.1 h)
+  have h4' : (minpoly K d).natDegree ≠ 4 := by
+    intro hn
+    have : Fact (Irreducible (minpoly K d)) := ⟨minpoly.irreducible hint⟩
+    have hinj : Function.Injective (evalRoot (K := K) d) := (evalRoot d).toRingHom.injective
+    have : FiniteDimensional K (AdjoinRoot (minpoly K d)) :=
+      (AdjoinRoot.powerBasis (minpoly.ne_zero hint)).finite
+    have hrank : finrank K (AdjoinRoot (minpoly K d)) = finrank K D := by
+      rw [(AdjoinRoot.powerBasis (minpoly.ne_zero hint)).finrank, AdjoinRoot.powerBasis_dim, hn,
+        h4]
+    have hsurj : Function.Surjective (evalRoot (K := K) d) :=
+      (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hrank
+        (f := (evalRoot (K := K) d).toLinearMap)).1 hinj
+    have hcomm : ∀ a b : D, a * b = b * a := by
+      intro a b
+      obtain ⟨x, rfl⟩ := hsurj a
+      obtain ⟨y, rfl⟩ := hsurj b
+      rw [← map_mul, ← map_mul, mul_comm]
+    have hc : d ∈ Subalgebra.center K D :=
+      Subalgebra.mem_center_iff.2 fun y => hcomm _ _
+    obtain ⟨c, hc⟩ := Algebra.mem_bot.1 (Algebra.IsCentral.out hc)
+    exact hd ⟨c, hc⟩
+  interval_cases h : (minpoly K d).natDegree <;> simp_all
+
 end Quaternion
 
 open Quaternion
@@ -287,5 +344,14 @@ theorem exists_isMatching {D : Type u} [DivisionRing D] [Algebra K D] [FiniteDim
     exact minpoly.irreducible hint
   · rw [hc]
     exact hs
+
+/-- In a central division algebra $D$ of dimension $4$ over $K$, each $d \in D^\times$ with $d \notin K$ matches the companion matrix of its minimal polynomial. -/
+theorem exists_isMatching_of_isCentral {D : Type u} [DivisionRing D] [Algebra K D]
+    [Algebra.IsCentral K D] [FiniteDimensional K D] (h4 : Module.finrank K D = 4) (d : Dˣ)
+    (hd : (d : D) ∉ Set.range (algebraMap K D)) :
+    ∃ g : GL (Fin 2) K, IsMatching K g d ∧
+      (g : Matrix (Fin 2) (Fin 2) K).charpoly = minpoly K (d : D) ∧
+      ((minpoly K (d : D)).Separable → IsRegularElliptic K g) :=
+  exists_isMatching K h4 d (natDegree_minpoly_eq_two h4 hd)
 
 end Langlands
