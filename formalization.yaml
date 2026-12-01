@@ -4647,10 +4647,6 @@ status:
       kind: theorem
       status: proved
       note: 'A maximal isotropic subgroup for the pairing theta of the commutator gives a Heisenberg datum when the radical is B.'
-    - name: Langlands.Heisenberg.IsHeisenbergDatum.finrank_indSpace
-      kind: theorem
-      status: proved
-      note: 'The Heisenberg representation Ind_C^A chi has dimension [A : C].'
     - name: Langlands.HeisenbergWeil.exists_isLagrangian
       kind: theorem
       status: proved

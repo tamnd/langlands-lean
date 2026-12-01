@@ -31,7 +31,6 @@ This file proves that the representation $\eta = \mathrm{Ind}_C^A \chi$ is irred
 * `Langlands.Heisenberg.IsHeisenbergDatum.exists_eigenForm`: if $B$ acts on $W \neq 0$ through $\chi|_B$, then $W$ has a nonzero linear form $\mu$ with $\mu(\rho(c) w) = \chi(c) \mu(w)$ for $c \in C$.
 * `Langlands.Heisenberg.IsHeisenbergDatum.isIrreducible_indRep`: $\eta$ is irreducible.
 * `Langlands.Heisenberg.IsHeisenbergDatum.finiteDimensional_indSpace`: $\eta$ has finite dimension.
-* `Langlands.Heisenberg.IsHeisenbergDatum.finrank_indSpace`: $\dim \eta = [A : C]$.
 * `Langlands.Heisenberg.IsHeisenbergDatum.indRep_of_mem`: $B$ acts on $\eta$ through $\chi|_B$.
 * `Langlands.Heisenberg.IsHeisenbergDatum.exists_intertwiningMap_ne_zero`: each representation on which $B$ acts through $\chi|_B$ has a nonzero $A$-map to $\eta$.
 
@@ -43,7 +42,7 @@ On $\eta$ itself, $(P f)(x) = f(x) \sum_{q} \chi([x, q])$. By the maximality of 
 
 ## Still open
 
-The extension of $\eta$ to a larger group is not proved here. For the Heisenberg group of a symplectic space over a finite field, `Langlands.HeisenbergWeil` proves the uniqueness of $\eta$.
+The dimension formula $\dim \eta = [A : C]$ is `Langlands.Heisenberg.IsHeisenbergDatum.finrank_indSpace` in `Langlands.Local.EvenLevelDegree`. The extension of $\eta$ to a larger group is not proved here. For the Heisenberg group of a symplectic space over a finite field, `Langlands.HeisenbergWeil` proves the uniqueness of $\eta$.
 
 ## References
 
@@ -598,50 +597,6 @@ theorem finiteDimensional_indSpace : FiniteDimensional ℂ (indSpace χ) := by
   have hF : Function.Surjective F := fun f =>
     ⟨fun y => (f : A → ℂ) (Quotient.out y), (h.eq_sum_translate f).symm⟩
   exact Module.Finite.of_surjective F hF
-
-omit [B.FiniteIndex] in
-open scoped Classical in
-/-- The value of the translate $\eta(y^{-1}) f_0$ at $x$ is $1$ when $x y^{-1} = 1$, and $0$ when $x$ and $y$ lie in different cosets of $C$. -/
-theorem f₀_mul_inv_out (y y' : A ⧸ C) :
-    ((f₀ χ : indSpace χ) : A → ℂ) (Quotient.out y' * (Quotient.out y)⁻¹) =
-      if y = y' then 1 else 0 := by
-  have := h.normal_C
-  by_cases hy : y = y'
-  · subst hy
-    simp only [mul_inv_cancel, f₀_of_mem C.one_mem, ite_true]
-    exact congrArg Units.val (map_one χ)
-  · rw [ite_eq_right_iff.2 (fun h' => absurd h' hy), f₀_of_not_mem]
-    intro hc
-    apply hy
-    rw [← QuotientGroup.out_eq' y, ← QuotientGroup.out_eq' y', QuotientGroup.eq]
-    have h2 := C.inv_mem (h.conj_mem (Quotient.out y)⁻¹ hc)
-    have h3 : (Quotient.out y')⁻¹ * Quotient.out y ∈ C := by simpa [mul_assoc] using h2
-    simpa using C.inv_mem h3
-
-/-- **The dimension of the Heisenberg representation.** The dimension of `Langlands.Heisenberg.indSpace` is the index $[A : C]$. -/
-theorem finrank_indSpace : Module.finrank ℂ (indSpace χ) = C.index := by
-  classical
-  have : C.FiniteIndex := Subgroup.finiteIndex_of_le h.le
-  let : Fintype (A ⧸ C) := Fintype.ofFinite _
-  let F : (A ⧸ C → ℂ) →ₗ[ℂ] indSpace χ :=
-    { toFun := fun g => ∑ y : A ⧸ C, g y • indRep χ (Quotient.out y)⁻¹ (f₀ χ)
-      map_add' := fun g g' => by simp [add_smul, Finset.sum_add_distrib]
-      map_smul' := fun r g => by simp [Finset.smul_sum, smul_smul] }
-  have hF : Function.Surjective F := fun f =>
-    ⟨fun y => (f : A → ℂ) (Quotient.out y), (h.eq_sum_translate f).symm⟩
-  have hFi : Function.Injective F := by
-    intro g g' hg
-    funext y'
-    have e : ∀ g : A ⧸ C → ℂ, ((F g : indSpace χ) : A → ℂ) (Quotient.out y') = g y' := by
-      intro g
-      change ((∑ y : A ⧸ C, g y • indRep χ (Quotient.out y)⁻¹ (f₀ χ) : indSpace χ) : A → ℂ)
-        (Quotient.out y') = g y'
-      rw [Submodule.coe_sum, Finset.sum_apply]
-      simp only [Submodule.coe_smul, Pi.smul_apply, indRep_apply, h.f₀_mul_inv_out, smul_eq_mul,
-        mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
-    rw [← e g, ← e g', hg]
-  rw [← (LinearEquiv.ofBijective F ⟨hFi, hF⟩).finrank_eq, Module.finrank_fintype_fun_eq_card,
-    Subgroup.index, Nat.card_eq_fintype_card]
 
 end Irreducible
 

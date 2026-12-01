@@ -2,7 +2,7 @@
 Copyright (c) 2026 The langlands-lean authors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Langlands.Local.Heisenberg
+import Langlands.Local.EvenLevelDegree
 import Langlands.Statements.HeisenbergWeil
 
 /-!
