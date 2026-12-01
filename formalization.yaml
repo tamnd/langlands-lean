@@ -5960,3 +5960,75 @@ status:
       kind: theorem
       status: proved-mod
       note: 'proved-mod: JacquetLanglandsGL2 from JLCharacterIdentityExists, DiscreteSeriesHasEllipticCharacter, DiscreteSeriesEllipticDetermined, QuaternionCharacterTheory and LocalQuaternionSplitting'
+    - name: Langlands.LocalGL2.trivial_unitFilt_one_of_comp_normUnits
+      kind: theorem
+      status: proved
+      note: 'for L/K unramified and phi smooth, phi trivial on N(U^1_L) is trivial on U^1_K, for all p'
+    - name: Langlands.LocalGL2.TamePair.levelZeroClass_eq_of_iso'
+      kind: theorem
+      status: proved
+      note: 'isomorphic pairs of level zero have the same class, without 2 ne 0'
+    - name: Langlands.LocalGL2.TamePair.levelZeroClass_twist'
+      kind: theorem
+      status: proved
+      note: 'the twist rule for the classes of level zero, without 2 ne 0'
+    - name: Langlands.LocalGL2.TamePair.levelZeroClass_inv'
+      kind: theorem
+      status: proved
+      note: 'the contragredient rule for the classes of level zero, without 2 ne 0'
+    - name: Langlands.LocalGL2.levelZeroClasses
+      kind: def
+      status: proved
+      note: 'the classes pi_xi of the pairs of level zero, the twists of the depth zero supercuspidals'
+    - name: Langlands.LocalGL2.levelZeroParams
+      kind: def
+      status: proved
+      note: 'the classes of the tame parameters sigma(L, xi) of the pairs of level zero'
+    - name: Langlands.LocalGL2.levelZeroSetoid
+      kind: def
+      status: proved
+      note: 'the isomorphism of pairs, on the pairs of level zero'
+    - name: Langlands.LocalGL2.IsSupercuspidalEquiv
+      kind: def
+      status: proved
+      note: 'the properties of a bijection from the supercuspidal classes to the irreducible classes'
+    - name: Langlands.LocalGL2.IsPositiveLevelEquiv
+      kind: def
+      status: proved
+      note: 'the properties of a bijection between the classes that are not of level zero'
+    - name: Langlands.LocalGL2.exists_isSupercuspidalEquiv_of_isPositiveLevelEquiv
+      kind: theorem
+      status: proved
+      note: 'a bijection off level zero extends to all supercuspidal classes by pi_{xi mu_L} to sigma(L, xi), for all p'
+    - name: Langlands.LocalGL2.exists_isLanglandsMap_of_isSupercuspidalEquiv
+      kind: theorem
+      status: proved
+      note: 'a bijection on the supercuspidal classes glues with nsEquiv to a Langlands map, for all p'
+    - name: Langlands.localLanglandsGL2_of_isSupercuspidalEquiv
+      kind: theorem
+      status: proved
+      note: 'the body of LocalLanglandsGL2 for K from a bijection on the supercuspidal classes, for all p'
+    - name: Langlands.LocalLanglandsGL2DyadicSupercuspidal
+      kind: def
+      status: proved
+      note: 'for 2 = 0 in the residue field, a bijection on the supercuspidal classes with IsSupercuspidalEquiv'
+    - name: Langlands.LocalLanglandsGL2DyadicPositiveLevel
+      kind: def
+      status: proved
+      note: 'for 2 = 0 in the residue field, a bijection off level zero with IsPositiveLevelEquiv'
+    - name: Langlands.localLanglandsGL2DyadicSupercuspidal_of_positiveLevel
+      kind: theorem
+      status: proved
+      note: 'the positive level hypothesis gives the supercuspidal hypothesis, level zero being proved for all p'
+    - name: Langlands.localLanglandsGL2_of_dyadicSupercuspidal
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: LocalLanglandsGL2 from LocalLanglandsGL2DyadicSupercuspidal, the non-supercuspidal part being proved for all p'
+    - name: Langlands.localLanglandsGL2_of_dyadicPositiveLevel
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: LocalLanglandsGL2 from LocalLanglandsGL2DyadicPositiveLevel, the non-supercuspidal and level zero parts being proved for all p'
+    - name: Langlands.localLanglandsGL2Dyadic_of_positiveLevel
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: LocalLanglandsGL2Dyadic from LocalLanglandsGL2DyadicPositiveLevel'
