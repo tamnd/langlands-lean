@@ -5636,3 +5636,31 @@ status:
       kind: theorem
       status: proved
       note: 'the Selberg trace formula by conjugacy classes for a discrete torsion free cocompact subgroup (T7-02)'
+    - name: Langlands.LocalGL2.IsNSEquiv
+      kind: def
+      status: proved
+      note: 'the properties of a bijection off the supercuspidal classes, as in NonSupercuspidalLLC, for a fixed bijection'
+    - name: Langlands.LocalGL2.isNSEquiv_nsEquiv
+      kind: theorem
+      status: proved
+      note: 'the explicit bijection nsEquiv has the properties IsNSEquiv'
+    - name: Langlands.LocalGL2.exists_isLanglandsMap_two_of_isNSEquiv
+      kind: theorem
+      status: proved
+      note: 'the glued bijection is a Langlands map, equal to e off the supercuspidal classes, with irreducible images of the supercuspidal classes'
+    - name: Langlands.localLanglandsGL2_of_two_ne_zero
+      kind: theorem
+      status: proved
+      note: 'the body of LocalLanglandsGL2, with its explicit clauses, for K with 2 ne 0 in the residue field'
+    - name: Langlands.LocalLanglandsGL2Dyadic
+      kind: def
+      status: proved
+      note: 'the body of LocalLanglandsGL2 for residue characteristic 2, the named hypothesis of localLanglandsGL2_of_dyadic'
+    - name: Langlands.localLanglandsGL2_of_dyadic
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: LocalLanglandsGL2 for all p from LocalLanglandsGL2Dyadic, the case p odd being proved'
+    - name: Langlands.localLanglandsGL2_iff_dyadic
+      kind: theorem
+      status: proved
+      note: 'LocalLanglandsGL2 is equivalent to its dyadic case'
