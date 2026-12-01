@@ -3,6 +3,7 @@ Copyright (c) 2026 The langlands-lean authors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Langlands.Local.CharacterValue
+import Langlands.Local.QuaternionEmbedding
 import Langlands.Statements.LocalLanglands
 
 /-!
@@ -26,6 +27,8 @@ The statement `Langlands.JacquetLanglandsGL2` asks for a unique bijection $\math
 * `Langlands.HasJLCharacterIdentity.iso_right`: two representations of $D^\times$ in the identity with the same discrete series are isomorphic.
 * `Langlands.HasJLCharacterIdentity.iso_left`: two discrete series in the identity with the same representation of $D^\times$ are isomorphic.
 * `Langlands.jacquetLanglandsGL2_of_hypotheses`: the five hypotheses imply `Langlands.JacquetLanglandsGL2`.
+* `Langlands.ellipticHasQuaternionMatch_of_localQuaternionSplitting`: hypothesis 5 follows from `Langlands.LocalQuaternionSplitting`.
+* `Langlands.jacquetLanglandsGL2_of_splitting`: the same reduction, with `Langlands.LocalQuaternionSplitting` as hypothesis 5.
 
 ## Proof notes
 
@@ -37,7 +40,7 @@ If $\pi_1$ and $\pi_2$ are both in the identity with $\pi'$, take a regular elli
 
 ## Still open
 
-* Hypothesis 5 is the converse of `Langlands.exists_isMatching_of_isCentral`. It needs the embedding of each separable quadratic extension of $K$ in $D$.
+* Hypothesis 5 follows from `Langlands.LocalQuaternionSplitting` (`Langlands.ellipticHasQuaternionMatch_of_localQuaternionSplitting`). That each separable quadratic extension of $K$ splits $D$ is not formalized.
 * Hypothesis 4 holds since each irreducible smooth representation of the group $D^\times$, compact modulo its centre, has finite dimension; then `Langlands.SmoothRep.isCharacterValue_iff_trace` gives the character as a trace. The topology of $D^\times$ and the linear independence of characters are not formalized.
 * Hypotheses 1, 2 and 3 are deep results of harmonic analysis on $GL_2(K)$: the comparison of trace formulas, the local constancy of characters on the regular set, and the orthogonality relations for elliptic characters.
 
@@ -231,5 +234,18 @@ theorem jacquetLanglandsGL2_of_hypotheses (h₁ : JLCharacterIdentityExists.{u})
   refine IrrSmooth.mk_eq_of_iso (HasJLCharacterIdentity.iso_right
     (hchar _ x.2.choose_spec.2) hθ hθdet
     (hJL x x.2.choose π' x.2.choose_spec.1 hπ') (hσ x))
+
+/-- **Matching follows from the splitting of quaternion algebras.** The local splitting fact `Langlands.LocalQuaternionSplitting` implies the matching hypothesis `Langlands.EllipticHasQuaternionMatch`. -/
+theorem ellipticHasQuaternionMatch_of_localQuaternionSplitting
+    (H : LocalQuaternionSplitting.{u}) : EllipticHasQuaternionMatch.{u} :=
+  fun K _ _ _ _ D _ _ _ _ h4 _ hg => exists_isMatching_of_isRegularElliptic H K D h4 hg
+
+/-- **The local Jacquet-Langlands correspondence, with the splitting hypothesis.** This is `Langlands.jacquetLanglandsGL2_of_hypotheses` with the matching hypothesis replaced by the splitting of the quaternion algebra over each separable quadratic extension (`Langlands.LocalQuaternionSplitting`). -/
+theorem jacquetLanglandsGL2_of_splitting (h₁ : JLCharacterIdentityExists.{u})
+    (h₂ : DiscreteSeriesHasEllipticCharacter.{u}) (h₃ : DiscreteSeriesEllipticDetermined.{u})
+    (h₄ : QuaternionCharacterTheory.{u}) (h₅ : LocalQuaternionSplitting.{u}) :
+    JacquetLanglandsGL2.{u} :=
+  jacquetLanglandsGL2_of_hypotheses h₁ h₂ h₃ h₄
+    (ellipticHasQuaternionMatch_of_localQuaternionSplitting h₅)
 
 end Langlands

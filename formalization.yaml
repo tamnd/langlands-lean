@@ -5952,3 +5952,11 @@ status:
       kind: theorem
       status: proved-mod
       note: 'proved-mod: LocalQuaternionSplitting. Each regular elliptic g in GL_2(K) matches some d in D^x for the quaternion division algebra D over a nonarchimedean local field K'
+    - name: Langlands.ellipticHasQuaternionMatch_of_localQuaternionSplitting
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: LocalQuaternionSplitting. The matching hypothesis EllipticHasQuaternionMatch of the Jacquet-Langlands reduction'
+    - name: Langlands.jacquetLanglandsGL2_of_splitting
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: JacquetLanglandsGL2 from JLCharacterIdentityExists, DiscreteSeriesHasEllipticCharacter, DiscreteSeriesEllipticDetermined, QuaternionCharacterTheory and LocalQuaternionSplitting'

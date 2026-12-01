@@ -34,7 +34,7 @@ The commutator of $x$ and $y$ in `Heis B` is $(0, 2 B(x, y))$. A maximal isotrop
 
 ## Still open
 
-* Part 2 of `Langlands.HeisenbergWeilFinite`, the extension of the Heisenberg representation to the symplectic group (the Weil representation).
+* Nothing for `Langlands.HeisenbergWeilFinite`. Part 2, the Weil representation, is proved in `Langlands.Local.Weil`.
 
 ## References
 
