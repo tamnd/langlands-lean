@@ -5612,3 +5612,19 @@ status:
       kind: theorem
       status: proved
       note: 'the Selberg trace formula for a discrete torsion free cocompact subgroup and a compact open K (T7-02)'
+    - name: Langlands.TraceFormula.classMap_bijective
+      kind: theorem
+      status: proved
+      note: 'for a free action, the pairs of a conjugacy class and an orbit of its centralizer are in bijection with the pairs of an orbit and an element of the group'
+    - name: Langlands.TraceFormula.trace_kerOp_eq_sum_conjClasses
+      kind: theorem
+      status: proved
+      note: 'the pre-trace formula for a free action, regrouped by the conjugacy classes'
+    - name: Langlands.TraceFormula.trace_heckeOp_eq_sum_conjClasses
+      kind: theorem
+      status: proved
+      note: 'the Selberg trace formula by conjugacy classes for a neat cocompact subgroup and a compact open K (T7-02)'
+    - name: Langlands.TraceFormula.trace_heckeOp_eq_sum_conjClasses_of_torsionFree
+      kind: theorem
+      status: proved
+      note: 'the Selberg trace formula by conjugacy classes for a discrete torsion free cocompact subgroup (T7-02)'

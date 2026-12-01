@@ -2,7 +2,7 @@
 Copyright (c) 2026 The langlands-lean authors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Langlands.TraceFormula.PreTrace
+import Langlands.TraceFormula.Classes
 import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.Topology.Algebra.Group.Quotient
 import Mathlib.Topology.Algebra.OpenSubgroup
@@ -29,14 +29,15 @@ The functions on $\Gamma \backslash G / K$ are the $K$-fixed vectors of $L^2(\Ga
 * `Langlands.TraceFormula.isNeat_of_torsionFree`: a discrete torsion free subgroup is neat with respect to a compact subgroup.
 * `Langlands.TraceFormula.trace_heckeOp`: the trace formula for a neat cocompact subgroup.
 * `Langlands.TraceFormula.trace_heckeOp_of_torsionFree`: the trace formula for a discrete torsion free cocompact subgroup.
+* `Langlands.TraceFormula.trace_heckeOp_eq_sum_conjClasses`: the trace formula by conjugacy classes, $\operatorname{tr} R(f) = \sum_{[\gamma]} \sum_{x \in \Gamma_\gamma \backslash G / K} f(x^{-1} \gamma x)$.
 
 ## Proof notes
 
-The kernel $f(x^{-1} y)$ is well defined on $G / K$ because $f$ is bi-$K$-invariant, and it is invariant under $\Gamma$. Its rows are finite: the cosets $y K$ with $f(x^{-1} y) \neq 0$ lie in the image of the compact set $x \operatorname{supp} f$ in the discrete space $G / K$. The space $\Gamma \backslash G / K$ is finite because it is the image of the compact set $C$. A neat subgroup acts freely on $G / K$, so the pre-trace formula `Langlands.TraceFormula.trace_kerOp_of_free` applies. For a discrete torsion free $\Gamma$, the group $\Gamma \cap x K x^{-1}$ is compact and discrete, so finite, so trivial.
+The kernel $f(x^{-1} y)$ is well defined on $G / K$ because $f$ is bi-$K$-invariant, and it is invariant under $\Gamma$. Its rows are finite: the cosets $y K$ with $f(x^{-1} y) \neq 0$ lie in the image of the compact set $x \operatorname{supp} f$ in the discrete space $G / K$. The space $\Gamma \backslash G / K$ is finite because it is the image of the compact set $C$. A neat subgroup acts freely on $G / K$, so the pre-trace formula `Langlands.TraceFormula.trace_kerOp_of_free` applies, and its form by conjugacy classes `Langlands.TraceFormula.trace_kerOp_eq_sum_conjClasses`. For a discrete torsion free $\Gamma$, the group $\Gamma \cap x K x^{-1}$ is compact and discrete, so finite, so trivial.
 
 ## Still open
 
-* The regrouping by conjugacy classes: $\operatorname{tr} R(f) = \sum_{[\gamma]} \sum_{x \in \Gamma_\gamma \backslash G / K} f(x^{-1} \gamma x)$, and then $\sum_{[\gamma]} \operatorname{vol}(\Gamma_\gamma \backslash G_\gamma) O_\gamma(f)$ with orbital integrals.
+* The orbital integrals: the inner sum over $\Gamma_\gamma \backslash G / K$ is $\operatorname{vol}(\Gamma_\gamma \backslash G_\gamma) O_\gamma(f)$, which needs the Haar measures of $G_\gamma$ and $G$.
 * The spectral side: the decomposition of $L^2(\Gamma \backslash G)$ into irreducible representations with finite multiplicities, and $\operatorname{tr} R(f) = \sum_\pi m(\pi) \operatorname{tr} \pi(f)$.
 * A subgroup $\Gamma$ with torsion, where the action on $G / K$ is not free. The general pre-trace formula `Langlands.TraceFormula.trace_kerOp` still applies.
 * A real Lie group $G$, where $\Gamma \backslash G / K$ is not finite and $R(f)$ is an operator of trace class.
@@ -209,6 +210,34 @@ theorem trace_heckeOp_of_torsionFree [T2Space G] [DiscreteTopology Γ] (hK : IsO
     LinearMap.trace ℂ _ (heckeOp Γ hK hf hc) =
       ∑ᶠ q : orbitRel.Quotient Γ (G ⧸ K), ∑ᶠ γ : Γ, f (q.out.out⁻¹ * γ * q.out.out) :=
   trace_heckeOp Γ hK hΓ (isNeat_of_torsionFree hKc htf) hf hc
+
+/-- **The Selberg trace formula by conjugacy classes** (T7-02). Under the assumptions of `Langlands.TraceFormula.trace_heckeOp`,
+$$\operatorname{tr} R(f) = \sum_{[\gamma]} \sum_{x \in \Gamma_\gamma \backslash G / K} f(x^{-1} \gamma x),$$
+where $[\gamma]$ runs over the conjugacy classes of `Γ` and $\Gamma_\gamma$ is the centralizer of $\gamma$ in `Γ`. Only finitely many terms are nonzero. -/
+theorem trace_heckeOp_eq_sum_conjClasses (hK : IsOpen (K : Set G)) (hΓ : IsCocompact Γ)
+    (hn : IsNeat Γ K) (hf : IsBiInvariant K f) (hc : HasCompactSupport f) :
+    LinearMap.trace ℂ _ (heckeOp Γ hK hf hc) =
+      ∑ᶠ c : orbitRel.Quotient (ConjAct Γ) Γ,
+        ∑ᶠ z : orbitRel.Quotient (Subgroup.centralizer ({c.out} : Set Γ)) (G ⧸ K),
+          f (z.out.out⁻¹ * c.out * z.out.out) := by
+  have := finite_quotient hK hΓ
+  rw [heckeOp, trace_kerOp_eq_sum_conjClasses _ fun γ a => hn.eq_one]
+  congr 1
+  funext c
+  congr 1
+  funext z
+  conv_lhs => rw [← QuotientGroup.out_eq' z.out, smul_mk]
+  rw [heckeKer_mk, mul_assoc]
+
+/-- **The Selberg trace formula by conjugacy classes, for a discrete torsion free cocompact subgroup** (T7-02). -/
+theorem trace_heckeOp_eq_sum_conjClasses_of_torsionFree [T2Space G] [DiscreteTopology Γ]
+    (hK : IsOpen (K : Set G)) (hKc : IsCompact (K : Set G)) (hΓ : IsCocompact Γ)
+    (htf : ∀ γ : Γ, IsOfFinOrder γ → γ = 1) (hf : IsBiInvariant K f) (hc : HasCompactSupport f) :
+    LinearMap.trace ℂ _ (heckeOp Γ hK hf hc) =
+      ∑ᶠ c : orbitRel.Quotient (ConjAct Γ) Γ,
+        ∑ᶠ z : orbitRel.Quotient (Subgroup.centralizer ({c.out} : Set Γ)) (G ⧸ K),
+          f (z.out.out⁻¹ * c.out * z.out.out) :=
+  trace_heckeOp_eq_sum_conjClasses Γ hK hΓ (isNeat_of_torsionFree hKc htf) hf hc
 
 end Trace
 
