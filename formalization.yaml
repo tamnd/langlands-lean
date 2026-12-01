@@ -5576,3 +5576,23 @@ status:
       kind: theorem
       status: proved
       note: 'CompactCoeffAdmissible holds with no input'
+    - name: Langlands.TraceFormula.trace_kerOp
+      kind: theorem
+      status: proved
+      note: 'the pre-trace formula: the trace of the operator of an invariant kernel on the functions on a finite orbit space is the sum of the kernel over the orbits'
+    - name: Langlands.TraceFormula.trace_kerOp_of_free
+      kind: theorem
+      status: proved
+      note: 'the pre-trace formula for a free action, as a sum over the orbits and the group'
+    - name: Langlands.TraceFormula.finsum_eq_finsum_orbits
+      kind: theorem
+      status: proved
+      note: 'the sum of an invariant function over a finite set is the sum over the orbits of the size of the orbit times the value'
+    - name: Langlands.TraceFormula.card_mul_trace_rightConv
+      kind: theorem
+      status: proved
+      note: '|Gamma| tr R(f) is the sum over x in G and gamma in Gamma of f(x^-1 gamma x)'
+    - name: Langlands.TraceFormula.trace_rightConv_eq_sum_conjClasses
+      kind: theorem
+      status: proved
+      note: 'the trace formula for a finite group (T7-01): tr R(f) on the functions on Gamma\G is the sum over the conjugacy classes of Gamma of |Gamma_gamma|^-1 times the sum of f over the conjugates of gamma'
