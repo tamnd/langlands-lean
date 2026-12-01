@@ -30,7 +30,8 @@ Let $W$ be a stable subspace. If $W$ contains the line $L$ of $\chi \circ \det$ 
 
 ## Open parts
 
-The other reducible case, $\chi_1 = \chi_2 |\cdot|$, is not proved. There $\chi \circ \det$ is a quotient and not a subspace, and the unique proper nonzero stable subspace is the kernel of the map onto it. A proof without integration would show that each nonzero stable subspace contains $V(N)$ and the torus eigenvector for $\chi_1 \otimes \chi_2$ modulo $V(N)$, but this is not done here. The file also does not give a name to $\chi \mathrm{St}$ apart from the quotient of `Langlands/Smooth/ReducibleCase.lean`.
+* The other reducible case, $\chi_1 = \chi_2 |\cdot|$, is in `Langlands/Smooth/LengthTwo.lean`. There $\chi \circ \det$ is a quotient and not a subspace, and `Langlands.steinbergSub_isIrreducible` proves that the kernel of the map onto it is irreducible.
+* The file does not give a name to $\chi \mathrm{St}$ apart from the quotient of `Langlands/Smooth/ReducibleCase.lean`.
 
 ## References
 
