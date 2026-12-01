@@ -5688,3 +5688,67 @@ status:
       kind: theorem
       status: proved
       note: 'In that setting the character value is unique.'
+    - name: Langlands.Quaternion.companion
+      kind: def
+      status: proved
+      note: 'the companion matrix of X^2 + aX + b'
+    - name: Langlands.Quaternion.charpoly_companion
+      kind: theorem
+      status: proved
+      note: 'the companion matrix of X^2 + aX + b has characteristic polynomial X^2 + aX + b'
+    - name: Langlands.Quaternion.iota
+      kind: def
+      status: proved
+      note: 'the map K^2 to D sending w to w_0 + w_1 d'
+    - name: Langlands.Quaternion.iota_apply
+      kind: theorem
+      status: proved
+      note: 'iota w is w_0 + w_1 d'
+    - name: Langlands.Quaternion.iota_mul
+      kind: theorem
+      status: proved
+      note: 'the span of 1 and d is closed under multiplication, by the companion matrix'
+    - name: Langlands.Quaternion.iota_companion
+      kind: theorem
+      status: proved
+      note: 'd times iota w is iota of the companion matrix applied to w'
+    - name: Langlands.Quaternion.iota_injective
+      kind: theorem
+      status: proved
+      note: '1 and d are linearly independent when d is not in K'
+    - name: Langlands.Quaternion.iota_inv_mem
+      kind: theorem
+      status: proved
+      note: 'the inverse of a nonzero element of the span of 1 and d lies in that span, by the conjugate and the norm'
+    - name: Langlands.Quaternion.phi
+      kind: def
+      status: proved
+      note: 'the map K^2 x K^2 to D sending (x, y) to x + y e'
+    - name: Langlands.Quaternion.phi_apply
+      kind: theorem
+      status: proved
+      note: 'phi (x, y) is iota x + iota y times e'
+    - name: Langlands.Quaternion.phi_injective
+      kind: theorem
+      status: proved
+      note: 'x + y e = 0 forces x = y = 0 when e is not in the span of 1 and d'
+    - name: Langlands.Quaternion.phi_comm
+      kind: theorem
+      status: proved
+      note: 'phi turns left multiplication by d into two copies of the companion matrix'
+    - name: Langlands.Quaternion.charpoly_mulLeft
+      kind: theorem
+      status: proved
+      note: 'left multiplication by d on a division algebra of dimension 4 has characteristic polynomial (X^2 + aX + b)^2'
+    - name: Langlands.Quaternion.minpoly_eq_of_natDegree_two
+      kind: theorem
+      status: proved
+      note: 'a monic polynomial of degree 2 written by its coefficients'
+    - name: Langlands.Quaternion.charpoly_lmul_eq_minpoly_sq
+      kind: theorem
+      status: proved
+      note: 'left multiplication by d of degree 2 has characteristic polynomial the square of the minimal polynomial'
+    - name: Langlands.exists_isMatching
+      kind: theorem
+      status: proved
+      note: 'each d of degree 2 in D of dimension 4 matches the companion matrix of its minimal polynomial, regular elliptic when the polynomial is separable'
