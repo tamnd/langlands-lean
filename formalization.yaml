@@ -5748,7 +5748,23 @@ status:
       kind: theorem
       status: proved
       note: 'left multiplication by d of degree 2 has characteristic polynomial the square of the minimal polynomial'
+    - name: Langlands.Quaternion.evalRoot
+      kind: def
+      status: proved
+      note: 'the map K[X]/(mu_d) to D sending X to d'
+    - name: Langlands.Quaternion.natDegree_minpoly_dvd
+      kind: theorem
+      status: proved
+      note: 'the degree of d over K divides the dimension of D, by the tower law over K[X]/(mu_d)'
+    - name: Langlands.Quaternion.natDegree_minpoly_eq_two
+      kind: theorem
+      status: proved
+      note: 'in a central division algebra of dimension 4 each d not in K has degree 2'
     - name: Langlands.exists_isMatching
       kind: theorem
       status: proved
       note: 'each d of degree 2 in D of dimension 4 matches the companion matrix of its minimal polynomial, regular elliptic when the polynomial is separable'
+    - name: Langlands.exists_isMatching_of_isCentral
+      kind: theorem
+      status: proved
+      note: 'in a central division algebra of dimension 4 each d not in K matches the companion matrix of its minimal polynomial'
