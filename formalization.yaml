@@ -5832,3 +5832,59 @@ status:
       kind: theorem
       status: proved
       note: 'the square of the sum of psi(x^2) is sgn(-1) q'
+    - name: Langlands.SmoothRep.HasCharacter
+      kind: def
+      status: proved
+      note: 'the character values of a smooth representation are given by a function theta'
+    - name: Langlands.HasJLCharacterIdentity
+      kind: def
+      status: proved
+      note: 'the character identity theta_pi(g) = -theta_pi''(d) for regular elliptic g and matching d, the condition of JacquetLanglandsGL2'
+    - name: Langlands.JLCharacterIdentityExists
+      kind: def
+      status: proved
+      note: 'hypothesis: the local character identity of Jacquet and Langlands in both directions, each discrete series has a partner on D^x and each irreducible representation of D^x has a partner in the discrete series (Jacquet-Langlands 1970, Deligne-Kazhdan-Vigneras 1984, Badulescu 2002)'
+    - name: Langlands.DiscreteSeriesHasEllipticCharacter
+      kind: def
+      status: proved
+      note: 'hypothesis: the character of a discrete series of GL_2(K) has a value at each regular elliptic element (Harish-Chandra, Jacquet-Langlands 1970 section 7)'
+    - name: Langlands.DiscreteSeriesEllipticDetermined
+      kind: def
+      status: proved
+      note: 'hypothesis: two discrete series of GL_2(K) with the same character on the regular elliptic set are isomorphic (orthogonality relations, Kazhdan 1986, Clozel 1991)'
+    - name: Langlands.QuaternionCharacterTheory
+      kind: def
+      status: proved
+      note: 'hypothesis: the characters of irreducible representations of D^x are functions, and they determine the representation on the elements that match a regular elliptic element (finite dimension and linear independence of characters, Bushnell-Henniart section 54)'
+    - name: Langlands.EllipticHasQuaternionMatch
+      kind: def
+      status: proved
+      note: 'hypothesis: each regular elliptic g in GL_2(K) matches some d in D^x, since each separable quadratic extension of K embeds in D (Hasse, Serre Local fields XIII)'
+    - name: Langlands.HasJLCharacterIdentity.of_iso
+      kind: theorem
+      status: proved
+      note: 'the character identity only depends on the isomorphism classes'
+    - name: Langlands.HasJLCharacterIdentity.iso_right
+      kind: theorem
+      status: proved
+      note: 'two representations of D^x in the character identity with the same discrete series are isomorphic'
+    - name: Langlands.HasJLCharacterIdentity.iso_left
+      kind: theorem
+      status: proved
+      note: 'two discrete series in the character identity with the same representation of D^x are isomorphic'
+    - name: Langlands.IrrSmooth.iso_of_mk_eq
+      kind: theorem
+      status: proved
+      note: 'two irreducible representations with the same class are isomorphic'
+    - name: Langlands.IrrSmooth.mk_eq_of_iso
+      kind: theorem
+      status: proved
+      note: 'two isomorphic irreducible representations have the same class'
+    - name: Langlands.IrrSmooth.exists_mk_eq
+      kind: theorem
+      status: proved
+      note: 'each class of irreducible representations has a representative'
+    - name: Langlands.jacquetLanglandsGL2_of_hypotheses
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: JacquetLanglandsGL2 from JLCharacterIdentityExists, DiscreteSeriesHasEllipticCharacter, DiscreteSeriesEllipticDetermined, QuaternionCharacterTheory and EllipticHasQuaternionMatch. The bijection, its uniqueness and the independence of representatives are proved.'

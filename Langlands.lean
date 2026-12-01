@@ -285,6 +285,7 @@ import Langlands.Local.CharacterValue
 import Langlands.Local.QuaternionMatching
 import Langlands.Local.QuadraticCharNorm
 import Langlands.Local.QuadraticGaussSum
+import Langlands.Local.JacquetLanglandsReduction
 
 /-!
 # The Langlands program in Lean
