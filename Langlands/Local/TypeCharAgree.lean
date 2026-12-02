@@ -7,7 +7,7 @@ import Langlands.Local.TypeIndependent
 /-!
 # The type characters agree on the units
 
-This file proves `Langlands.LocalGL2.TypeCharUnitsAgree K` for each non-archimedean local field $K$, and so `Langlands.LocalGL2.TypeRepIndependent K` (Bushnell and Henniart, 15.6 and §19). Let $D$ and $D'$ be two data for one tame admissible pair $(L/K, \xi)$ with the same chain order $\mathfrak{A}$ and the same basis. The claim is that $\Lambda$ and $\Lambda'$ agree on $U^m_{\mathfrak{A}}$, $m = [(n+1)/2]$, when $p \ne 2$.
+This file proves `Langlands.LocalGL2.TypeCharUnitsAgree K` for each non-archimedean local field $K$, and so `Langlands.LocalGL2.TypeRepIndependent K` (Bushnell and Henniart, 15.6 and §19). Let $D$ and $D'$ be two data for one tame admissible pair $(L/K, \xi)$ with the same chain order $\mathfrak{A}$ and the same basis. The claim is that $\Lambda$ and $\Lambda'$ agree on $U^m_{\mathfrak{A}}$, $m = [(n+1)/2]$, when $p \ne 2$. The descent below also holds when $p = 2$ and $L/K$ is unramified.
 
 The proof does not compare $\psi$ with $\psi'$, $\alpha$ with $\alpha'$ or $\chi$ with $\chi'$. It uses only three facts about the quotient $\theta = \Lambda' \Lambda^{-1}$ on $J = L^\times U^m_{\mathfrak{A}}$: $\theta$ is trivial on $L^\times$, $\theta$ is trivial on $U^N_{\mathfrak{A}}$ for some $N$, and $\theta$ takes values in a commutative group.
 
@@ -19,7 +19,9 @@ This file has no new definitions.
 
 * `Langlands.LocalGL2.exists_embGL_eq_of_commute`: an element of $GL_2(K)$ that commutes with the matrix of $y \in L \setminus K$ is in $L^\times$.
 * `Langlands.LocalGL2.unitsFilt_le_of_two_mul_le`: one step of the descent from $U^{2j}_{\mathfrak{A}}$ to $U^j_{\mathfrak{A}}$.
-* `Langlands.LocalGL2.unitsFilt_le_of_commutator_mem`: for $p \ne 2$, a subgroup of $GL_2(F)$ that contains $E^\times$, the commutators of $E^\times$ with $U^m_{\mathfrak{A}}$ and some $U^N_{\mathfrak{A}}$ contains $U^m_{\mathfrak{A}}$.
+* `Langlands.LocalGL2.exists_sub_galConj_inv_mem`: for $p = 2$ and $E/F$ unramified, an integer $\beta$ of $E$ with $\beta - \sigma(\beta)$ a unit.
+* `Langlands.LocalGL2.unitsFilt_le_of_two_mul_le_of_sub_galConj`: the same step from such a $\beta$, with no condition on $p$.
+* `Langlands.LocalGL2.unitsFilt_le_of_commutator_mem`: for $E/F$ tamely ramified, a subgroup of $GL_2(F)$ that contains $E^\times$, the commutators of $E^\times$ with $U^m_{\mathfrak{A}}$ and some $U^N_{\mathfrak{A}}$ contains $U^m_{\mathfrak{A}}$.
 * `Langlands.LocalGL2.TameDatum.exists_Λ_eq_one`: the character $\Lambda$ of a datum is trivial on some $U^N_{\mathfrak{A}}$.
 * `Langlands.LocalGL2.typeCharUnitsAgree`: the statement `Langlands.LocalGL2.TypeCharUnitsAgree K`.
 * `Langlands.LocalGL2.typeRepIndependent`: the statement `Langlands.LocalGL2.TypeRepIndependent K`.
@@ -28,7 +30,11 @@ This file has no new definitions.
 
 Let $H$ be the kernel of $\theta$, as a subgroup of $GL_2(K)$. It contains $L^\times$, because $\Lambda$ and $\Lambda'$ both equal $\xi$ on $L^\times$. It contains each commutator of $J$, because $\mathbb{C}^\times$ is commutative. It contains $U^N_{\mathfrak{A}}$ for a large $N$, because $\psi_\alpha$ is trivial on $U^{n+1}_{\mathfrak{A}}$ and $\det$ maps $U^{2k}_{\mathfrak{A}}$ into $U^k_K$.
 
-The descent shows that $U^{2j}_{\mathfrak{A}} \le H$ implies $U^j_{\mathfrak{A}} \le H$ for $j \ge m$. Since $p \ne 2$, there is $y \in L \setminus K$ with $y^2 \in K$. Let $g$ be the image of $y$. Then $g^2$ is central. Let $u \in U^j_{\mathfrak{A}}$. The average $p = (u + g u g^{-1}) / 2$ is in $U^j_{\mathfrak{A}}$ and commutes with $g$, so $p \in L^\times$ and $p \in H$. The element $w = p^{-1} u$ satisfies $w + g w g^{-1} = 2$. Let $h = 1 + (w - 1)/2$. Then $g h g^{-1} = 1 - (w - 1)/2$ commutes with $h$, so $h \cdot g h g^{-1}$ commutes with $g$ and is in $H$. Thus $h^2 \in H$, since $h^2$ differs from $h \cdot g h g^{-1}$ by a commutator. Finally $h^{-2} w - 1 = -h^{-2} ((w - 1)/2)^2$ is in $\mathfrak{P}^{2j}_{\mathfrak{A}}$, so $u = p \, h^2 \, (h^{-2} w)$ is in $H$. Start at $U^{2^N m}_{\mathfrak{A}} \le U^N_{\mathfrak{A}}$ and apply the step $N$ times.
+The descent shows that $U^{2j}_{\mathfrak{A}} \le H$ implies $U^j_{\mathfrak{A}} \le H$ for $j \ge m$. Since $p \ne 2$, there is $y \in L \setminus K$ with $y^2 \in K$. Let $g$ be the image of $y$. Then $g^2$ is central. Let $u \in U^j_{\mathfrak{A}}$. The average $p = (u + g u g^{-1}) / 2$ is in $U^j_{\mathfrak{A}}$ and commutes with $g$, so $p \in L^\times$ and $p \in H$. The element $w = p^{-1} u$ satisfies $w + g w g^{-1} = 2$. Let $h = 1 + (w - 1)/2$. Then $g h g^{-1} = 1 - (w - 1)/2$ commutes with $h$, so $h \cdot g h g^{-1}$ commutes with $g$ and is in $H$. Thus $h^2 \in H$, since $h^2$ differs from $h \cdot g h g^{-1}$ by a commutator. Finally $h^{-2} w - 1 = -h^{-2} ((w - 1)/2)^2$ is in $\mathfrak{P}^{2j}_{\mathfrak{A}}$, so $u = p \, h^2 \, (h^{-2} w)$ is in $H$.
+
+If $p = 2$, then $L/K$ is unramified, and the step does not divide by $2$. Take $\beta \in \mathcal{O}_L$ such that $\delta = \beta - \sigma(\beta)$ is a unit (`Langlands.LocalGL2.exists_sub_galConj_inv_mem`). Let $B$ and $B'$ be the matrices of $\beta$ and $\sigma(\beta)$. The element $p = (u B - B' u) \delta^{-1}$ is in $U^j_{\mathfrak{A}}$ and commutes with $B$, because $B + B'$ and $B B'$ are scalars. So $p \in L^\times$ and $p \in H$. The element $Z = p^{-1} u - 1$ satisfies $B Z = Z B'$. Let $Z' = -Z B \delta^{-1}$ and $b = 1 + Z'$. Then $B b B^{-1} = b + Z$, so the commutator $c = B b B^{-1} b^{-1}$ is in $H$, and $c^{-1} (1 + Z) - 1 = c^{-1} Z Z' b^{-1}$ is in $\mathfrak{P}^{2j}_{\mathfrak{A}}$. So $u = p \, c \, (c^{-1} p^{-1} u)$ is in $H$.
+
+Start at $U^{2^N m}_{\mathfrak{A}} \le U^N_{\mathfrak{A}}$ and apply the step $N$ times.
 
 ## References
 
@@ -278,11 +284,266 @@ theorem unitsFilt_le_of_two_mul_le (hv : IsAdapted A v) (h2 : (2 : 𝓀[F]) ≠ 
   rw [e]
   exact H.mul_mem (H.mul_mem hpH hhH) (h2j hr)
 
-/-- **The descent.** Let $p \ne 2$ and $m \ge 1$. Let $H \le GL_2(F)$ be a subgroup that contains $E^\times$, the commutators $y b y^{-1} b^{-1}$ for $y \in E^\times$ and $b \in U^m_{\mathfrak{A}}$, and the group $U^N_{\mathfrak{A}}$ for some $N$. Then $U^m_{\mathfrak{A}} \le H$. -/
-theorem unitsFilt_le_of_commutator_mem (hv : IsAdapted A v) (h2 : (2 : 𝓀[F]) ≠ 0)
+/-- **A unit difference to the conjugate when $p = 2$.** Let $2 = 0$ in $k_F$ and let $E/F$ be unramified. Then there is $\beta \in \mathcal{O}_E$ such that $\delta = \beta - \sigma(\beta)$ is a unit of $\mathcal{O}_E$. Take $\beta$ with $t = \mathrm{tr}_{E/F}(\beta)$ a unit (`Langlands.LocalGL2.exists_ord_trace_eq_zero`). Then $\delta = 2 \beta - t$ with $2 \beta \in \mathfrak{p}_E$, so $\delta \notin \mathfrak{p}_E$. -/
+theorem exists_sub_galConj_inv_mem (h2 : (2 : 𝓀[F]) = 0) (hu : IsUnramifiedExt F E) :
+    ∃ β ∈ ordBall E 0, β - galConj F E β ≠ 0 ∧ (β - galConj F E β)⁻¹ ∈ ordBall E 0 := by
+  obtain ⟨β, hβ, ht0, hto⟩ := exists_ord_trace_eq_zero (F := F) (E := E) (Or.inr hu)
+  set t := Algebra.trace F E β with htdef
+  have hmapt : algebraMap F E t = β + galConj F E β := algebraMap_trace_eq_add β
+  have hσ : galConj F E β ∈ ordBall E 0 := (map_mem_ordBall_iff _ _ _).2 hβ
+  have h2F : (2 : F) ∈ ordBall F 1 := by
+    have hO : ((2 : 𝒪[F]) : F) = 2 := by
+      change 𝒪[F].subtype 2 = 2
+      exact map_ofNat _ 2
+    rw [← hO, mem_ordBall_one_iff, ← IsLocalRing.residue_eq_zero_iff, map_ofNat]
+    exact h2
+  have h2β : algebraMap F E 2 * β ∈ ordBall E 1 :=
+    mem_ordBall_congr (by ring) (mul_mem_ordBall_add ((algebraMap_mem_ordBall_iff hu 2 1).2 h2F) hβ)
+  have htn : algebraMap F E t ∉ ordBall E 1 := by
+    rw [algebraMap_mem_ordBall_iff hu, mem_ordBall_of_ne_zero ht0, hto]
+    omega
+  have he : algebraMap F E t = algebraMap F E 2 * β + -(β - galConj F E β) := by
+    rw [hmapt, map_ofNat]
+    ring
+  have hδ1 : β - galConj F E β ∉ ordBall E 1 := fun h =>
+    htn (he ▸ add_mem_ordBall h2β (neg_mem_ordBall h))
+  have hδ0 : β - galConj F E β ≠ 0 := fun h => hδ1 (by rw [h]; exact zero_mem_ordBall _)
+  have hδ : β - galConj F E β ∈ ordBall E 0 := by
+    rw [sub_eq_add_neg]
+    exact add_mem_ordBall hβ (neg_mem_ordBall hσ)
+  refine ⟨β, hβ, hδ0, mem_ordBall_of_le (inv_ne_zero hδ0) ?_⟩
+  rw [ord_inv hδ0]
+  have h3 := (mem_ordBall_of_ne_zero hδ0).1 hδ
+  have h4 : ¬ 1 ≤ ord E (β - galConj F E β) := fun h => hδ1 (mem_ordBall_of_le hδ0 h)
+  omega
+
+/-- **One step of the descent, from a unit difference.** Let $\beta \in \mathcal{O}_E$ such that $\delta = \beta - \sigma(\beta)$ is a unit of $\mathcal{O}_E$. Let $H \le GL_2(F)$ be a subgroup that contains $E^\times$ and the commutators $y b y^{-1} b^{-1}$ for $y \in E^\times$ and $b \in U^m_{\mathfrak{A}}$. If $1 \le j$, $m \le j$ and $U^{2j}_{\mathfrak{A}} \le H$, then $U^j_{\mathfrak{A}} \le H$. This step has no condition on $p$. -/
+theorem unitsFilt_le_of_two_mul_le_of_sub_galConj (hv : IsAdapted A v) {β : E}
+    (hβ : β ∈ ordBall E 0) (hδ0 : β - galConj F E β ≠ 0)
+    (hδi : (β - galConj F E β)⁻¹ ∈ ordBall E 0)
+    {H : Subgroup (GL (Fin 2) F)} (hE : ∀ y : Eˣ, embGL v y ∈ H) {m : ℕ}
+    (hc : ∀ y : Eˣ, ∀ b ∈ unitsFilt F A m, embGL v y * b * (embGL v y)⁻¹ * b⁻¹ ∈ H)
+    {j : ℕ} (hj : 1 ≤ j) (hjm : m ≤ j) (h2j : unitsFilt F A (2 * j) ≤ H) :
+    unitsFilt F A j ≤ H := by
+  intro u hu
+  obtain ⟨β', hβ'⟩ : ∃ β', β' = galConj F E β := ⟨_, rfl⟩
+  rw [← hβ'] at hδ0 hδi
+  have hβ0 : β ≠ 0 := by
+    rintro rfl
+    apply hδ0
+    rw [hβ', map_zero, sub_zero]
+  have hβF : β ∉ Set.range (algebraMap F E) := by
+    rintro ⟨c, hc⟩
+    apply hδ0
+    rw [hβ', ← hc, AlgEquiv.commutes, sub_self]
+  have hσ : β' ∈ ordBall E 0 := hβ' ▸ (map_mem_ordBall_iff _ _ _).2 hβ
+  -- The matrices of `β`, `σ(β)` and `δ⁻¹`, and the central matrices of the trace and the norm.
+  obtain ⟨B, hB⟩ : ∃ B, B = Algebra.leftMulMatrix v β := ⟨_, rfl⟩
+  obtain ⟨B', hB'⟩ : ∃ B', B' = Algebra.leftMulMatrix v β' := ⟨_, rfl⟩
+  obtain ⟨Di, hDi⟩ : ∃ Di, Di = Algebra.leftMulMatrix v (β - β')⁻¹ := ⟨_, rfl⟩
+  obtain ⟨T, hT⟩ : ∃ T, T = algebraMap F (Matrix (Fin 2) (Fin 2) F) (Algebra.trace F E β) :=
+    ⟨_, rfl⟩
+  obtain ⟨Nm, hNm⟩ : ∃ Nm, Nm = algebraMap F (Matrix (Fin 2) (Fin 2) F) (Algebra.norm F β) :=
+    ⟨_, rfl⟩
+  have hTc : ∀ X : Matrix (Fin 2) (Fin 2) F, T * X = X * T := fun X => by
+    rw [hT]
+    exact Algebra.commutes _ _
+  have hNc : ∀ X : Matrix (Fin 2) (Fin 2) F, Nm * X = X * Nm := fun X => by
+    rw [hNm]
+    exact Algebra.commutes _ _
+  have hsum : B + B' = T := by
+    rw [hB, hB', ← map_add, hβ', ← algebraMap_trace_eq_add, AlgHom.commutes, hT]
+  have hprod : B * B' = Nm := by
+    rw [hB, hB', ← map_mul, hβ', ← algebraMap_norm_eq_mul, AlgHom.commutes, hNm]
+  have hB'C : B' = T - B := by
+    rw [← hsum]
+    abel
+  have hBB' : B * B' = B' * B := by
+    rw [hB, hB', ← map_mul, ← map_mul, mul_comm]
+  have hDiB : Di * B = B * Di := by
+    rw [hB, hDi, ← map_mul, ← map_mul, mul_comm]
+  have hDDi : (B - B') * Di = 1 := by
+    rw [hB, hB', hDi, ← map_sub, ← map_mul, mul_inv_cancel₀ hδ0, map_one]
+  have hDiD : Di * (B - B') = 1 := by
+    rw [hB, hB', hDi, ← map_sub, ← map_mul, inv_mul_cancel₀ hδ0, map_one]
+  have hBm : B ∈ radPow F A 0 := by
+    rw [hB]
+    exact (hv.leftMulMatrix_mem_radPow_iff 0 β).2 hβ
+  have hB'm : B' ∈ radPow F A 0 := by
+    rw [hB']
+    exact (hv.leftMulMatrix_mem_radPow_iff 0 β').2 hσ
+  have hDim : Di ∈ radPow F A 0 := by
+    rw [hDi]
+    exact (hv.leftMulMatrix_mem_radPow_iff 0 _).2 hδi
+  have hBB : B * B - T * B + Nm = 0 := by
+    rw [← hprod, hB'C, mul_sub, hTc B]
+    abel
+  -- The projection `p = (u β - σ(β) u) δ⁻¹` of `u` commutes with `β`, so it is in `E^×`.
+  have hX : ((u : Matrix (Fin 2) (Fin 2) F) * B - B' * u) * Di - 1 ∈ radPow F A j := by
+    have h1 : (u : Matrix (Fin 2) (Fin 2) F) - 1 ∈ radPow F A j := hu.2.2
+    have hm1 : ((u : Matrix (Fin 2) (Fin 2) F) - 1) * B ∈ radPow F A j := by
+      simpa using mul_mem_radPow h1 hBm
+    have hm2 : B' * ((u : Matrix (Fin 2) (Fin 2) F) - 1) ∈ radPow F A j := by
+      simpa using mul_mem_radPow hB'm h1
+    have e : ((u : Matrix (Fin 2) (Fin 2) F) * B - B' * u) * Di - 1 =
+        (((u : Matrix (Fin 2) (Fin 2) F) - 1) * B - B' * ((u : Matrix (Fin 2) (Fin 2) F) - 1)) * Di := by
+      calc ((u : Matrix (Fin 2) (Fin 2) F) * B - B' * u) * Di - 1 =
+          ((u : Matrix (Fin 2) (Fin 2) F) * B - B' * u) * Di - (B - B') * Di := by rw [hDDi]
+        _ = (((u : Matrix (Fin 2) (Fin 2) F) - 1) * B -
+            B' * ((u : Matrix (Fin 2) (Fin 2) F) - 1)) * Di := by noncomm_ring
+    rw [e]
+    simpa using mul_mem_radPow (sub_mem hm1 hm2) hDim
+  obtain ⟨p, hp, hpM⟩ := exists_unitsFilt_eq_one_add hj hX
+  have hpM' : (p : Matrix (Fin 2) (Fin 2) F) = ((u : Matrix (Fin 2) (Fin 2) F) * B - B' * u) * Di := by
+    rw [hpM]
+    abel
+  have hcomm1 : B * ((u : Matrix (Fin 2) (Fin 2) F) * B - B' * u) =
+      ((u : Matrix (Fin 2) (Fin 2) F) * B - B' * u) * B := by
+    rw [← sub_eq_zero, hB'C]
+    have e : B * ((u : Matrix (Fin 2) (Fin 2) F) * B - (T - B) * u) -
+        ((u : Matrix (Fin 2) (Fin 2) F) * B - (T - B) * u) * B =
+        (B * B - T * B + Nm) * u - u * (B * B - T * B + Nm) + (T * u - u * T) * B +
+          (T * B - B * T) * u - (Nm * u - u * Nm) := by noncomm_ring
+    rw [e, hBB, hTc, hTc B, hNc, sub_self, sub_self, sub_self]
+    noncomm_ring
+  have hpB : B * (p : Matrix (Fin 2) (Fin 2) F) = p * B := by
+    rw [hpM']
+    calc B * (((u : Matrix (Fin 2) (Fin 2) F) * B - B' * u) * Di) =
+        (B * ((u : Matrix (Fin 2) (Fin 2) F) * B - B' * u)) * Di := (mul_assoc _ _ _).symm
+      _ = (((u : Matrix (Fin 2) (Fin 2) F) * B - B' * u) * B) * Di := by rw [hcomm1]
+      _ = ((u : Matrix (Fin 2) (Fin 2) F) * B - B' * u) * (Di * B) := by rw [mul_assoc, hDiB]
+      _ = ((u : Matrix (Fin 2) (Fin 2) F) * B - B' * u) * Di * B := (mul_assoc _ _ _).symm
+  have hpH : p ∈ H := by
+    have hq : Algebra.leftMulMatrix v β * (p : Matrix (Fin 2) (Fin 2) F) =
+        (p : Matrix (Fin 2) (Fin 2) F) * Algebra.leftMulMatrix v β := by
+      rw [← hB]
+      exact hpB
+    obtain ⟨e, he⟩ := exists_embGL_eq_of_commute hβF hq
+    rw [he]
+    exact hE e
+  -- The element `w = p⁻¹ u` satisfies `(w - 1) β = σ(β) (w - 1)`.
+  obtain ⟨w, hwe⟩ : ∃ w, w = p⁻¹ * u := ⟨_, rfl⟩
+  have hw : w ∈ unitsFilt F A j := hwe ▸ (unitsFilt F A j).mul_mem ((unitsFilt F A j).inv_mem hp) hu
+  have hu_eq : (u : Matrix (Fin 2) (Fin 2) F) = p * w := by
+    rw [hwe, Units.val_mul, ← mul_assoc, Units.mul_inv, one_mul]
+  have hB'p : B' * (p : Matrix (Fin 2) (Fin 2) F) = p * B' := by
+    rw [hB'C, sub_mul, mul_sub, hTc, hpB]
+  have hX2 : (u : Matrix (Fin 2) (Fin 2) F) * B - B' * u = p * (B - B') := by
+    rw [hpM', mul_assoc, hDiD, mul_one]
+  have hwB : (w : Matrix (Fin 2) (Fin 2) F) * B - B' * w = B - B' := by
+    have h : (p : Matrix (Fin 2) (Fin 2) F) * ((w : Matrix (Fin 2) (Fin 2) F) * B - B' * w) =
+        p * (B - B') := by
+      rw [← hX2, hu_eq, mul_sub, ← mul_assoc, ← mul_assoc, ← hB'p]
+      simp only [mul_assoc]
+    calc (w : Matrix (Fin 2) (Fin 2) F) * B - B' * w =
+        ((p⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) *
+          ((p : Matrix (Fin 2) (Fin 2) F) * ((w : Matrix (Fin 2) (Fin 2) F) * B - B' * w)) := by
+          rw [← mul_assoc, Units.inv_mul, one_mul]
+      _ = ((p⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) * (p * (B - B')) := by rw [h]
+      _ = B - B' := by rw [← mul_assoc, Units.inv_mul, one_mul]
+  obtain ⟨Z, hZ⟩ : ∃ Z, Z = (w : Matrix (Fin 2) (Fin 2) F) - 1 := ⟨_, rfl⟩
+  have hZm : Z ∈ radPow F A j := hZ ▸ hw.2.2
+  have hZB : Z * B = B' * Z := by
+    rw [← sub_eq_zero]
+    calc Z * B - B' * Z = ((w : Matrix (Fin 2) (Fin 2) F) * B - B' * w) - (B - B') := by
+          rw [hZ]
+          noncomm_ring
+      _ = 0 := by rw [hwB, sub_self]
+  have hBZ : B * Z = Z * B' := by
+    have hBT : B = T - B' := by
+      rw [hB'C]
+      abel
+    calc B * Z = (T - B') * Z := by rw [← hBT]
+      _ = T * Z - B' * Z := sub_mul _ _ _
+      _ = Z * T - Z * B := by rw [hTc, ← hZB]
+      _ = Z * (T - B) := (mul_sub _ _ _).symm
+      _ = Z * B' := by rw [hB'C]
+  -- So `w` is a commutator with `β`, modulo `U^{2j}`.
+  obtain ⟨Z', hZ'⟩ : ∃ Z', Z' = -(Z * B * Di) := ⟨_, rfl⟩
+  have hZ'm : Z' ∈ radPow F A j := by
+    rw [hZ']
+    have := neg_mem (mul_mem_radPow (mul_mem_radPow hZm hBm) hDim)
+    simpa using this
+  obtain ⟨b, hb, hbM⟩ := exists_unitsFilt_eq_one_add hj hZ'm
+  obtain ⟨g, hg⟩ : ∃ g, g = embGL v (Units.mk0 β hβ0) := ⟨_, rfl⟩
+  have hG : (g : Matrix (Fin 2) (Fin 2) F) = B := by
+    rw [hg, hB]
+    rfl
+  have hkey : B * (1 + Z') = (1 + Z' + Z) * B := by
+    rw [hZ']
+    calc B * (1 + -(Z * B * Di)) = B - (B * Z) * B * Di := by noncomm_ring
+      _ = B - Z * (B' * B) * Di := by rw [hBZ]; noncomm_ring
+      _ = B - Z * (B * B') * Di := by rw [hBB']
+      _ = B - Z * B * (Di * B) + Z * B * ((B - B') * Di) := by rw [hDiB]; noncomm_ring
+      _ = (1 + -(Z * B * Di) + Z) * B := by rw [hDDi]; noncomm_ring
+  have hconj : ((g * b * g⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) = 1 + Z' + Z := by
+    rw [Units.val_mul, Units.val_mul, hG, hbM, hkey, mul_assoc, ← hG, Units.mul_inv, mul_one]
+  obtain ⟨c, hce⟩ : ∃ c, c = g * b * g⁻¹ * b⁻¹ := ⟨_, rfl⟩
+  have hcH : c ∈ H := by
+    rw [hce, hg]
+    exact hc _ _ (unitsFilt_anti hjm hb)
+  have hcU : c ∈ unitsFilt F A j := by
+    rw [hce, hg]
+    exact (unitsFilt F A j).mul_mem (hv.conj_mem_unitsFilt _ hb) ((unitsFilt F A j).inv_mem hb)
+  have hr : c⁻¹ * w ∈ unitsFilt F A (2 * j) := by
+    rw [mem_unitsFilt_iff (by omega)]
+    have hvi : (1 + Z') * ((b⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) = 1 := by
+      rw [← hbM, Units.mul_inv]
+    have h1 : ((b⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) +
+        Z' * ((b⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) = 1 := by
+      rw [← hvi]
+      noncomm_ring
+    have hcM : (c : Matrix (Fin 2) (Fin 2) F) =
+        (1 + Z' + Z) * ((b⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) := by
+      rw [hce, Units.val_mul, hconj]
+    have hwM : (w : Matrix (Fin 2) (Fin 2) F) = 1 + Z := by
+      rw [hZ]
+      abel
+    have e : ((c⁻¹ * w : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) - 1 =
+        ((c⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) * Z * Z' *
+          ((b⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) := by
+      have e1 : ((c⁻¹ * w : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) - 1 =
+          ((c⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) *
+            ((w : Matrix (Fin 2) (Fin 2) F) - c) := by
+        rw [Units.val_mul, mul_sub, Units.inv_mul]
+      have e2 : (w : Matrix (Fin 2) (Fin 2) F) - c =
+          Z * Z' * ((b⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) := by
+        rw [hcM, hwM]
+        calc 1 + Z - (1 + Z' + Z) * ((b⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) =
+            Z * (1 - (((b⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) +
+              Z' * ((b⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F))) +
+            Z * Z' * ((b⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) +
+            (1 - (((b⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) +
+              Z' * ((b⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F))) := by noncomm_ring
+          _ = Z * Z' * ((b⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) := by
+            rw [h1]
+            noncomm_ring
+      rw [e1, e2]
+      noncomm_ring
+    rw [e]
+    have hci : ((c⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) ∈ radPow F A 0 := hcU.2.1
+    have hbi : ((b⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) ∈ radPow F A 0 := hb.2.1
+    have := mul_mem_radPow (mul_mem_radPow (mul_mem_radPow hci hZm) hZ'm) hbi
+    convert this using 2
+    push_cast
+    ring
+  have e : u = p * c * (c⁻¹ * w) := by
+    rw [hwe]
+    group
+  rw [e]
+  exact H.mul_mem (H.mul_mem hpH hcH) (h2j hr)
+
+/-- **The descent.** Let $E/F$ be tamely ramified and $m \ge 1$. Let $H \le GL_2(F)$ be a subgroup that contains $E^\times$, the commutators $y b y^{-1} b^{-1}$ for $y \in E^\times$ and $b \in U^m_{\mathfrak{A}}$, and the group $U^N_{\mathfrak{A}}$ for some $N$. Then $U^m_{\mathfrak{A}} \le H$. -/
+theorem unitsFilt_le_of_commutator_mem (hv : IsAdapted A v) (ht : IsTameQuadratic F E)
     {H : Subgroup (GL (Fin 2) F)} (hE : ∀ y : Eˣ, embGL v y ∈ H) {m : ℕ} (hm : 1 ≤ m)
     (hc : ∀ y : Eˣ, ∀ b ∈ unitsFilt F A m, embGL v y * b * (embGL v y)⁻¹ * b⁻¹ ∈ H)
     {N : ℕ} (hN : unitsFilt F A N ≤ H) : unitsFilt F A m ≤ H := by
+  have step : ∀ {j : ℕ}, 1 ≤ j → m ≤ j → unitsFilt F A (2 * j) ≤ H → unitsFilt F A j ≤ H := by
+    by_cases h2 : (2 : 𝓀[F]) = 0
+    · obtain ⟨β, hβ, hδ0, hδi⟩ :=
+        exists_sub_galConj_inv_mem h2 (Or.resolve_left ht (not_not.2 h2))
+      exact fun hj hjm h => unitsFilt_le_of_two_mul_le_of_sub_galConj hv hβ hδ0 hδi hE hc hj hjm h
+    · exact fun hj hjm h => unitsFilt_le_of_two_mul_le hv h2 hE hc hj hjm h
   have key : ∀ i, unitsFilt F A (2 ^ (N - i) * m) ≤ H := by
     intro i
     induction i with
@@ -295,7 +556,7 @@ theorem unitsFilt_le_of_commutator_mem (hv : IsAdapted A v) (h2 : (2 : 𝓀[F]) 
       by_cases hi : i < N
       · have e : N - i = (N - (i + 1)) + 1 := by omega
         rw [e, pow_succ, mul_assoc, mul_comm 2, ← mul_assoc, mul_comm _ 2] at ih
-        refine unitsFilt_le_of_two_mul_le hv h2 hE hc ?_ ?_ ih
+        refine step ?_ ?_ ih
         · exact Nat.one_le_iff_ne_zero.2 (mul_ne_zero (pow_ne_zero _ two_ne_zero) (by omega))
         · exact Nat.le_mul_of_pos_left m (pow_pos two_pos _)
       · have e : N - (i + 1) = N - i := by omega
@@ -384,7 +645,7 @@ theorem typeCharUnitsAgree : TypeCharUnitsAgree K := by
   have hm1 : 1 ≤ (level D.ξ₀ + 1) / 2 := by
     have := D.one_le_level
     omega
-  obtain ⟨⟨x, hx⟩, hθ, rfl⟩ := unitsFilt_le_of_commutator_mem D.hv h2 hE hm1 hc hN hu
+  obtain ⟨⟨x, hx⟩, hθ, rfl⟩ := unitsFilt_le_of_commutator_mem D.hv (Or.inl h2) hE hm1 hc hN hu
   replace hθ : θ ⟨x, hx⟩ = 1 := hθ
   simp only [θ, MonoidHom.mul_apply, MonoidHom.comp_apply, MonoidHom.inv_apply,
     mul_inv_eq_one] at hθ
