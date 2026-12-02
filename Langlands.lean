@@ -288,6 +288,7 @@ import Langlands.Local.QuadraticGaussSum
 import Langlands.Local.JacquetLanglandsReduction
 import Langlands.Local.QuaternionEmbedding
 import Langlands.Local.LocalLanglandsGL2Dyadic
+import Langlands.Local.LocalLanglandsGL2DyadicSplit
 
 /-!
 # The Langlands program in Lean

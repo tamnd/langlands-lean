@@ -38,7 +38,7 @@ On the Galois side, the unramified character $\mu(x) = i^{\mathrm{ord}(x)}$ of $
 
 ## Still open
 
-* `Langlands.LocalLanglandsGL2DyadicPositiveLevel`. It asks for the correspondence on the supercuspidals at $p = 2$ that are not twists of depth zero: the unramified pairs of positive level, the ramified (wild) pairs and the primitive representations. It also asks that this set is stable under contragredients. That is true, but the proof needs $\check{\check\pi} \cong \pi$, which is not in the library.
+* `Langlands.LocalLanglandsGL2DyadicPositiveLevel`. It asks for the correspondence on the supercuspidals at $p = 2$ that are not twists of depth zero: the unramified pairs of positive level, the ramified (wild) pairs and the primitive representations. It also asks that this set is stable under contragredients. That is true, but the proof needs $\check{\check\pi} \cong \pi$, which is not in the library. `Langlands.Local.LocalLanglandsGL2DyadicSplit` splits it into a dihedral part and a primitive part.
 * The true correspondence satisfies `Langlands.LocalLanglandsGL2DyadicPositiveLevel`, since it sends the depth zero supercuspidals to the unramified tame parameters (Bushnell and Henniart, 34.4). This implication is not proved here.
 
 ## References
