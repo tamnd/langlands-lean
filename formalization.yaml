@@ -6032,3 +6032,99 @@ status:
       kind: theorem
       status: proved-mod
       note: 'proved-mod: LocalLanglandsGL2Dyadic from LocalLanglandsGL2DyadicPositiveLevel'
+    - name: Langlands.SmoothRep.isOpen_ker_inv
+      kind: theorem
+      status: proved
+      note: 'the kernel of the inverse of a character with open kernel is open'
+    - name: Langlands.SmoothRep.iso_twist_self_of_iso_twist
+      kind: theorem
+      status: proved
+      note: 'if pi' = pi (x) theta and pi = pi (x) kappa, then pi' = pi' (x) kappa'
+    - name: Langlands.LocalGL2.glueEquiv
+      kind: def
+      status: proved
+      note: 'the bijection A to B glued from a bijection on a part D and a bijection on its complement'
+    - name: Langlands.LocalGL2.glueEquiv_apply_of_pos
+      kind: theorem
+      status: proved
+      note: 'on the part D the glued bijection is e_1'
+    - name: Langlands.LocalGL2.glueEquiv_apply_of_neg
+      kind: theorem
+      status: proved
+      note: 'off the part D the glued bijection is e_2'
+    - name: Langlands.LocalGL2.IsDihedral
+      kind: def
+      status: proved
+      note: 'x (x) (chi o det) = x for a smooth character chi ne 1 with chi^2 = 1'
+    - name: Langlands.LocalGL2.IsImprimitive
+      kind: def
+      status: proved
+      note: 'y (x) phi = y for a character phi ne 1 of W_K with open kernel and phi^2 = 1'
+    - name: Langlands.LocalGL2.iso_twist_of_isTwist_self
+      kind: theorem
+      status: proved
+      note: 'if x (x) theta = x, each representative pi of x has pi = pi (x) theta'
+    - name: Langlands.LocalGL2.IsDihedral.of_isTwist
+      kind: theorem
+      status: proved
+      note: 'a twist of a dihedral class is dihedral'
+    - name: Langlands.LocalGL2.IsDihedral.of_isTwist'
+      kind: theorem
+      status: proved
+      note: 'a class with a dihedral twist is dihedral'
+    - name: Langlands.LocalGL2.isDihedral_iff_of_isTwist
+      kind: theorem
+      status: proved
+      note: 'a twist does not change the dihedral property'
+    - name: Langlands.LocalGL2.IsClassEquiv
+      kind: def
+      status: proved
+      note: 'the properties of IsPositiveLevelEquiv for a bijection between any set of classes and any set of parameters'
+    - name: Langlands.LocalGL2.isClassEquiv_glueEquiv
+      kind: theorem
+      status: proved
+      note: 'gluing: for a part stable under twists, the glued bijection has the properties of IsClassEquiv when the two pieces have them'
+    - name: Langlands.LocalGL2.positiveLevelClasses
+      kind: def
+      status: proved
+      note: 'the supercuspidal classes that are not of level zero'
+    - name: Langlands.LocalGL2.positiveLevelParams
+      kind: def
+      status: proved
+      note: 'the irreducible classes that are not tame parameters of level zero'
+    - name: Langlands.LocalGL2.isPositiveLevelEquiv_iff_isClassEquiv
+      kind: theorem
+      status: proved
+      note: 'IsPositiveLevelEquiv is IsClassEquiv for the classes that are not of level zero'
+    - name: Langlands.LocalGL2.posDihedralClasses
+      kind: def
+      status: proved
+      note: 'the dihedral supercuspidal classes that are not of level zero'
+    - name: Langlands.LocalGL2.posImprimitiveParams
+      kind: def
+      status: proved
+      note: 'the imprimitive irreducible classes that are not tame parameters of level zero'
+    - name: Langlands.LocalGL2.primitiveClasses
+      kind: def
+      status: proved
+      note: 'the supercuspidal classes that are not of level zero and not dihedral'
+    - name: Langlands.LocalGL2.primitiveParams
+      kind: def
+      status: proved
+      note: 'the irreducible classes that are not of level zero and not imprimitive'
+    - name: Langlands.LocalLanglandsGL2DyadicDihedral
+      kind: def
+      status: proved
+      note: 'for 2 = 0 in the residue field, a bijection with IsClassEquiv from the dihedral classes off level zero to the imprimitive parameters off level zero'
+    - name: Langlands.LocalLanglandsGL2DyadicPrimitive
+      kind: def
+      status: proved
+      note: 'for 2 = 0 in the residue field, a bijection with IsClassEquiv from the classes off level zero that are not dihedral to the parameters off level zero that are not imprimitive (Kutzko)'
+    - name: Langlands.localLanglandsGL2DyadicPositiveLevel_of_dihedral_primitive
+      kind: theorem
+      status: proved
+      note: 'the dihedral and the primitive hypotheses give LocalLanglandsGL2DyadicPositiveLevel'
+    - name: Langlands.localLanglandsGL2_of_dyadicDihedral_primitive
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: LocalLanglandsGL2 from LocalLanglandsGL2DyadicDihedral and LocalLanglandsGL2DyadicPrimitive'
