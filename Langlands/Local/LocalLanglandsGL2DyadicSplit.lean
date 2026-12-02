@@ -7,7 +7,7 @@ import Langlands.Local.LocalLanglandsGL2Dyadic
 /-!
 # The local Langlands correspondence for $GL_2$ at $p = 2$: the dihedral and the primitive parts
 
-This file splits the hypothesis `Langlands.LocalLanglandsGL2DyadicPositiveLevel` into two smaller hypotheses. A supercuspidal class $x$ is dihedral if $x \otimes \chi \cong x$ for a smooth quadratic character $\chi \ne 1$ of $K^\times$. An irreducible parameter $y$ is imprimitive if $y \otimes \varphi \cong y$ for a quadratic character $\varphi \ne 1$ of $W_K$ with open kernel. The positive level correspondence follows from a correspondence on the dihedral classes and a correspondence on the other classes.
+This file splits the hypothesis `Langlands.LocalLanglandsGL2DyadicPositiveLevel` into two smaller hypotheses. A supercuspidal class $x$ is dihedral if $x \otimes \chi \cong x$ for a smooth quadratic character $\chi \ne 1$ of $K^\times$. An irreducible parameter $y$ is imprimitive if $y \otimes \varphi \cong y$ for a quadratic character $\varphi \ne 1$ of $W_K$ with open kernel. The positive level correspondence follows from a correspondence on the dihedral classes and a correspondence on the other classes. In the same way the dihedral correspondence follows from a correspondence on the classes with $x \otimes \kappa_u \cong x$ for the unramified quadratic character $\kappa_u$ and a correspondence on the other dihedral classes.
 
 ## Main definitions
 
@@ -17,13 +17,20 @@ This file splits the hypothesis `Langlands.LocalLanglandsGL2DyadicPositiveLevel`
 * `Langlands.LocalGL2.glueEquiv`: the bijection glued from a bijection on a part and a bijection on its complement.
 * `Langlands.LocalLanglandsGL2DyadicDihedral`: at $p = 2$ there is a bijection with `Langlands.LocalGL2.IsClassEquiv` from the dihedral classes that are not of level zero to the imprimitive parameters that are not of level zero.
 * `Langlands.LocalLanglandsGL2DyadicPrimitive`: at $p = 2$ there is a bijection with `Langlands.LocalGL2.IsClassEquiv` from the classes that are not of level zero and not dihedral to the parameters that are not of level zero and not imprimitive.
+* `Langlands.LocalGL2.unramQuadChar`: the unramified quadratic character $\kappa_u(x) = (-1)^{\mathrm{ord}(x)}$.
+* `Langlands.LocalGL2.IsUnramDihedral` and `Langlands.LocalGL2.IsUnramImprimitive`: invariance under $\kappa_u \circ \det$, and invariance under the character of $W_K$ that corresponds to $\kappa_u$.
+* `Langlands.LocalLanglandsGL2DyadicUnramified` and `Langlands.LocalLanglandsGL2DyadicRamified`: the dihedral hypothesis on the unramified dihedral classes and on the other dihedral classes.
 
 ## Main results
 
+* `Langlands.LocalGL2.isTwist_self_iff_of_isTwist`: a twist does not change the invariance under a twist.
 * `Langlands.LocalGL2.isDihedral_iff_of_isTwist`: a twist of $x$ is dihedral exactly when $x$ is dihedral.
+* `Langlands.LocalGL2.isUnramDihedral_iff_of_isTwist`: a twist of $x$ is unramified dihedral exactly when $x$ is unramified dihedral.
 * `Langlands.LocalGL2.isClassEquiv_glueEquiv`: if the part is stable under twists, the glued bijection has the properties when the two pieces have them.
 * `Langlands.localLanglandsGL2DyadicPositiveLevel_of_dihedral_primitive`: the two hypotheses give `Langlands.LocalLanglandsGL2DyadicPositiveLevel`.
 * `Langlands.localLanglandsGL2_of_dyadicDihedral_primitive`: the two hypotheses give `Langlands.LocalLanglandsGL2`.
+* `Langlands.localLanglandsGL2DyadicDihedral_of_unramified_ramified`: the unramified and the ramified hypotheses give `Langlands.LocalLanglandsGL2DyadicDihedral`.
+* `Langlands.localLanglandsGL2_of_dyadicUnramified_ramified_primitive`: the three hypotheses give `Langlands.LocalLanglandsGL2`.
 
 ## Proof notes
 
@@ -33,7 +40,8 @@ The stability of each piece under contragredients is part of its hypothesis, as 
 
 ## Still open
 
-* `Langlands.LocalLanglandsGL2DyadicDihedral`. At $p = 2$ the dihedral supercuspidals of positive level come from the admissible pairs $(L/K, \xi)$ with $L/K$ unramified and $\xi$ of positive level, and from the pairs with $L/K$ ramified. The ramified quadratic extensions are wild when $p = 2$, so the tame construction of `Langlands.Local.GL2TameTypes` does not apply to them.
+* `Langlands.LocalLanglandsGL2DyadicUnramified`. These classes come from the admissible pairs $(L/K, \xi)$ with $L/K$ unramified and $\xi$ of positive level. The pair is tame even when $p = 2$, but the construction of `Langlands.Local.GL2TameTypes` assumes $2 \ne 0$ in $k_K$ throughout.
+* `Langlands.LocalLanglandsGL2DyadicRamified`. These classes come from the pairs with $L/K$ ramified. The ramified quadratic extensions are wild when $p = 2$, so the tame construction does not apply to them.
 * `Langlands.LocalLanglandsGL2DyadicPrimitive`. These are the exceptional supercuspidals of Kutzko, whose parameters have projective image $A_4$ or $S_4$.
 * The classes of level zero are dihedral and the tame parameters are imprimitive, so the condition "not of level zero" in `Langlands.LocalLanglandsGL2DyadicPrimitive` is not needed. This is not proved here.
 
@@ -146,25 +154,44 @@ theorem iso_twist_of_isTwist_self {x : IrrSmooth (GL (Fin 2) K)} {θ : GL (Fin 2
   have h2 : σ.1.Iso π.1 := mk_eq_mk_iff_iso.1 (hσ.trans hπ.symm)
   exact h1.trans (hiso.trans (h2.twist θ hθ))
 
+/-- **A twist keeps the invariance under a twist.** If $y$ is a twist of $x$ by $\theta$ and $x \otimes \kappa \cong x$, then $y \otimes \kappa \cong y$. -/
+theorem isTwist_self_of_isTwist {x y : IrrSmooth (GL (Fin 2) K)} {θ κ : GL (Fin 2) K →* ℂˣ}
+    (hθ : IsOpen (θ.ker : Set (GL (Fin 2) K))) (hκ : IsOpen (κ.ker : Set (GL (Fin 2) K)))
+    (hxy : IrrSmooth.IsTwist y x θ hθ) (hx : IrrSmooth.IsTwist x x κ hκ) :
+    IrrSmooth.IsTwist y y κ hκ := by
+  obtain ⟨π, π', hπ, hπ', hiso⟩ := hxy
+  exact ⟨π', π', hπ', hπ', iso_twist_self_of_iso_twist hθ hκ hiso (iso_twist_of_isTwist_self hκ hx hπ)⟩
+
+/-- **A class with a twist invariant under a twist is invariant under it.** If $y$ is a twist of $x$ by $\theta$ and $y \otimes \kappa \cong y$, then $x \otimes \kappa \cong x$. -/
+theorem isTwist_self_of_isTwist' {x y : IrrSmooth (GL (Fin 2) K)} {θ κ : GL (Fin 2) K →* ℂˣ}
+    (hθ : IsOpen (θ.ker : Set (GL (Fin 2) K))) (hκ : IsOpen (κ.ker : Set (GL (Fin 2) K)))
+    (hxy : IrrSmooth.IsTwist y x θ hθ) (hy : IrrSmooth.IsTwist y y κ hκ) :
+    IrrSmooth.IsTwist x x κ hκ := by
+  obtain ⟨π, π', hπ, hπ', hiso⟩ := hxy
+  exact ⟨π, π, hπ, hπ, iso_twist_self_of_iso_twist (SmoothRep.isOpen_ker_inv hθ) hκ
+    (iso_twist_inv_of_iso hθ (SmoothRep.isOpen_ker_inv hθ) hiso.symm)
+    (iso_twist_of_isTwist_self hκ hy hπ')⟩
+
+/-- **A twist does not change the invariance under a twist.** If $y$ is a twist of $x$, then $x \otimes \kappa \cong x$ exactly when $y \otimes \kappa \cong y$. -/
+theorem isTwist_self_iff_of_isTwist {x y : IrrSmooth (GL (Fin 2) K)} {θ κ : GL (Fin 2) K →* ℂˣ}
+    (hθ : IsOpen (θ.ker : Set (GL (Fin 2) K))) (hκ : IsOpen (κ.ker : Set (GL (Fin 2) K)))
+    (hxy : IrrSmooth.IsTwist y x θ hθ) :
+    IrrSmooth.IsTwist x x κ hκ ↔ IrrSmooth.IsTwist y y κ hκ :=
+  ⟨isTwist_self_of_isTwist hθ hκ hxy, isTwist_self_of_isTwist' hθ hκ hxy⟩
+
 /-- **A twist of a dihedral class is dihedral.** -/
 theorem IsDihedral.of_isTwist {x y : IrrSmooth (GL (Fin 2) K)} {θ : GL (Fin 2) K →* ℂˣ}
     (hθ : IsOpen (θ.ker : Set (GL (Fin 2) K))) (hxy : IrrSmooth.IsTwist y x θ hθ)
     (hx : IsDihedral x) : IsDihedral y := by
   obtain ⟨χ, hχ, h1, h2, hκ⟩ := hx
-  obtain ⟨π, π', hπ, hπ', hiso⟩ := hxy
-  exact ⟨χ, hχ, h1, h2, π', π', hπ', hπ',
-    iso_twist_self_of_iso_twist hθ _ hiso (iso_twist_of_isTwist_self _ hκ hπ)⟩
+  exact ⟨χ, hχ, h1, h2, isTwist_self_of_isTwist hθ _ hxy hκ⟩
 
 /-- **A class with a dihedral twist is dihedral.** -/
 theorem IsDihedral.of_isTwist' {x y : IrrSmooth (GL (Fin 2) K)} {θ : GL (Fin 2) K →* ℂˣ}
     (hθ : IsOpen (θ.ker : Set (GL (Fin 2) K))) (hxy : IrrSmooth.IsTwist y x θ hθ)
     (hy : IsDihedral y) : IsDihedral x := by
   obtain ⟨χ, hχ, h1, h2, hκ⟩ := hy
-  obtain ⟨π, π', hπ, hπ', hiso⟩ := hxy
-  exact ⟨χ, hχ, h1, h2, π, π, hπ, hπ,
-    iso_twist_self_of_iso_twist (SmoothRep.isOpen_ker_inv hθ) _
-      (iso_twist_inv_of_iso hθ (SmoothRep.isOpen_ker_inv hθ) hiso.symm)
-      (iso_twist_of_isTwist_self _ hκ hπ')⟩
+  exact ⟨χ, hχ, h1, h2, isTwist_self_of_isTwist' hθ _ hxy hκ⟩
 
 /-- **A twist does not change the dihedral property.** If $y$ is a twist of $x$, then $y$ is dihedral exactly when $x$ is dihedral. -/
 theorem isDihedral_iff_of_isTwist {x y : IrrSmooth (GL (Fin 2) K)} {θ : GL (Fin 2) K →* ℂˣ}
@@ -262,6 +289,50 @@ variable (K) in
 def primitiveParams : Set (WDIso K 2) :=
   {y | y ∈ positiveLevelParams K ∧ ¬IsImprimitive y}
 
+variable (K) in
+/-- The unramified quadratic character $x \mapsto (-1)^{\mathrm{ord}(x)}$ of $K^\times$. It is the square of `Langlands.LocalGL2.rectUnr`. -/
+noncomputable def unramQuadChar : Kˣ →* ℂˣ :=
+  rectUnr K * rectUnr K
+
+/-- The unramified quadratic character is smooth. -/
+theorem isSmoothChar_unramQuadChar : IsSmoothChar K (unramQuadChar K) :=
+  isSmoothChar_mul isSmoothChar_rectUnr isSmoothChar_rectUnr
+
+/-- A class $x$ of $\mathrm{Irr}(GL_2(K))$ is unramified dihedral if $x \otimes (\kappa_u \circ \det) \cong x$ for the unramified quadratic character $\kappa_u$. For a supercuspidal class this means that $x$ comes from the unramified quadratic extension of $K$. -/
+def IsUnramDihedral (x : IrrSmooth (GL (Fin 2) K)) : Prop :=
+  IrrSmooth.IsTwist x x (detChar K 2 (unramQuadChar K))
+    (isOpen_ker_detChar K 2 _ isSmoothChar_unramQuadChar)
+
+/-- A class $y$ of $\mathrm{WD}_2(W_K)$ is unramified imprimitive if $y \otimes \varphi \cong y$ for a character $\varphi$ of $W_K$ that corresponds to the unramified quadratic character $\kappa_u$ under the local Artin map. For an irreducible class this means that $y$ is induced from the unramified quadratic extension of $K$. -/
+def IsUnramImprimitive (art : Kˣ ≃ₜ* WeilGroup.Ab K) (y : WDIso K 2) : Prop :=
+  ∃ φ : WeilGroup K →* ℂˣ, CharCorrespond K art (unramQuadChar K) φ ∧ WDIso.IsTwist y y φ
+
+/-- **A twist does not change the unramified dihedral property.** -/
+theorem isUnramDihedral_iff_of_isTwist {x y : IrrSmooth (GL (Fin 2) K)}
+    {θ : GL (Fin 2) K →* ℂˣ} (hθ : IsOpen (θ.ker : Set (GL (Fin 2) K)))
+    (hxy : IrrSmooth.IsTwist y x θ hθ) : IsUnramDihedral x ↔ IsUnramDihedral y :=
+  isTwist_self_iff_of_isTwist hθ _ hxy
+
+variable (K) in
+/-- The unramified dihedral supercuspidal classes that are not of level zero. -/
+def posUnramDihedralClasses : Set (IrrSmooth (GL (Fin 2) K)) :=
+  {x | x ∈ posDihedralClasses K ∧ IsUnramDihedral x}
+
+variable (K) in
+/-- The imprimitive irreducible classes that are not of level zero and are unramified imprimitive. -/
+def posUnramImprimitiveParams (art : Kˣ ≃ₜ* WeilGroup.Ab K) : Set (WDIso K 2) :=
+  {y | y ∈ posImprimitiveParams K ∧ IsUnramImprimitive art y}
+
+variable (K) in
+/-- The dihedral supercuspidal classes that are not of level zero and not unramified dihedral. -/
+def posRamDihedralClasses : Set (IrrSmooth (GL (Fin 2) K)) :=
+  {x | x ∈ posDihedralClasses K ∧ ¬IsUnramDihedral x}
+
+variable (K) in
+/-- The imprimitive irreducible classes that are not of level zero and not unramified imprimitive. -/
+def posRamImprimitiveParams (art : Kˣ ≃ₜ* WeilGroup.Ab K) : Set (WDIso K 2) :=
+  {y | y ∈ posImprimitiveParams K ∧ ¬IsUnramImprimitive art y}
+
 end Split
 
 end LocalGL2
@@ -298,5 +369,37 @@ theorem localLanglandsGL2_of_dyadicDihedral_primitive (h₁ : LocalLanglandsGL2D
     (h₂ : LocalLanglandsGL2DyadicPrimitive.{u}) : LocalLanglandsGL2.{u} :=
   localLanglandsGL2_of_dyadicPositiveLevel
     (localLanglandsGL2DyadicPositiveLevel_of_dihedral_primitive h₁ h₂)
+
+/-- **The unramified dihedral part of the dyadic case.** For each local field $K$ with $2 = 0$ in $k_K$ and each local Artin map, there is a bijection with `Langlands.LocalGL2.IsClassEquiv` from the unramified dihedral supercuspidal classes that are not of level zero to the unramified imprimitive irreducible classes that are not of level zero. -/
+def LocalLanglandsGL2DyadicUnramified : Prop :=
+  ∀ (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K],
+    (2 : 𝓀[K]) = 0 → ∀ (art : Kˣ ≃ₜ* WeilGroup.Ab K), IsLocalArtinMap K art →
+      ∃ e : posUnramDihedralClasses K ≃ posUnramImprimitiveParams K art, IsClassEquiv K art _ _ e
+
+/-- **The ramified dihedral part of the dyadic case.** For each local field $K$ with $2 = 0$ in $k_K$ and each local Artin map, there is a bijection with `Langlands.LocalGL2.IsClassEquiv` from the dihedral supercuspidal classes that are not of level zero and not unramified dihedral to the imprimitive irreducible classes that are not of level zero and not unramified imprimitive. -/
+def LocalLanglandsGL2DyadicRamified : Prop :=
+  ∀ (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K],
+    (2 : 𝓀[K]) = 0 → ∀ (art : Kˣ ≃ₜ* WeilGroup.Ab K), IsLocalArtinMap K art →
+      ∃ e : posRamDihedralClasses K ≃ posRamImprimitiveParams K art, IsClassEquiv K art _ _ e
+
+/-- **The dihedral part from the unramified and the ramified parts.** The two bijections glue to a bijection between the dihedral classes, by `Langlands.LocalGL2.isClassEquiv_glueEquiv` with the unramified dihedral property. -/
+theorem localLanglandsGL2DyadicDihedral_of_unramified_ramified
+    (h₁ : LocalLanglandsGL2DyadicUnramified.{u}) (h₂ : LocalLanglandsGL2DyadicRamified.{u}) :
+    LocalLanglandsGL2DyadicDihedral.{u} := by
+  intro K _ _ _ _ hp art hart
+  obtain ⟨e₁, he₁⟩ := h₁ K hp art hart
+  obtain ⟨e₂, he₂⟩ := h₂ K hp art hart
+  exact ⟨glueEquiv (A := posDihedralClasses K) (B := posImprimitiveParams K) IsUnramDihedral
+      (IsUnramImprimitive art) e₁ e₂,
+    isClassEquiv_glueEquiv art IsUnramDihedral (IsUnramImprimitive art)
+      (fun _ _ χ hχ hxy => isUnramDihedral_iff_of_isTwist (isOpen_ker_detChar K 2 χ hχ) hxy)
+      e₁ he₁ e₂ he₂⟩
+
+/-- **The local Langlands correspondence for $GL_2$, modulo the unramified dihedral, the ramified dihedral and the primitive supercuspidals of positive level at $p = 2$.** -/
+theorem localLanglandsGL2_of_dyadicUnramified_ramified_primitive
+    (h₁ : LocalLanglandsGL2DyadicUnramified.{u}) (h₂ : LocalLanglandsGL2DyadicRamified.{u})
+    (h₃ : LocalLanglandsGL2DyadicPrimitive.{u}) : LocalLanglandsGL2.{u} :=
+  localLanglandsGL2_of_dyadicDihedral_primitive
+    (localLanglandsGL2DyadicDihedral_of_unramified_ramified h₁ h₂) h₃
 
 end Langlands

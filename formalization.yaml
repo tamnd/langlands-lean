@@ -6064,6 +6064,18 @@ status:
       kind: theorem
       status: proved
       note: 'if x (x) theta = x, each representative pi of x has pi = pi (x) theta'
+    - name: Langlands.LocalGL2.isTwist_self_of_isTwist
+      kind: theorem
+      status: proved
+      note: 'if y is a twist of x and x (x) kappa = x, then y (x) kappa = y'
+    - name: Langlands.LocalGL2.isTwist_self_of_isTwist'
+      kind: theorem
+      status: proved
+      note: 'if y is a twist of x and y (x) kappa = y, then x (x) kappa = x'
+    - name: Langlands.LocalGL2.isTwist_self_iff_of_isTwist
+      kind: theorem
+      status: proved
+      note: 'a twist does not change the invariance under a twist'
     - name: Langlands.LocalGL2.IsDihedral.of_isTwist
       kind: theorem
       status: proved
@@ -6128,3 +6140,55 @@ status:
       kind: theorem
       status: proved-mod
       note: 'proved-mod: LocalLanglandsGL2 from LocalLanglandsGL2DyadicDihedral and LocalLanglandsGL2DyadicPrimitive'
+    - name: Langlands.LocalGL2.unramQuadChar
+      kind: def
+      status: proved
+      note: 'the unramified quadratic character x -> (-1)^ord(x)'
+    - name: Langlands.LocalGL2.isSmoothChar_unramQuadChar
+      kind: theorem
+      status: proved
+      note: 'the unramified quadratic character is smooth'
+    - name: Langlands.LocalGL2.IsUnramDihedral
+      kind: def
+      status: proved
+      note: 'x (x) (kappa_u o det) = x for the unramified quadratic character kappa_u'
+    - name: Langlands.LocalGL2.IsUnramImprimitive
+      kind: def
+      status: proved
+      note: 'y (x) phi = y for the character phi of W_K that corresponds to kappa_u'
+    - name: Langlands.LocalGL2.isUnramDihedral_iff_of_isTwist
+      kind: theorem
+      status: proved
+      note: 'a twist does not change the unramified dihedral property'
+    - name: Langlands.LocalGL2.posUnramDihedralClasses
+      kind: def
+      status: proved
+      note: 'the unramified dihedral classes that are not of level zero'
+    - name: Langlands.LocalGL2.posUnramImprimitiveParams
+      kind: def
+      status: proved
+      note: 'the imprimitive parameters off level zero that are unramified imprimitive'
+    - name: Langlands.LocalGL2.posRamDihedralClasses
+      kind: def
+      status: proved
+      note: 'the dihedral classes off level zero that are not unramified dihedral'
+    - name: Langlands.LocalGL2.posRamImprimitiveParams
+      kind: def
+      status: proved
+      note: 'the imprimitive parameters off level zero that are not unramified imprimitive'
+    - name: Langlands.LocalLanglandsGL2DyadicUnramified
+      kind: def
+      status: proved
+      note: 'for 2 = 0 in the residue field, a bijection with IsClassEquiv from the unramified dihedral classes off level zero to the unramified imprimitive parameters off level zero'
+    - name: Langlands.LocalLanglandsGL2DyadicRamified
+      kind: def
+      status: proved
+      note: 'for 2 = 0 in the residue field, a bijection with IsClassEquiv from the other dihedral classes off level zero to the other imprimitive parameters off level zero'
+    - name: Langlands.localLanglandsGL2DyadicDihedral_of_unramified_ramified
+      kind: theorem
+      status: proved
+      note: 'LocalLanglandsGL2DyadicDihedral from LocalLanglandsGL2DyadicUnramified and LocalLanglandsGL2DyadicRamified'
+    - name: Langlands.localLanglandsGL2_of_dyadicUnramified_ramified_primitive
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: LocalLanglandsGL2 from LocalLanglandsGL2DyadicUnramified, LocalLanglandsGL2DyadicRamified and LocalLanglandsGL2DyadicPrimitive'
