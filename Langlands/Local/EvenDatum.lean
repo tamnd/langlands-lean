@@ -197,13 +197,13 @@ theorem EvenDatum.nonempty_of_isMinimal (h2 : (2 : 𝓀[K]) ≠ 0) {ψ : AddChar
     (hψ : IsConductor ψ (-1)) {ξ₀ : Lˣ →* ℂˣ} (hξ : IsMinimal K L ξ₀) (heven : Even (level ξ₀))
     (hn : 1 ≤ level ξ₀) : Nonempty (EvenDatum K L ξ₀) := by
   have := isSeparable_of_two_ne_zero K L (two_ne_zero_of_residue h2)
-  obtain ⟨α, hα0, hord, hαξ⟩ := hξ.admissible.exists_alpha h2 hψ hn
+  obtain ⟨α, hα0, hord, hαξ⟩ := hξ.admissible.exists_alpha (Or.inl h2) hψ hn
   have hcomp : IsCompatible ψ (level ξ₀) α ξ₀ := fun y hy =>
     hαξ _ (mem_unitFilt.1 hy).2 y (by ring)
   have hu := hξ.isUnramifiedExt_of_even h2 heven
   have hα := (isSimpleStratum_unramBasis hu hn hord
-    (hξ.alpha_not_mem h2 hu hψ hn (mem_ordBall_of_le hα0 hord.ge) hαξ)).mem
-  have hmin := hξ.isMinimalElt_unram h2 hu hψ hn hα0 hord hαξ
+    (hξ.alpha_not_mem hu hψ hn (mem_ordBall_of_le hα0 hord.ge) hαξ)).mem
+  have hmin := hξ.isMinimalElt_unram hu hψ hn hα0 hord hαξ
   have hn2 : 2 * (level ξ₀ / 2) = level ξ₀ := by
     obtain ⟨k, hk⟩ := heven
     omega
