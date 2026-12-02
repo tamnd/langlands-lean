@@ -48,13 +48,13 @@ theorem exists_evenPairRep (h2 : (2 : 𝓀[K]) ≠ 0) {ψ : AddChar K ℂ} (hψ 
     ∃ π : SmoothRep (GL (Fin 2) K), π.IsIrreducible ∧ π.IsSupercuspidal (scalarGL K 2) ∧
       π.HasCentralChar (ξ.comp (Units.map (algebraMap K L).toMonoidHom)) := by
   have := isSeparable_of_two_ne_zero K L (two_ne_zero_of_residue h2)
-  obtain ⟨α, hα0, hord, hαξ⟩ := hξ.admissible.exists_alpha h2 hψ hn
+  obtain ⟨α, hα0, hord, hαξ⟩ := hξ.admissible.exists_alpha (Or.inl h2) hψ hn
   have hcomp : IsCompatible ψ (level ξ) α ξ := fun y hy =>
     hαξ _ (mem_unitFilt.1 hy).2 y (by ring)
   have hu := hξ.isUnramifiedExt_of_even h2 heven
   have hα := (isSimpleStratum_unramBasis hu hn hord
-    (hξ.alpha_not_mem h2 hu hψ hn (mem_ordBall_of_le hα0 hord.ge) hαξ)).mem
-  have hmin := hξ.isMinimalElt_unram h2 hu hψ hn hα0 hord hαξ
+    (hξ.alpha_not_mem hu hψ hn (mem_ordBall_of_le hα0 hord.ge) hαξ)).mem
+  have hmin := hξ.isMinimalElt_unram hu hψ hn hα0 hord hαξ
   have hn2 : 2 * (level ξ / 2) = level ξ := by
     obtain ⟨k, hk⟩ := heven
     omega

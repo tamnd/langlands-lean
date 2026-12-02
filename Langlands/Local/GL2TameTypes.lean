@@ -189,14 +189,13 @@ variable {E : Type v} [Field E] [ValuativeRel E] [TopologicalSpace E] [IsNonarch
   [Algebra F E] [Valuation.HasExtension (valuation F) (valuation E)]
   [Algebra.IsQuadraticExtension F E]
 
-/-- **The element $\alpha$ of an unramified minimal pair is minimal** (BH §13.4 and §19). Let $E/F$ be unramified, let $2 \ne 0$ in $k_F$, let $\psi$ have level one, and let $(E/F, \xi)$ be a minimal pair of level $n \ge 1$. If $\mathrm{ord}_E(\alpha) = -n$ and $\xi(1 + y) = \psi(\mathrm{tr}_{E/F}(\alpha y))$ for each $y \in \mathfrak{p}^{[n/2]+1}_E$, then $\alpha \notin F + \mathfrak{p}^{1-n}_E$. If $\alpha - a \in \mathfrak{p}^{1-n}_E$ with $a \in F$, then $\xi(u) = \psi(a (N_{E/F}(u) - 1))$ on $U^n_E$, so $\xi$ on $U^n_E$ factors through $N_{E/F}$. -/
-theorem IsMinimal.isMinimalElt_unram (h2 : (2 : 𝓀[F]) ≠ 0) (hu : IsUnramifiedExt F E)
+/-- **The element $\alpha$ of an unramified minimal pair is minimal** (BH §13.4 and §19). Let $E/F$ be unramified and separable, let $\psi$ have level one, and let $(E/F, \xi)$ be a minimal pair of level $n \ge 1$. If $\mathrm{ord}_E(\alpha) = -n$ and $\xi(1 + y) = \psi(\mathrm{tr}_{E/F}(\alpha y))$ for each $y \in \mathfrak{p}^{[n/2]+1}_E$, then $\alpha \notin F + \mathfrak{p}^{1-n}_E$. If $\alpha - a \in \mathfrak{p}^{1-n}_E$ with $a \in F$, then $\xi(u) = \psi(a (N_{E/F}(u) - 1))$ on $U^n_E$, so $\xi$ on $U^n_E$ factors through $N_{E/F}$. -/
+theorem IsMinimal.isMinimalElt_unram [Algebra.IsSeparable F E] (hu : IsUnramifiedExt F E)
     {ψ : AddChar F ℂ} (hψ : IsConductor ψ (-1)) {ξ : Eˣ →* ℂˣ} (hξ : IsMinimal F E ξ)
     (hn : 1 ≤ level ξ) {α : E} (hα0 : α ≠ 0) (hord : ord E α = -(level ξ : ℤ))
     (hαξ : ∀ y ∈ ordBall E ((level ξ / 2 + 1 : ℕ) : ℤ), ∀ u : Eˣ, (u : E) = 1 + y →
       (ξ u : ℂ) = ψ (Algebra.trace F E (α * y))) :
     IsMinimalElt F (level ξ) α := by
-  have := isSeparable_of_two_ne_zero F E (two_ne_zero_of_residue h2)
   set n := level ξ with hndef
   have hαb : α ∈ ordBall E (-(n : ℤ)) := mem_ordBall_of_le hα0 hord.ge
   refine ⟨hαb, fun a hb => ?_⟩
@@ -403,16 +402,16 @@ theorem nonempty_tameDatum_of_isMinimal (h2 : (2 : 𝓀[K]) ≠ 0) {ψ : AddChar
   have hn : 1 ≤ level ξ := by
     obtain ⟨k, hk⟩ := hodd
     omega
-  obtain ⟨α, hα0, hord, hαξ⟩ := hξ.admissible.exists_alpha h2 hψ hn
+  obtain ⟨α, hα0, hord, hαξ⟩ := hξ.admissible.exists_alpha (Or.inl h2) hψ hn
   have hcomp : IsCompatible ψ (level ξ) α ξ := fun y hy =>
     hαξ _ (mem_unitFilt.1 hy).2 y (by ring)
   rcases isUnramifiedExt_or_isTotallyRamifiedExt (F := K) (E := L) with hu | hr
   · have hα := (isSimpleStratum_unramBasis hu hn hord
-      (hξ.alpha_not_mem h2 hu hψ hn (mem_ordBall_of_le hα0 hord.ge) hαξ)).mem
+      (hξ.alpha_not_mem hu hψ hn (mem_ordBall_of_le hα0 hord.ge) hαξ)).mem
     obtain ⟨Λ₀, hΛ₀, -⟩ :=
       (existsUnique_mem_cuspTypes_iff (isAdapted_unramBasis hu) ψ hψ _ α hα ξ hodd).2 hcomp
     exact ⟨⟨ψ, hψ, maximal, unramBasis K L hu, isAdapted_unramBasis hu, ξ, α, hα, Λ₀, 1, Λ₀, hξ,
-      hodd, hξ.isMinimalElt_unram h2 hu hψ hn hα0 hord hαξ, hΛ₀, isSmoothChar_one',
+      hodd, hξ.isMinimalElt_unram hu hψ hn hα0 hord hαξ, hΛ₀, isSmoothChar_one',
       (twistChar_one ξ).symm, fun x => by simp [detChar]⟩⟩
   · have hα := (isSimpleStratum_ramBasis hr hn hodd hord).mem
     obtain ⟨Λ₀, hΛ₀, -⟩ :=

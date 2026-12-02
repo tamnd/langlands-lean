@@ -596,7 +596,7 @@ theorem Λ_unitsFilt_eq (h2 : (2 : 𝓀[K]) ≠ 0) [Algebra.IsSeparable K L] (D 
       rw [hxe, add_sub_cancel_left] at e1 e2
       rw [hξ₀, hψ] at e2
       rw [sub_mul, map_sub, AddChar.map_sub_eq_div, ← e1, ← e2, div_self (Units.ne_zero _)]
-    have := mem_ordBall_of_forall_psi_trace h2 D.hψ key
+    have := mem_ordBall_of_forall_psi_trace (Or.inl h2) D.hψ key
     convert this using 2
     push_cast
     ring

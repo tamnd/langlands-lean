@@ -8,7 +8,7 @@ import Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
 /-!
 # Adapted bases for unramified extensions and the element of a minimal pair
 
-Let $F$ be a nonarchimedean local field and $E/F$ a quadratic extension. This file completes two parts of `Langlands/Local/ChainOrders.lean` (BH Chapter 4, §§12 to 13 and §19). First, for unramified $E/F$ it constructs a unit $u \in \mathcal{O}_E^\times$ whose residue class is not in $k_F$, and proves that the basis $(1, u)$ of $E$ over $F$ is adapted to the maximal order $\mathfrak{M}$. So $\mathfrak{A}_E = \mathfrak{M}$, and each $\alpha \in E \setminus F$ with $\mathrm{ord}_E(\alpha) = -n$, $n \ge 1$, gives a simple stratum $(\mathfrak{M}, n, \alpha)$. Second, it proves the duality of the pairing $(x, y) \mapsto \psi(\mathrm{tr}_{E/F}(xy))$ between $\mathfrak{p}^{1-N}_E / \mathfrak{p}^{1-m}_E$ and $\mathfrak{p}^m_E / \mathfrak{p}^N_E$ when $p \ne 2$. From this it gives, for a character $\xi$ of $E^\times$ of level $n \ge 1$, an element $\alpha \in E$ with $\mathrm{ord}_E(\alpha) = -n$ and $\xi(1 + y) = \psi(\mathrm{tr}_{E/F}(\alpha y))$ on $\mathfrak{p}^{[n/2]+1}_E$. For a minimal pair it proves that the stratum of $\alpha$ is simple.
+Let $F$ be a nonarchimedean local field and $E/F$ a quadratic extension. This file completes two parts of `Langlands/Local/ChainOrders.lean` (BH Chapter 4, §§12 to 13 and §19). First, for unramified $E/F$ it constructs a unit $u \in \mathcal{O}_E^\times$ whose residue class is not in $k_F$, and proves that the basis $(1, u)$ of $E$ over $F$ is adapted to the maximal order $\mathfrak{M}$. So $\mathfrak{A}_E = \mathfrak{M}$, and each $\alpha \in E \setminus F$ with $\mathrm{ord}_E(\alpha) = -n$, $n \ge 1$, gives a simple stratum $(\mathfrak{M}, n, \alpha)$. Second, it proves the duality of the pairing $(x, y) \mapsto \psi(\mathrm{tr}_{E/F}(xy))$ between $\mathfrak{p}^{1-N}_E / \mathfrak{p}^{1-m}_E$ and $\mathfrak{p}^m_E / \mathfrak{p}^N_E$ when $E/F$ is tamely ramified, that is $p \ne 2$ or $E/F$ unramified. From this it gives, for a character $\xi$ of $E^\times$ of level $n \ge 1$, an element $\alpha \in E$ with $\mathrm{ord}_E(\alpha) = -n$ and $\xi(1 + y) = \psi(\mathrm{tr}_{E/F}(\alpha y))$ on $\mathfrak{p}^{[n/2]+1}_E$. For a minimal pair it proves that the stratum of $\alpha$ is simple.
 
 ## Main definitions
 
@@ -25,8 +25,9 @@ Let $F$ be a nonarchimedean local field and $E/F$ a quadratic extension. This fi
 * `Langlands.LocalGL2.isAdapted_unramBasis`: for unramified $E/F$, the basis $(1, u)$ is adapted to $\mathfrak{M}$.
 * `Langlands.LocalGL2.isSimpleStratum_unramBasis`, `Langlands.LocalGL2.exists_isSimpleStratum_unramBasis`: for unramified $E/F$, $n \ge 1$ and $\alpha \in E \setminus F$ with $\mathrm{ord}_E(\alpha) = -n$, the stratum $(\mathfrak{M}, n, \alpha)$ is simple, and such $\alpha$ exist for each $n \ge 1$.
 * `Langlands.LocalGL2.trace_mem_ordBall_one`: $\mathrm{tr}_{E/F}(\mathfrak{p}_E) \subseteq \mathfrak{p}_F$.
-* `Langlands.LocalGL2.mem_ordBall_of_forall_psi_trace`: the injectivity half of trace duality, for $p \ne 2$.
-* `Langlands.LocalGL2.exists_eq_psi_trace`: trace duality, for $p \ne 2$: each character of $\mathfrak{p}^m_E$ that is trivial on $\mathfrak{p}^N_E$ is $\psi(\mathrm{tr}_{E/F}(\alpha \, \cdot))$ for some $\alpha \in \mathfrak{p}^{1-N}_E$.
+* `Langlands.LocalGL2.exists_ord_trace_eq_zero`: for tamely ramified $E/F$ there is $\beta \in \mathcal{O}_E$ whose trace is a unit of $\mathcal{O}_F$.
+* `Langlands.LocalGL2.mem_ordBall_of_forall_psi_trace`: the injectivity half of trace duality, for tamely ramified $E/F$.
+* `Langlands.LocalGL2.exists_eq_psi_trace`: trace duality, for tamely ramified $E/F$: each character of $\mathfrak{p}^m_E$ that is trivial on $\mathfrak{p}^N_E$ is $\psi(\mathrm{tr}_{E/F}(\alpha \, \cdot))$ for some $\alpha \in \mathfrak{p}^{1-N}_E$.
 * `Langlands.LocalGL2.map_mul_eq_of_unitFilt_le_ker`: $y \mapsto \xi(1 + y)$ is additive on $\mathfrak{p}^m_K$ when $\xi$ is trivial on $U^{n+1}_K$ and $n + 1 \le 2m$.
 * `Langlands.LocalGL2.exists_alpha_of_unitFilt_le_ker`, `Langlands.LocalGL2.IsLevel.exists_alpha`, `Langlands.LocalGL2.IsAdmissible.exists_alpha`: for $p \ne 2$ and $\xi$ of level $n \ge 1$, there is $\alpha$ with $\mathrm{ord}_E(\alpha) = -n$ and $\xi(1 + y) = \psi(\mathrm{tr}_{E/F}(\alpha y))$ for $y \in \mathfrak{p}^{[n/2]+1}_E$.
 * `Langlands.LocalGL2.IsMinimal.alpha_not_mem`: for an unramified minimal pair of level $n \ge 1$, each such $\alpha$ is not in $F$.
@@ -34,11 +35,11 @@ Let $F$ be a nonarchimedean local field and $E/F$ a quadratic extension. This fi
 
 ## Implementation notes
 
-The residue degree is not used. For $x \in E \setminus F$ and $a \in F$, the identity $x - \sigma(x) = (x - a) - \sigma(x - a)$ bounds $\mathrm{ord}_E(x - a)$. A best approximation $a_0$ then gives the unit $u = (x - a_0) \varpi_F^{-k}$, and $\mathrm{ord}_E(u - a) \le 0$ for each $a \in F$ is the orthogonality of $(1, u)$. This part needs that $E/F$ is separable, as a hypothesis. Trace duality uses a counting argument: multiplication by $\varpi_E^{1-N-m}$ and the pairing give an injective map from the finite group $\mathfrak{p}^m_E / \mathfrak{p}^N_E$ to its group of characters, and `AddChar.card_eq` says that the two groups have the same number of elements. The injectivity uses the element $1/2 \in \mathcal{O}_F$ with $\mathrm{tr}_{E/F}(1/2) = 1$, so it needs $p \ne 2$. The finiteness of the quotient comes from the compactness of $\mathfrak{p}^m_E$ and the openness of $\mathfrak{p}^N_E$.
+The residue degree is not used. For $x \in E \setminus F$ and $a \in F$, the identity $x - \sigma(x) = (x - a) - \sigma(x - a)$ bounds $\mathrm{ord}_E(x - a)$. A best approximation $a_0$ then gives the unit $u = (x - a_0) \varpi_F^{-k}$, and $\mathrm{ord}_E(u - a) \le 0$ for each $a \in F$ is the orthogonality of $(1, u)$. This part needs that $E/F$ is separable, as a hypothesis. Trace duality uses a counting argument: multiplication by $\varpi_E^{1-N-m}$ and the pairing give an injective map from the finite group $\mathfrak{p}^m_E / \mathfrak{p}^N_E$ to its group of characters, and `AddChar.card_eq` says that the two groups have the same number of elements. The injectivity uses an element $\beta \in \mathcal{O}_E$ whose trace is a unit. If $p \ne 2$, then $\beta = 1$. If $p = 2$ and $E/F$ is unramified, then $\beta = u$: otherwise $u^2 \equiv N_{E/F}(u) \pmod{\mathfrak{p}_E}$, and since squaring is onto $k_F$ the class of $u$ would be in $k_F$. The finiteness of the quotient comes from the compactness of $\mathfrak{p}^m_E$ and the openness of $\mathfrak{p}^N_E$.
 
 ## What is still open
 
-* Trace duality for $p = 2$. For unramified $E/F$ it needs an element of $\mathcal{O}_E$ with trace $1$. For wildly ramified $E/F$ the level of $\psi \circ \mathrm{tr}_{E/F}$ is not one, and the statement must use the different.
+* Trace duality for wildly ramified $E/F$. For wildly ramified $E/F$ the level of $\psi \circ \mathrm{tr}_{E/F}$ is not one, and the statement must use the different.
 * The adapted basis for unramified $E/F$ uses the hypothesis `Algebra.IsSeparable F E`. It is automatic for $p \ne 2$, and in general it follows from the fact that inseparable quadratic extensions are ramified, which is not proved here.
 * The residue degree $f(E|F)$ as a number, and the identity $e f = 2$.
 * The uniqueness of $\alpha$ modulo $\mathfrak{p}^{-[n/2]}_E$ is only proved in the form `mem_ordBall_of_forall_psi_trace`. The facts that the class of $\alpha$ determines the minimal pair up to the rest of the data (BH §19) are open.
@@ -320,9 +321,100 @@ theorem addChar_ne_zero {A : Type*} [AddGroup A] (ψ : AddChar A ℂ) (x : A) : 
   have h : ψ x * ψ (-x) = 1 := by rw [← AddChar.map_add_eq_mul, add_neg_cancel, AddChar.map_zero_eq_one]
   exact left_ne_zero_of_mul_eq_one h
 
-/-- **The injectivity half of trace duality.** Let $2 \ne 0$ in $k_F$ and let $\psi$ have level one. If $\psi(\mathrm{tr}_{E/F}(\delta y)) = 1$ for each $y \in \mathfrak{p}^m_E$, then $\delta \in \mathfrak{p}^{1-m}_E$. The proof takes $c \in \mathcal{O}_F$ with $\psi(c) \ne 1$ and $y = (c/2) \delta^{-1}$. -/
-theorem mem_ordBall_of_forall_psi_trace (h2 : (2 : 𝓀[F]) ≠ 0) {ψ : AddChar F ℂ}
-    (hψ : IsConductor ψ (-1)) {δ : E} {m : ℤ}
+omit [Valuation.HasExtension (valuation F) (valuation E)] [Algebra.IsQuadraticExtension F E] in
+/-- For unramified $E/F$ and $t \in F$, $t \in \mathfrak{p}^k_E$ exactly when $t \in \mathfrak{p}^k_F$. -/
+theorem algebraMap_mem_ordBall_iff (hu : IsUnramifiedExt F E) (t : F) (k : ℤ) :
+    algebraMap F E t ∈ ordBall E k ↔ t ∈ ordBall F k := by
+  by_cases ht : t = 0
+  · simp [ht, zero_mem_ordBall]
+  rw [mem_ordBall_of_ne_zero ((map_ne_zero _).2 ht), mem_ordBall_of_ne_zero ht, hu]
+
+omit [TopologicalSpace E] [IsNonarchimedeanLocalField E]
+  [Valuation.HasExtension (valuation F) (valuation E)] [Algebra.IsQuadraticExtension F E] in
+/-- **Square roots modulo $\mathfrak{p}_F$ when $p = 2$.** If $2 = 0$ in $k_F$ and $b \in \mathcal{O}_F$, then there is $a \in \mathcal{O}_F$ with $a^2 - b \in \mathfrak{p}_F$. Squaring is injective on $k_F$, because $x^2 - y^2 = (x - y)^2$ there, so it is onto, since $k_F$ is finite. -/
+theorem exists_sq_sub_mem_ordBall_one (h2 : (2 : 𝓀[F]) = 0) {b : F} (hb : b ∈ ordBall F 0) :
+    ∃ a ∈ ordBall F 0, a ^ 2 - b ∈ ordBall F 1 := by
+  have hsq : Function.Injective (fun x : 𝓀[F] => x ^ 2) := by
+    intro x y hxy
+    have h : (x - y) ^ 2 = 0 := by
+      have he : (x - y) ^ 2 = x ^ 2 - y ^ 2 - 2 * y * (x - y) := by ring
+      simp only at hxy
+      rw [he, hxy, h2]
+      ring
+    exact sub_eq_zero.1 ((pow_eq_zero_iff two_ne_zero).1 h)
+  rw [ordBall_zero_eq_integer] at hb
+  obtain ⟨s, hs⟩ := (Finite.injective_iff_surjective.1 hsq) (IsLocalRing.residue 𝒪[F] ⟨b, hb⟩)
+  obtain ⟨c, rfl⟩ := IsLocalRing.residue_surjective s
+  refine ⟨(c : F), by rw [ordBall_zero_eq_integer]; exact c.2, ?_⟩
+  have hm : c ^ 2 - ⟨b, hb⟩ ∈ 𝓂[F] := by
+    rw [← IsLocalRing.residue_eq_zero_iff, map_sub, map_pow]
+    exact sub_eq_zero.2 hs
+  have h1 := (mem_ordBall_one_iff _).2 hm
+  push_cast at h1
+  exact h1
+
+/-- **An integer whose trace is a unit.** If $E/F$ is tamely ramified, there is $\beta \in \mathcal{O}_E$ with $\mathrm{tr}_{E/F}(\beta) \ne 0$ and $\mathrm{ord}_F(\mathrm{tr}_{E/F}(\beta)) = 0$. If $2 \ne 0$ in $k_F$, then $\beta = 1$. If $2 = 0$ in $k_F$ and $E/F$ is unramified, then $\beta$ is the unit $u$ of `Langlands.LocalGL2.unramUnit`. Indeed, if $t = \mathrm{tr}_{E/F}(u) \in \mathfrak{p}_F$, then $u^2 = t u - N_{E/F}(u)$, and $a \in \mathcal{O}_F$ with $a^2 - N_{E/F}(u) \in \mathfrak{p}_F$ gives $(u - a)^2 \in \mathfrak{p}_E$. So $u - a \in \mathfrak{p}_E$, against the choice of $u$. -/
+theorem exists_ord_trace_eq_zero [Algebra.IsSeparable F E] (ht : IsTameQuadratic F E) :
+    ∃ β ∈ ordBall E 0, Algebra.trace F E β ≠ 0 ∧ ord F (Algebra.trace F E β) = 0 := by
+  by_cases h2 : (2 : 𝓀[F]) = 0
+  swap
+  · refine ⟨1, mem_ordBall_of_le one_ne_zero (by rw [ord_one]), ?_⟩
+    have h1 : Algebra.trace F E 1 = 2 := by
+      rw [← map_one (algebraMap F E), trace_algebraMap_eq_two_mul, mul_one]
+    rw [h1]
+    exact ⟨two_ne_zero_of_residue h2, ord_two_eq_zero h2⟩
+  have hu : IsUnramifiedExt F E := ht.resolve_left (not_not.2 h2)
+  set u := unramUnit F E hu with hudef
+  have hu0 : u ∈ ordBall E 0 := mem_ordBall_of_le (unramUnit_ne_zero hu) (ord_unramUnit hu).ge
+  have hσ0 : galConj F E u ∈ ordBall E 0 := (map_mem_ordBall_iff _ _ _).2 hu0
+  set t := Algebra.trace F E u with htdef
+  have hmapt : algebraMap F E t = u + galConj F E u := algebraMap_trace_eq_add u
+  set n := Algebra.norm F u with hndef
+  have hmapn : algebraMap F E n = u * galConj F E u := algebraMap_norm_eq_mul u
+  have ht0 : t ∈ ordBall F 0 := by
+    rw [← algebraMap_mem_ordBall_iff hu, hmapt]
+    exact add_mem_ordBall hu0 hσ0
+  have hn0 : n ∈ ordBall F 0 := by
+    rw [← algebraMap_mem_ordBall_iff hu, hmapn]
+    exact mem_ordBall_congr (by ring) (mul_mem_ordBall_add hu0 hσ0)
+  refine ⟨u, hu0, ?_⟩
+  by_contra hc
+  have ht1 : t ∈ ordBall F 1 := by
+    by_cases h0 : t = 0
+    · rw [h0]
+      exact zero_mem_ordBall _
+    have h3 := (mem_ordBall_of_ne_zero h0).1 ht0
+    have h4 : ord F t ≠ 0 := fun h => hc ⟨h0, h⟩
+    exact mem_ordBall_of_le h0 (by omega)
+  obtain ⟨a, ha, han⟩ := exists_sq_sub_mem_ordBall_one h2 hn0
+  have h2F : (2 : F) ∈ ordBall F 1 := by
+    have hO : ((2 : 𝒪[F]) : F) = 2 := by
+      change 𝒪[F].subtype 2 = 2
+      exact map_ofNat _ 2
+    rw [← hO, mem_ordBall_one_iff, ← IsLocalRing.residue_eq_zero_iff, map_ofNat]
+    exact h2
+  have ha' : algebraMap F E a ∈ ordBall E 0 := (algebraMap_mem_ordBall_iff hu a 0).2 ha
+  have hsq : (u - algebraMap F E a) ^ 2 = algebraMap F E t * u -
+      algebraMap F E 2 * algebraMap F E a * u + algebraMap F E (a ^ 2 - n) := by
+    rw [hmapt, map_sub, map_pow, hmapn, map_ofNat]
+    ring
+  have hmem : (u - algebraMap F E a) ^ 2 ∈ ordBall E 1 := by
+    rw [hsq, sub_eq_add_neg]
+    refine add_mem_ordBall (add_mem_ordBall ?_ (neg_mem_ordBall ?_))
+      ((algebraMap_mem_ordBall_iff hu _ 1).2 han)
+    · exact mem_ordBall_congr (by ring)
+        (mul_mem_ordBall_add ((algebraMap_mem_ordBall_iff hu t 1).2 ht1) hu0)
+    · exact mem_ordBall_congr (by ring) (mul_mem_ordBall_add
+        (mul_mem_ordBall_add ((algebraMap_mem_ordBall_iff hu 2 1).2 h2F) ha') hu0)
+  have hne : u - algebraMap F E a ≠ 0 := (ord_unramUnit_sub hu a).1
+  have h5 := (mem_ordBall_of_ne_zero (pow_ne_zero 2 hne)).1 hmem
+  rw [sq, ord_mul hne hne] at h5
+  have h6 : u - algebraMap F E a ∈ ordBall E 1 := mem_ordBall_of_le hne (by omega)
+  exact unramUnit_sub_not_mem_ordBall_one hu ha h6
+
+/-- **The injectivity half of trace duality.** Let $E/F$ be tamely ramified and let $\psi$ have level one. If $\psi(\mathrm{tr}_{E/F}(\delta y)) = 1$ for each $y \in \mathfrak{p}^m_E$, then $\delta \in \mathfrak{p}^{1-m}_E$. The proof takes $c \in \mathcal{O}_F$ with $\psi(c) \ne 1$, an integer $\beta$ whose trace $t$ is a unit (`Langlands.LocalGL2.exists_ord_trace_eq_zero`), and $y = (c / t) \beta \delta^{-1}$. -/
+theorem mem_ordBall_of_forall_psi_trace [Algebra.IsSeparable F E] (ht : IsTameQuadratic F E)
+    {ψ : AddChar F ℂ} (hψ : IsConductor ψ (-1)) {δ : E} {m : ℤ}
     (h : ∀ y ∈ ordBall E m, ψ (Algebra.trace F E (δ * y)) = 1) : δ ∈ ordBall E (1 - m) := by
   by_contra hδ
   have hδ0 : δ ≠ 0 := fun h0 => hδ (h0 ▸ zero_mem_ordBall _)
@@ -331,21 +423,24 @@ theorem mem_ordBall_of_forall_psi_trace (h2 : (2 : 𝓀[F]) ≠ 0) {ψ : AddChar
     exact hδ (mem_ordBall_of_le hδ0 (by omega))
   obtain ⟨c, hc, hψc⟩ := hψ.nontrivial
   have hc0 : c ∈ ordBall F 0 := by simpa using hc
-  have h20 : (2 : F) ≠ 0 := two_ne_zero_of_residue h2
-  have hy : algebraMap F E (c / 2) * δ⁻¹ ∈ ordBall E m := by
+  obtain ⟨β, hβ, htr0, htro⟩ := exists_ord_trace_eq_zero (F := F) (E := E) ht
+  have hmap : algebraMap F E (c / Algebra.trace F E β) ∈ ordBall E 0 := by
     by_cases hc' : c = 0
     · simp [hc', zero_mem_ordBall]
-    have hc2 : c / 2 ≠ 0 := div_ne_zero hc' h20
-    apply mem_ordBall_of_le (mul_ne_zero ((map_ne_zero _).2 hc2) (inv_ne_zero hδ0))
-    rw [ord_mul ((map_ne_zero _).2 hc2) (inv_ne_zero hδ0), ord_inv hδ0, ord_algebraMap_eq,
-      div_eq_mul_inv, ord_mul hc' (inv_ne_zero h20), ord_inv h20, ord_two_eq_zero h2]
+    have hct : c / Algebra.trace F E β ≠ 0 := div_ne_zero hc' htr0
+    apply mem_ordBall_of_le ((map_ne_zero _).2 hct)
+    rw [ord_algebraMap_eq, div_eq_mul_inv, ord_mul hc' (inv_ne_zero htr0), ord_inv htr0, htro]
     have h3 := (mem_ordBall_of_ne_zero hc').1 hc0
     have h4 := ramIdx_pos (F := F) (E := E)
     nlinarith
+  have hδi : δ⁻¹ ∈ ordBall E m :=
+    mem_ordBall_of_le (inv_ne_zero hδ0) (by rw [ord_inv hδ0]; omega)
+  have hy : algebraMap F E (c / Algebra.trace F E β) * β * δ⁻¹ ∈ ordBall E m :=
+    mem_ordBall_congr (by ring) (mul_mem_ordBall_add (mul_mem_ordBall_add hmap hβ) hδi)
   apply hψc
   have := h _ hy
-  rwa [mul_comm, mul_assoc, inv_mul_cancel₀ hδ0, mul_one, trace_algebraMap_eq_two_mul,
-    mul_div_cancel₀ _ h20] at this
+  rwa [mul_comm, mul_assoc, inv_mul_cancel₀ hδ0, mul_one, ← Algebra.smul_def,
+    LinearMap.map_smul, smul_eq_mul, div_mul_cancel₀ _ htr0] at this
 
 /-- A character $f$ of $G$ that is trivial on $H$, as a character of $G / H$. -/
 def quotChar {G : Type*} [AddCommGroup G] {H : AddSubgroup G} (f : AddChar G ℂ)
@@ -376,13 +471,12 @@ theorem traceChar_apply (ψ : AddChar F ℂ) (m : ℤ) (α : E) (y : ordBallAddS
     traceChar F ψ m α y = ψ (Algebra.trace F E (α * y)) :=
   rfl
 
-/-- **Trace duality** (BH Chapter 4, §19). Let $2 \ne 0$ in $k_F$, let $\psi$ have level one, and let $\chi$ be a character of $\mathfrak{p}^m_E$ that is trivial on $\mathfrak{p}^N_E$. Then there is $\alpha \in \mathfrak{p}^{1-N}_E$ with $\chi(y) = \psi(\mathrm{tr}_{E/F}(\alpha y))$ for each $y \in \mathfrak{p}^m_E$. The proof shows that $z \mapsto \psi(\mathrm{tr}_{E/F}(\varpi_E^{1-N-m} z \, \cdot))$ is an injective map from the finite group $\mathfrak{p}^m_E / \mathfrak{p}^N_E$ to its group of characters, which has the same number of elements. -/
-theorem exists_eq_psi_trace (h2 : (2 : 𝓀[F]) ≠ 0) {ψ : AddChar F ℂ} (hψ : IsConductor ψ (-1))
-    (m N : ℤ) (χ : AddChar (ordBallAddSubgroup (K := E) m) ℂ)
+/-- **Trace duality** (BH Chapter 4, §19). Let $E/F$ be tamely ramified, let $\psi$ have level one, and let $\chi$ be a character of $\mathfrak{p}^m_E$ that is trivial on $\mathfrak{p}^N_E$. Then there is $\alpha \in \mathfrak{p}^{1-N}_E$ with $\chi(y) = \psi(\mathrm{tr}_{E/F}(\alpha y))$ for each $y \in \mathfrak{p}^m_E$. The proof shows that $z \mapsto \psi(\mathrm{tr}_{E/F}(\varpi_E^{1-N-m} z \, \cdot))$ is an injective map from the finite group $\mathfrak{p}^m_E / \mathfrak{p}^N_E$ to its group of characters, which has the same number of elements. -/
+theorem exists_eq_psi_trace [Algebra.IsSeparable F E] (ht : IsTameQuadratic F E)
+    {ψ : AddChar F ℂ} (hψ : IsConductor ψ (-1)) (m N : ℤ) (χ : AddChar (ordBallAddSubgroup (K := E) m) ℂ)
     (hχ : ∀ y : ordBallAddSubgroup (K := E) m, (y : E) ∈ ordBall E N → χ y = 1) :
     ∃ α ∈ ordBall E (1 - N), ∀ y : ordBallAddSubgroup (K := E) m,
       χ y = ψ (Algebra.trace F E (α * y)) := by
-  have := isSeparable_of_two_ne_zero F E (two_ne_zero_of_residue h2)
   let G := ordBallAddSubgroup (K := E) m
   let H : AddSubgroup G := (ordBallAddSubgroup (K := E) N).addSubgroupOf G
   have hH : ∀ y : G, y ∈ H ↔ (y : E) ∈ ordBall E N := fun y => AddSubgroup.mem_addSubgroupOf
@@ -426,7 +520,7 @@ theorem exists_eq_psi_trace (h2 : (2 : 𝓀[F]) ≠ 0) {ψ : AddChar F ℂ} (hψ
       have hb : γ * (b : E) * y = γ * a * y + γ * ((b : E) - a) * y := by ring
       rw [hb, map_add, AddChar.map_add_eq_mul] at h1
       exact (mul_eq_left₀ (addChar_ne_zero ψ _)).1 h1.symm
-    have h1 := mem_ordBall_of_forall_psi_trace h2 hψ hall
+    have h1 := mem_ordBall_of_forall_psi_trace ht hψ hall
     rw [mul_mem_ordBall_iff hγ0, hγo] at h1
     rw [QuotientAddGroup.eq, hH]
     have h3 : ((-a + b : G) : E) = (b : E) - a := by
@@ -504,9 +598,9 @@ variable {E : Type v} [Field E] [ValuativeRel E] [TopologicalSpace E] [IsNonarch
   [Algebra F E] [Valuation.HasExtension (valuation F) (valuation E)]
   [Algebra.IsQuadraticExtension F E]
 
-/-- **The element $\alpha$ of a character** (BH Chapter 4, §19). Let $2 \ne 0$ in $k_F$, let $\psi$ have level one and let $\xi$ be a character of $E^\times$ that is trivial on $U^{n+1}_E$. Then there is $\alpha \in \mathfrak{p}^{-n}_E$ with $\xi(1 + y) = \psi(\mathrm{tr}_{E/F}(\alpha y))$ for each $y \in \mathfrak{p}^{[n/2]+1}_E$. -/
-theorem exists_alpha_of_unitFilt_le_ker (h2 : (2 : 𝓀[F]) ≠ 0) {ψ : AddChar F ℂ}
-    (hψ : IsConductor ψ (-1)) {ξ : Eˣ →* ℂˣ} {n : ℕ} (hξ : unitFilt E (n + 1) ≤ ξ.ker) :
+/-- **The element $\alpha$ of a character** (BH Chapter 4, §19). Let $E/F$ be tamely ramified, let $\psi$ have level one and let $\xi$ be a character of $E^\times$ that is trivial on $U^{n+1}_E$. Then there is $\alpha \in \mathfrak{p}^{-n}_E$ with $\xi(1 + y) = \psi(\mathrm{tr}_{E/F}(\alpha y))$ for each $y \in \mathfrak{p}^{[n/2]+1}_E$. -/
+theorem exists_alpha_of_unitFilt_le_ker [Algebra.IsSeparable F E] (ht : IsTameQuadratic F E)
+    {ψ : AddChar F ℂ} (hψ : IsConductor ψ (-1)) {ξ : Eˣ →* ℂˣ} {n : ℕ} (hξ : unitFilt E (n + 1) ≤ ξ.ker) :
     ∃ α ∈ ordBall E (-n), ∀ y ∈ ordBall E ((n / 2 + 1 : ℕ) : ℤ), ∀ u : Eˣ, (u : E) = 1 + y →
       (ξ u : ℂ) = ψ (Algebra.trace F E (α * y)) := by
   have hm1 : 1 ≤ n / 2 + 1 := by omega
@@ -522,7 +616,7 @@ theorem exists_alpha_of_unitFilt_le_ker (h2 : (2 : 𝓀[F]) ≠ 0) {ψ : AddChar
       map_add_eq_mul' := fun a b => by
         rw [← Units.val_mul, map_mul_eq_of_unitFilt_le_ker (w := U (a + b)) hm1 hmn hξ a.2 b.2
           (hU a) (hU b) (by rw [hU (a + b)]; push_cast; ring)] }
-  obtain ⟨α, hα, hαχ⟩ := exists_eq_psi_trace h2 hψ _ ((n : ℤ) + 1) χ (fun y hy => by
+  obtain ⟨α, hα, hαχ⟩ := exists_eq_psi_trace ht hψ _ ((n : ℤ) + 1) χ (fun y hy => by
     have hmem := mem_unitFilt_of_eq_one_add (n := n + 1) (by omega) (by exact_mod_cast hy) (hU y)
     have h1 := hξ hmem
     rw [MonoidHom.mem_ker] at h1
@@ -533,13 +627,12 @@ theorem exists_alpha_of_unitFilt_le_ker (h2 : (2 : 𝓀[F]) ≠ 0) {ψ : AddChar
   rw [this]
   exact hαχ ⟨y, hy⟩
 
-/-- **The element $\alpha$ of a character of level $n$** (BH Chapter 4, §19). Let $2 \ne 0$ in $k_F$, let $\psi$ have level one and let $\xi$ be a character of $E^\times$ of level $n \ge 1$. Then there is $\alpha \in E$ with $\mathrm{ord}_E(\alpha) = -n$ and $\xi(1 + y) = \psi(\mathrm{tr}_{E/F}(\alpha y))$ for each $y \in \mathfrak{p}^{[n/2]+1}_E$. -/
-theorem IsLevel.exists_alpha (h2 : (2 : 𝓀[F]) ≠ 0) {ψ : AddChar F ℂ} (hψ : IsConductor ψ (-1))
-    {ξ : Eˣ →* ℂˣ} {n : ℕ} (hn : 1 ≤ n) (hξ : IsLevel ξ n) :
+/-- **The element $\alpha$ of a character of level $n$** (BH Chapter 4, §19). Let $E/F$ be tamely ramified, let $\psi$ have level one and let $\xi$ be a character of $E^\times$ of level $n \ge 1$. Then there is $\alpha \in E$ with $\mathrm{ord}_E(\alpha) = -n$ and $\xi(1 + y) = \psi(\mathrm{tr}_{E/F}(\alpha y))$ for each $y \in \mathfrak{p}^{[n/2]+1}_E$. -/
+theorem IsLevel.exists_alpha [Algebra.IsSeparable F E] (ht : IsTameQuadratic F E)
+    {ψ : AddChar F ℂ} (hψ : IsConductor ψ (-1)) {ξ : Eˣ →* ℂˣ} {n : ℕ} (hn : 1 ≤ n) (hξ : IsLevel ξ n) :
     ∃ α : E, α ≠ 0 ∧ ord E α = -n ∧ ∀ y ∈ ordBall E ((n / 2 + 1 : ℕ) : ℤ), ∀ u : Eˣ,
       (u : E) = 1 + y → (ξ u : ℂ) = ψ (Algebra.trace F E (α * y)) := by
-  have := isSeparable_of_two_ne_zero F E (two_ne_zero_of_residue h2)
-  obtain ⟨α, hα, hαξ⟩ := exists_alpha_of_unitFilt_le_ker h2 hψ hξ.1
+  obtain ⟨α, hα, hαξ⟩ := exists_alpha_of_unitFilt_le_ker ht hψ hξ.1
   by_cases hα1 : α ∈ ordBall E (1 - n)
   · exfalso
     apply hξ.2
@@ -559,14 +652,13 @@ theorem IsLevel.exists_alpha (h2 : (2 : 𝓀[F]) ≠ 0) {ψ : AddChar F ℂ} (h�
   have h2 : ¬ 1 - (n : ℤ) ≤ ord E α := fun h => hα1 (mem_ordBall_of_le hα0 h)
   omega
 
-/-- **The element $\alpha$ of an admissible character** (BH Chapter 4, §19). Let $2 \ne 0$ in $k_F$, let $\psi$ have level one and let $\xi$ be an admissible character of $E^\times$ of level $n \ge 1$. Then there is $\alpha \in E$ with $\mathrm{ord}_E(\alpha) = -n$ and $\xi(1 + y) = \psi(\mathrm{tr}_{E/F}(\alpha y))$ for each $y \in \mathfrak{p}^{[n/2]+1}_E$. -/
-theorem IsAdmissible.exists_alpha (h2 : (2 : 𝓀[F]) ≠ 0) {ψ : AddChar F ℂ}
-    (hψ : IsConductor ψ (-1)) {ξ : Eˣ →* ℂˣ} (hξ : IsAdmissible F E ξ) (hn : 1 ≤ level ξ) :
+/-- **The element $\alpha$ of an admissible character** (BH Chapter 4, §19). Let $E/F$ be tamely ramified, let $\psi$ have level one and let $\xi$ be an admissible character of $E^\times$ of level $n \ge 1$. Then there is $\alpha \in E$ with $\mathrm{ord}_E(\alpha) = -n$ and $\xi(1 + y) = \psi(\mathrm{tr}_{E/F}(\alpha y))$ for each $y \in \mathfrak{p}^{[n/2]+1}_E$. -/
+theorem IsAdmissible.exists_alpha [Algebra.IsSeparable F E] (ht : IsTameQuadratic F E)
+    {ψ : AddChar F ℂ} (hψ : IsConductor ψ (-1)) {ξ : Eˣ →* ℂˣ} (hξ : IsAdmissible F E ξ) (hn : 1 ≤ level ξ) :
     ∃ α : E, α ≠ 0 ∧ ord E α = -(level ξ : ℤ) ∧
       ∀ y ∈ ordBall E ((level ξ / 2 + 1 : ℕ) : ℤ), ∀ u : Eˣ,
         (u : E) = 1 + y → (ξ u : ℂ) = ψ (Algebra.trace F E (α * y)) := by
-  have := isSeparable_of_two_ne_zero F E (two_ne_zero_of_residue h2)
-  exact hξ.isLevel_level.exists_alpha h2 hψ hn
+  exact hξ.isLevel_level.exists_alpha ht hψ hn
 
 end Alpha
 
@@ -576,14 +668,6 @@ variable {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarch
 variable {E : Type v} [Field E] [ValuativeRel E] [TopologicalSpace E] [IsNonarchimedeanLocalField E]
   [Algebra F E] [Valuation.HasExtension (valuation F) (valuation E)]
   [Algebra.IsQuadraticExtension F E]
-
-omit [Valuation.HasExtension (valuation F) (valuation E)] [Algebra.IsQuadraticExtension F E] in
-/-- For unramified $E/F$ and $t \in F$, $t \in \mathfrak{p}^k_E$ exactly when $t \in \mathfrak{p}^k_F$. -/
-theorem algebraMap_mem_ordBall_iff (hu : IsUnramifiedExt F E) (t : F) (k : ℤ) :
-    algebraMap F E t ∈ ordBall E k ↔ t ∈ ordBall F k := by
-  by_cases ht : t = 0
-  · simp [ht, zero_mem_ordBall]
-  rw [mem_ordBall_of_ne_zero ((map_ne_zero _).2 ht), mem_ordBall_of_ne_zero ht, hu]
 
 /-- The unit $\psi(x)$ of $\mathbb{C}$. -/
 noncomputable def psiUnit (ψ : AddChar F ℂ) (x : F) : ℂˣ :=
@@ -609,14 +693,13 @@ theorem exists_psiChar_unitFilt {ψ : AddChar F ℂ} (hψ : IsConductor ψ (-1))
     omega
   rw [he, AddChar.map_add_eq_mul, AddChar.map_add_eq_mul, h1, mul_one]
 
-/-- **The element $\alpha$ of a minimal pair is not in $F$.** Let $E/F$ be unramified, let $2 \ne 0$ in $k_F$, let $\psi$ have level one, and let $(E/F, \xi)$ be a minimal pair of level $n \ge 1$. If $\alpha \in \mathfrak{p}^{-n}_E$ and $\xi(1 + y) = \psi(\mathrm{tr}_{E/F}(\alpha y))$ for each $y \in \mathfrak{p}^{[n/2]+1}_E$, then $\alpha \notin F$. If $\alpha = a \in F$, then $\xi(u) = \psi(a (N_{E/F}(u) - 1))$ on $U^n_E$, so $\xi$ on $U^n_E$ factors through $N_{E/F}$. -/
-theorem IsMinimal.alpha_not_mem (h2 : (2 : 𝓀[F]) ≠ 0) (hu : IsUnramifiedExt F E)
+/-- **The element $\alpha$ of a minimal pair is not in $F$.** Let $E/F$ be unramified and separable, let $\psi$ have level one, and let $(E/F, \xi)$ be a minimal pair of level $n \ge 1$. If $\alpha \in \mathfrak{p}^{-n}_E$ and $\xi(1 + y) = \psi(\mathrm{tr}_{E/F}(\alpha y))$ for each $y \in \mathfrak{p}^{[n/2]+1}_E$, then $\alpha \notin F$. If $\alpha = a \in F$, then $\xi(u) = \psi(a (N_{E/F}(u) - 1))$ on $U^n_E$, so $\xi$ on $U^n_E$ factors through $N_{E/F}$. -/
+theorem IsMinimal.alpha_not_mem [Algebra.IsSeparable F E] (hu : IsUnramifiedExt F E)
     {ψ : AddChar F ℂ} (hψ : IsConductor ψ (-1)) {ξ : Eˣ →* ℂˣ} (hξ : IsMinimal F E ξ)
     (hn : 1 ≤ level ξ) {α : E} (hα : α ∈ ordBall E (-(level ξ : ℤ)))
     (hαξ : ∀ y ∈ ordBall E ((level ξ / 2 + 1 : ℕ) : ℤ), ∀ u : Eˣ, (u : E) = 1 + y →
       (ξ u : ℂ) = ψ (Algebra.trace F E (α * y))) :
     α ∉ Set.range (algebraMap F E) := by
-  have := isSeparable_of_two_ne_zero F E (two_ne_zero_of_residue h2)
   set n := level ξ with hndef
   rintro ⟨a, rfl⟩
   have ha : a ∈ ordBall F (-n) := (algebraMap_mem_ordBall_iff hu a _).1 hα
@@ -652,19 +735,18 @@ theorem IsMinimal.alpha_not_mem (h2 : (2 : 𝓀[F]) ≠ 0) (hu : IsUnramifiedExt
     omega
   rw [h4, mul_one, ← Algebra.smul_def, LinearMap.map_smul, smul_eq_mul]
 
-/-- **Minimal pairs give simple strata** (BH Chapter 4, §19). Let $2 \ne 0$ in $k_F$, let $\psi$ have level one, and let $(E/F, \xi)$ be a minimal pair with unramified $E/F$ and level $n \ge 1$. Then there is $\alpha \in E$ with $\mathrm{ord}_E(\alpha) = -n$ and $\xi(1 + y) = \psi(\mathrm{tr}_{E/F}(\alpha y))$ for each $y \in \mathfrak{p}^{[n/2]+1}_E$, and $(\mathfrak{M}, n, \alpha)$ is a simple stratum in the basis $(1, u)$. -/
-theorem IsMinimal.exists_isSimpleStratum_unram (h2 : (2 : 𝓀[F]) ≠ 0) (hu : IsUnramifiedExt F E)
+/-- **Minimal pairs give simple strata** (BH Chapter 4, §19). Let $\psi$ have level one, and let $(E/F, \xi)$ be a minimal pair with unramified separable $E/F$ and level $n \ge 1$. Then there is $\alpha \in E$ with $\mathrm{ord}_E(\alpha) = -n$ and $\xi(1 + y) = \psi(\mathrm{tr}_{E/F}(\alpha y))$ for each $y \in \mathfrak{p}^{[n/2]+1}_E$, and $(\mathfrak{M}, n, \alpha)$ is a simple stratum in the basis $(1, u)$. -/
+theorem IsMinimal.exists_isSimpleStratum_unram [Algebra.IsSeparable F E]
+    (hu : IsUnramifiedExt F E)
     {ψ : AddChar F ℂ} (hψ : IsConductor ψ (-1)) {ξ : Eˣ →* ℂˣ} (hξ : IsMinimal F E ξ)
     (hn : 1 ≤ level ξ) :
     ∃ α : E, ord E α = -(level ξ : ℤ) ∧
       (∀ y ∈ ordBall E ((level ξ / 2 + 1 : ℕ) : ℤ), ∀ u : Eˣ, (u : E) = 1 + y →
         (ξ u : ℂ) = ψ (Algebra.trace F E (α * y))) ∧
-      haveI := isSeparable_of_two_ne_zero F E (two_ne_zero_of_residue h2)
       IsSimpleStratum maximal (level ξ) (Algebra.leftMulMatrix (unramBasis F E hu) α) := by
-  have := isSeparable_of_two_ne_zero F E (two_ne_zero_of_residue h2)
-  obtain ⟨α, hα0, hord, hαξ⟩ := hξ.admissible.exists_alpha h2 hψ hn
+  obtain ⟨α, hα0, hord, hαξ⟩ := hξ.admissible.exists_alpha (Or.inr hu) hψ hn
   refine ⟨α, hord, hαξ, isSimpleStratum_unramBasis hu hn hord ?_⟩
-  exact hξ.alpha_not_mem h2 hu hψ hn (mem_ordBall_of_le hα0 hord.ge) hαξ
+  exact hξ.alpha_not_mem hu hψ hn (mem_ordBall_of_le hα0 hord.ge) hαξ
 
 /-- **Ramified minimal pairs give simple strata** (BH Chapter 4, §19). Let $2 \ne 0$ in $k_F$, let $\psi$ have level one, and let $(E/F, \xi)$ be a minimal pair with totally ramified $E/F$. Then the level $n$ is odd, there is $\alpha \in E$ with $\mathrm{ord}_E(\alpha) = -n$ and $\xi(1 + y) = \psi(\mathrm{tr}_{E/F}(\alpha y))$ for each $y \in \mathfrak{p}^{[n/2]+1}_E$, and $(\mathfrak{J}, n, \alpha)$ is a simple stratum in the basis $(\varpi_E, 1)$. -/
 theorem IsMinimal.exists_isSimpleStratum_ram (h2 : (2 : 𝓀[F]) ≠ 0)
@@ -679,7 +761,7 @@ theorem IsMinimal.exists_isSimpleStratum_ram (h2 : (2 : 𝓀[F]) ≠ 0)
   have hn : 1 ≤ level ξ := by
     obtain ⟨k, hk⟩ := hodd
     omega
-  obtain ⟨α, -, hord, hαξ⟩ := hξ.admissible.exists_alpha h2 hψ hn
+  obtain ⟨α, -, hord, hαξ⟩ := hξ.admissible.exists_alpha (Or.inl h2) hψ hn
   exact ⟨α, hord, hαξ, isSimpleStratum_ramBasis hr hn hodd hord⟩
 
 end MinimalAlpha
