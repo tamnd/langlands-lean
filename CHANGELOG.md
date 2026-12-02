@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## v0.5.4 (2026-12-02)
+
 ### Added
 
 - Trace duality now holds for each tamely ramified quadratic extension, not only for p odd (`LocalGL2.mem_ordBall_of_forall_psi_trace`, `LocalGL2.exists_eq_psi_trace`). The proof uses an integer of E whose trace is a unit (`LocalGL2.exists_ord_trace_eq_zero`): for p = 2 and E/F unramified it is the unit u with residue class outside k_F, because squaring is onto k_F. So `IsAdmissible.exists_alpha` takes `IsTameQuadratic`, and `IsMinimal.alpha_not_mem`, `IsMinimal.exists_isSimpleStratum_unram` and `IsMinimal.isMinimalElt_unram` no longer assume p odd. This is a first step toward `LocalLanglandsGL2DyadicUnramified`.
