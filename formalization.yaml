@@ -4371,6 +4371,14 @@ status:
       kind: theorem
       status: proved
       note: 'Let $\beta \in \mathfrak{P}^{-n}_{\mathfrak{M}}$ be such that $r^2 - D \notin \mathfrak{p}^{1-2n}_F$ for each $r \in \mathfrak{p}^{-n}_F$, where $D$ is the discriminant of $\beta$.'
+    - name: Langlands.LocalGL2.mem_ordBall_of_root
+      kind: theorem
+      status: proved
+      note: 'A root of $x^2 - t x + d$ with $t \in \mathfrak{p}^N_F$ and $d \in \mathfrak{p}^{2N}_F$ is in $\mathfrak{p}^N_F$.'
+    - name: Langlands.LocalGL2.exists_adapted_of_maximal_root
+      kind: theorem
+      status: proved
+      note: 'A root of the characteristic polynomial of a stratum with no root modulo $\mathfrak{p}^{1-2n}_F$ generates an unramified field, is minimal, and has an adapted basis. No condition on p.'
     - name: Langlands.LocalGL2.entry_mem_of_mem_radPow_iwahori
       kind: theorem
       status: proved
@@ -4515,6 +4523,10 @@ status:
       kind: theorem
       status: proved
       note: 'Let $\beta \in \mathfrak{P}^{-n}_{\mathfrak{M}}$ be such that $r^2 - D \notin \mathfrak{p}^{1-2n}_K$ for each $r \in \mathfrak{p}^{-n}_K$, where $D$ is the discriminant of $\beta$.'
+    - name: Langlands.LocalGL2.exists_field_of_maximal_root
+      kind: theorem
+      status: proved
+      note: 'The field $K(\gamma)$ of a root of the characteristic polynomial of a stratum on the maximal order is quadratic, separable and unramified. No condition on p.'
     - name: Langlands.LocalGL2.exists_field_of_iwahori
       kind: theorem
       status: proved
