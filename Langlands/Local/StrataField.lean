@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Langlands.Local.StrataIntertwining
 import Langlands.Local.AdaptedUnramified
 import Langlands.WeilGroup.Restrict
+import Mathlib.Algebra.Polynomial.SpecificDegree
 
 /-!
 # The field of a simple stratum
@@ -22,6 +23,7 @@ This file builds the quadratic field of a stratum (BH §13). Let $\beta \in M_2(
 * `Langlands.LocalGL2.isAdapted_pairBasis`: the basis $(1, w)$ is adapted when $w$ is minimal.
 * `Langlands.LocalGL2.isMinimalElt_of_sq`: $(t + \delta) / 2$ is minimal when $\delta^2 \in F$.
 * `Langlands.LocalGL2.exists_field_of_maximal`: the field of a stratum on the maximal order.
+* `Langlands.LocalGL2.exists_field_of_maximal_root`: the field $K(\gamma)$ of a root $\gamma$ of the characteristic polynomial of a stratum on the maximal order, for each $p$.
 * `Langlands.LocalGL2.exists_field_of_iwahori`: the field of a stratum on the Iwahori order.
 
 ## Proof notes
@@ -259,6 +261,32 @@ theorem isMinimalElt_of_sq (h2 : (2 : 𝓀[F]) ≠ 0) {δ : E} {D : F} (hδ : δ
 
 end Discriminant
 
+section RootOrd
+
+variable {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
+
+/-- **The order of a root.** Let $x^2 = t x - d$ with $t \in \mathfrak{p}^N_F$ and $d \in \mathfrak{p}^{2N}_F$. Then $x \in \mathfrak{p}^N_F$. If $\mathrm{ord}(x) < N$, then $t x - d$ has order greater than $2 \, \mathrm{ord}(x)$, which is the order of $x^2$. -/
+theorem mem_ordBall_of_root {N : ℤ} {x t d : F} (ht : t ∈ ordBall F N) (hd : d ∈ ordBall F (2 * N))
+    (hx : x ^ 2 - t * x + d = 0) : x ∈ ordBall F N := by
+  by_cases hx0 : x = 0
+  · rw [hx0]
+    exact zero_mem_ordBall _
+  by_contra hN
+  have hlt : ord F x < N := by
+    by_contra hle
+    exact hN (mem_ordBall_of_le hx0 (not_lt.1 hle))
+  have hxx : x * x ∈ ordBall F (2 * (ord F x + 1) - 1) := by
+    have e : x * x = t * x - d := by linear_combination hx
+    rw [e, sub_eq_add_neg (t * x) d]
+    refine add_mem_ordBall (ordBall_anti ?_ (mul_mem_ordBall_add ht
+      (mem_ordBall_of_le hx0 le_rfl))) (neg_mem_ordBall
+      (ordBall_anti (show 2 * (ord F x + 1) - 1 ≤ 2 * N by omega) hd))
+    omega
+  have h1 := (mem_ordBall_of_ne_zero hx0).1 (mem_ordBall_of_mul_self hxx)
+  omega
+
+end RootOrd
+
 section Cases
 
 variable {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
@@ -448,6 +476,138 @@ theorem exists_adapted_of_maximal (h2 : (2 : 𝓀[F]) ≠ 0) {n : ℕ} {β : Mat
     exact (map_ne_zero _).2 (two_ne_zero_of_residue h2)
   exact leftMulMatrix_pairBasis h100 (hγ ▸ root_of_sq_eq_matDisc h2E hδ) _
 
+omit [Algebra.IsSeparable F E] in
+/-- **The field of a stratum on the maximal order, from a root.** Let $\beta \in \mathfrak{P}^{-n}_{\mathfrak{M}}$ be such that the characteristic polynomial $f$ of $\beta$ has no root in $\mathfrak{p}^{-n}_F$ modulo $\mathfrak{p}^{1-2n}_F$, and let $\gamma \in E$ be a root of $f$. Then $E/F$ is unramified, $\gamma$ is minimal of level $n$, and there is a basis adapted to $\mathfrak{M}$ in which $\gamma$ has the matrix $\beta$. There is no condition on $p$, and the proof uses no square root. -/
+theorem exists_adapted_of_maximal_root {n : ℕ} {β : Matrix (Fin 2) (Fin 2) F}
+    (hβ : β ∈ radPow F maximal (-(n : ℤ)))
+    (hD : ∀ r ∈ ordBall F (-(n : ℤ)), r ^ 2 - (β 0 0 + β 1 1) * r +
+      (β 0 0 * β 1 1 - β 0 1 * β 1 0) ∉ ordBall F (1 - 2 * n)) {γ : E}
+    (hγ : γ ^ 2 - algebraMap F E (β 0 0 + β 1 1) * γ +
+      algebraMap F E (β 0 0 * β 1 1 - β 0 1 * β 1 0) = 0) :
+    IsUnramifiedExt F E ∧ ∃ v : Module.Basis (Fin 2) F E, IsAdapted maximal v ∧
+      Algebra.leftMulMatrix v γ = β ∧ IsMinimalElt F n γ := by
+  have hent := entry_mem_of_mem_radPow_maximal hβ
+  have htm : β 0 0 + β 1 1 ∈ ordBall F (-(n : ℤ)) := add_mem_ordBall (hent 0 0) (hent 1 1)
+  have hdm : β 0 0 * β 1 1 - β 0 1 * β 1 0 ∈ ordBall F (2 * -(n : ℤ)) := by
+    rw [sub_eq_add_neg]
+    exact add_mem_ordBall (mem_ordBall_congr (by ring) (mul_mem_ordBall_add (hent 0 0) (hent 1 1)))
+      (neg_mem_ordBall (mem_ordBall_congr (by ring) (mul_mem_ordBall_add (hent 0 1) (hent 1 0))))
+  have hmap : ∀ r : F, algebraMap F E (r ^ 2 - (β 0 0 + β 1 1) * r +
+      (β 0 0 * β 1 1 - β 0 1 * β 1 0)) = (algebraMap F E r - γ) *
+        (algebraMap F E r - (algebraMap F E (β 0 0 + β 1 1) - γ)) := by
+    intro r
+    have h := hγ
+    simp only [map_add, map_sub, map_mul, map_pow] at h ⊢
+    linear_combination h
+  have hγo : γ ∈ ordBall E (ramIdx F E * -(n : ℤ)) := by
+    refine mem_ordBall_of_root (algebraMap_mem_ordBall htm) ?_ hγ
+    have := algebraMap_mem_ordBall (E := E) hdm
+    rwa [mul_left_comm] at this
+  -- The extension is unramified.
+  have he : ramIdx F E = 1 := by
+    rcases ramIdx_eq_one_or_two (F := F) (E := E) with he | he
+    · exact he
+    exfalso
+    have hr : IsTotallyRamifiedExt F E := isTotallyRamifiedExt_iff_ramIdx.2 he
+    rw [he] at hγo
+    set p : F := (unif F : F) ^ n with hp
+    have hp0 : p ≠ 0 := pow_ne_zero _ (unif F).ne_zero
+    have hpE : algebraMap F E p ≠ 0 := (map_ne_zero _).2 hp0
+    have hpo : ord E (algebraMap F E p) = 2 * n := by
+      rw [ord_algebraMap_eq, he, hp, ← zpow_natCast, ord_zpow, ord_unif]
+      ring
+    have hw : algebraMap F E p * γ ∈ ordBall E 0 :=
+      mem_ordBall_congr (by ring) (mul_mem_ordBall_add (mem_ordBall_of_le hpE hpo.ge) hγo)
+    obtain ⟨c, hc, hwc⟩ := exists_sub_mem_ordBall_one hr hw
+    have hpi : p⁻¹ ∈ ordBall F (-(n : ℤ)) :=
+      mem_ordBall_of_le (inv_ne_zero hp0) (by
+        rw [ord_inv hp0, hp, ← zpow_natCast, ord_zpow, ord_unif]
+        omega)
+    have hr' : p⁻¹ * c ∈ ordBall F (-(n : ℤ)) := by
+      have := mul_mem_ordBall_add hpi hc
+      rwa [add_zero] at this
+    apply hD _ hr'
+    set x := (p⁻¹ * c) ^ 2 - (β 0 0 + β 1 1) * (p⁻¹ * c) + (β 0 0 * β 1 1 - β 0 1 * β 1 0)
+      with hx
+    by_cases hx0 : x = 0
+    · rw [hx0]
+      exact zero_mem_ordBall _
+    refine mem_ordBall_of_le hx0 ?_
+    have hxE : algebraMap F E x ∈ ordBall E (1 - 4 * n) := by
+      rw [hx, hmap]
+      have hA : algebraMap F E (p⁻¹ * c) - γ =
+          -((algebraMap F E p)⁻¹ * (algebraMap F E p * γ - algebraMap F E c)) := by
+        rw [map_mul, map_inv₀]
+        field_simp
+        ring
+      have hA' : algebraMap F E (p⁻¹ * c) - γ ∈ ordBall E (1 - 2 * n) := by
+        have hpinv : (algebraMap F E p)⁻¹ ∈ ordBall E (-(2 * n : ℤ)) :=
+          mem_ordBall_of_le (inv_ne_zero hpE) (by rw [ord_inv hpE, hpo])
+        rw [hA]
+        exact neg_mem_ordBall (mem_ordBall_congr (by ring) (mul_mem_ordBall_add hpinv hwc))
+      have hB : algebraMap F E (p⁻¹ * c) ∈ ordBall E (-(2 * n : ℤ)) := by
+        have := algebraMap_mem_ordBall (E := E) hr'
+        rw [he] at this
+        exact ordBall_anti (by omega) this
+      have hT : algebraMap F E (β 0 0 + β 1 1) ∈ ordBall E (-(2 * n : ℤ)) := by
+        have := algebraMap_mem_ordBall (E := E) htm
+        rw [he] at this
+        exact ordBall_anti (by omega) this
+      have hC : algebraMap F E (p⁻¹ * c) - (algebraMap F E (β 0 0 + β 1 1) - γ) ∈
+          ordBall E (-(2 * n : ℤ)) := by
+        have e : algebraMap F E (p⁻¹ * c) - (algebraMap F E (β 0 0 + β 1 1) - γ) =
+            algebraMap F E (p⁻¹ * c) + (γ + -algebraMap F E (β 0 0 + β 1 1)) := by ring
+        rw [e]
+        exact add_mem_ordBall hB (add_mem_ordBall (ordBall_anti (by omega) hγo)
+          (neg_mem_ordBall hT))
+      exact mem_ordBall_congr (by ring) (mul_mem_ordBall_add hA' hC)
+    have hxE0 : algebraMap F E x ≠ 0 := (map_ne_zero _).2 hx0
+    have := (mem_ordBall_of_ne_zero hxE0).1 hxE
+    rw [ord_algebraMap_eq, he] at this
+    omega
+  have hu : IsUnramifiedExt F E := isUnramifiedExt_iff_ramIdx.2 he
+  have hlift : ∀ (x : F) (N : ℤ), algebraMap F E x ∈ ordBall E N ↔ x ∈ ordBall F N :=
+    fun x N => algebraMap_mem_ordBall_iff hu x N
+  rw [he, one_mul] at hγo
+  -- The root is minimal.
+  have hγm : IsMinimalElt F n γ := by
+    refine ⟨hγo, fun a h => ?_⟩
+    have ha : a ∈ ordBall F (-(n : ℤ)) := by
+      rw [← hlift]
+      have e : algebraMap F E a = γ + -(γ - algebraMap F E a) := by ring
+      rw [e]
+      exact add_mem_ordBall hγo (neg_mem_ordBall (ordBall_anti (by omega) h))
+    apply hD a ha
+    rw [← hlift, hmap]
+    have hT : algebraMap F E (β 0 0 + β 1 1) ∈ ordBall E (-(n : ℤ)) := (hlift _ _).2 htm
+    have hC : algebraMap F E a - (algebraMap F E (β 0 0 + β 1 1) - γ) ∈ ordBall E (-(n : ℤ)) := by
+      have e : algebraMap F E a - (algebraMap F E (β 0 0 + β 1 1) - γ) =
+          algebraMap F E a + (γ + -algebraMap F E (β 0 0 + β 1 1)) := by ring
+      rw [e]
+      exact add_mem_ordBall ((hlift _ _).2 ha) (add_mem_ordBall hγo (neg_mem_ordBall hT))
+    have hA : algebraMap F E a - γ = -(γ - algebraMap F E a) := by ring
+    rw [hA]
+    exact mem_ordBall_congr (by ring) (mul_mem_ordBall_add (neg_mem_ordBall h) hC)
+  -- The entry `β 1 0` has order exactly `-n`.
+  have h10 : β 1 0 ∉ ordBall F (1 - n) := by
+    intro h
+    apply hD _ (hent 0 0)
+    have e : β 0 0 ^ 2 - (β 0 0 + β 1 1) * β 0 0 + (β 0 0 * β 1 1 - β 0 1 * β 1 0) =
+        -(β 0 1 * β 1 0) := by ring
+    rw [e]
+    exact neg_mem_ordBall (mem_ordBall_congr (by ring) (mul_mem_ordBall_add (hent 0 1) h))
+  have h100 : β 1 0 ≠ 0 := fun h => h10 (h ▸ zero_mem_ordBall _)
+  have h10o : ord E (algebraMap F E (β 1 0)) = (0 : ℕ) - n := by
+    have h1 := (mem_ordBall_of_ne_zero h100).1 (hent 1 0)
+    have h2' : ¬ (1 - (n : ℤ) ≤ ord F (β 1 0)) := fun h => h10 (mem_ordBall_of_le h100 h)
+    rw [ord_algebraMap_eq, he]
+    push_cast
+    omega
+  have hwm : IsMinimalElt F 0 ((γ - algebraMap F E (β 0 0)) / algebraMap F E (β 1 0)) :=
+    hγm.div_sub h100 h10o ((hlift _ _).2 (hent 0 0))
+  exact ⟨hu, pairBasis F hwm.not_mem_range, isAdapted_pairBasis hwm rfl he,
+    leftMulMatrix_pairBasis h100 hγ _, hγm⟩
+
 omit [Algebra.IsQuadraticExtension F E] [Algebra.IsSeparable F E] in
 /-- The entries of an element of $\mathfrak{P}^{-(2m+1)}_{\mathfrak{J}}$: the entries $\beta_{00}, \beta_{10}, \beta_{11}$ lie in $\mathfrak{p}^{-m}_F$ and $\beta_{01}$ lies in $\mathfrak{p}^{-m-1}_F$. -/
 theorem entry_mem_of_mem_radPow_iwahori {m : ℕ} {β : Matrix (Fin 2) (Fin 2) F}
@@ -623,6 +783,88 @@ theorem exists_field_of_maximal (h2 : (2 : 𝓀[K]) ≠ 0) {n : ℕ} {β : Matri
   have := isSeparable_of_two_ne_zero K L (two_ne_zero_of_residue h2)
   obtain ⟨v, hv, hmat, hmin⟩ := exists_adapted_of_maximal h2 hβ hD hδ rfl
   exact ⟨L, inferInstance, v, _, hv, hmat, hmin⟩
+
+/-- **The field of a stratum on the maximal order, from a root, inside $\bar K$.** Let $\beta \in \mathfrak{P}^{-n}_{\mathfrak{M}}$ be such that the characteristic polynomial $f$ of $\beta$ has no root in $\mathfrak{p}^{-n}_K$ modulo $\mathfrak{p}^{1-2n}_K$. Let $\gamma \in \bar K$ be a root of $f$ and put $L = K(\gamma)$. Then $L/K$ is quadratic, separable and unramified, $\gamma$ is minimal of level $n$, and $L$ has a basis adapted to $\mathfrak{M}$ in which $\gamma$ has the matrix $\beta$. There is no condition on $p$.
+
+A root of $f$ in $K$ is in $\mathfrak{p}^{-n}_K$, so $f$ has no root in $K$ and is irreducible. If $f$ is not separable, then $2 = 0$ in $K$ and $\mathrm{tr}\, \beta = 0$. Then a square root of $-\det \beta$ modulo $\mathfrak{p}^{1-2n}_K$, which exists because squaring is onto on $k_K$, is a root of $f$ modulo $\mathfrak{p}^{1-2n}_K$. -/
+theorem exists_field_of_maximal_root {n : ℕ} {β : Matrix (Fin 2) (Fin 2) K}
+    (hβ : β ∈ radPow K maximal (-(n : ℤ)))
+    (hD : ∀ r ∈ ordBall K (-(n : ℤ)), r ^ 2 - (β 0 0 + β 1 1) * r +
+      (β 0 0 * β 1 1 - β 0 1 * β 1 0) ∉ ordBall K (1 - 2 * n)) :
+    ∃ (L : IntermediateField K (AlgebraicClosure K)) (_ : Algebra.IsQuadraticExtension K L)
+      (_ : Algebra.IsSeparable K L) (v : Module.Basis (Fin 2) K L) (γ : L),
+      IsUnramifiedExt K L ∧ IsAdapted maximal v ∧ Algebra.leftMulMatrix v γ = β ∧
+        IsMinimalElt K n γ := by
+  have hent := entry_mem_of_mem_radPow_maximal hβ
+  have htm : β 0 0 + β 1 1 ∈ ordBall K (-(n : ℤ)) := add_mem_ordBall (hent 0 0) (hent 1 1)
+  have hdm : β 0 0 * β 1 1 - β 0 1 * β 1 0 ∈ ordBall K (2 * -(n : ℤ)) := by
+    rw [sub_eq_add_neg]
+    exact add_mem_ordBall (mem_ordBall_congr (by ring) (mul_mem_ordBall_add (hent 0 0) (hent 1 1)))
+      (neg_mem_ordBall (mem_ordBall_congr (by ring) (mul_mem_ordBall_add (hent 0 1) (hent 1 0))))
+  set t := β 0 0 + β 1 1 with ht
+  set d := β 0 0 * β 1 1 - β 0 1 * β 1 0 with hd
+  set f : K[X] := X ^ 2 - C t * X + C d with hf
+  have hfdeg : f.natDegree = 2 := by
+    rw [hf]
+    compute_degree!
+  have hfmon : f.Monic := by
+    rw [hf]
+    monicity!
+  have hnoroot : ∀ r : K, ¬ f.IsRoot r := by
+    intro r hr
+    have hr' : r ^ 2 - t * r + d = 0 := by simpa [hf] using hr
+    exact hD r (mem_ordBall_of_root htm hdm hr') (by rw [hr']; exact zero_mem_ordBall _)
+  have hirr : Irreducible f :=
+    Polynomial.irreducible_of_degree_le_three_of_not_isRoot (by rw [hfdeg]; decide) hnoroot
+  obtain ⟨z, hz⟩ := IsAlgClosed.exists_aeval_eq_zero (AlgebraicClosure K) f
+    (degree_pos_of_irreducible hirr).ne'
+  have hzroot : z ^ 2 - algebraMap K (AlgebraicClosure K) t * z +
+      algebraMap K (AlgebraicClosure K) d = 0 := by
+    simpa [hf] using hz
+  have hmin : f = minpoly K z := minpoly.eq_of_irreducible_of_monic hirr hz hfmon
+  have hint : IsIntegral K z := Algebra.IsIntegral.isIntegral z
+  have hfin : Module.finrank K K⟮z⟯ = 2 := by
+    rw [IntermediateField.adjoin.finrank hint, ← hmin, hfdeg]
+  have : Algebra.IsQuadraticExtension K K⟮z⟯ :=
+    { toFree := Module.Free.of_divisionRing K _, finrank_eq_two' := hfin }
+  have hsep : Algebra.IsSeparable K K⟮z⟯ := by
+    rw [IntermediateField.isSeparable_adjoin_simple_iff_isSeparable, IsSeparable, ← hmin,
+      separable_iff_derivative_ne_zero hirr]
+    intro hder
+    have h0 := congrArg (fun q => q.coeff 0) hder
+    have h1 := congrArg (fun q => q.coeff 1) hder
+    simp only [hf, coeff_derivative, coeff_sub, coeff_add, coeff_X_pow, coeff_C_mul_X,
+      coeff_C, coeff_zero] at h0 h1
+    norm_num at h0 h1
+    have h2K : (2 : 𝓀[K]) = 0 := by
+      by_contra h
+      exact two_ne_zero_of_residue h h1
+    set p : K := (unif K : K) ^ n with hp
+    have hp0 : p ≠ 0 := pow_ne_zero _ (unif K).ne_zero
+    have hpo : ord K p = n := by
+      rw [hp, ← zpow_natCast, ord_zpow, ord_unif]
+      ring
+    have hb : -(p * p * d) ∈ ordBall K 0 := by
+      refine neg_mem_ordBall (mem_ordBall_congr (by ring) (mul_mem_ordBall_add
+        (mul_mem_ordBall_add (mem_ordBall_of_le hp0 hpo.ge) (mem_ordBall_of_le hp0 hpo.ge)) hdm))
+    obtain ⟨a, ha, hab⟩ := exists_sq_sub_mem_ordBall_one h2K hb
+    have hpi : p⁻¹ ∈ ordBall K (-(n : ℤ)) :=
+      mem_ordBall_of_le (inv_ne_zero hp0) (by rw [ord_inv hp0, hpo])
+    have hr : p⁻¹ * a ∈ ordBall K (-(n : ℤ)) :=
+      mem_ordBall_congr (by ring) (mul_mem_ordBall_add hpi ha)
+    apply hD _ hr
+    have e : (p⁻¹ * a) ^ 2 - t * (p⁻¹ * a) + d = p⁻¹ * p⁻¹ * (a ^ 2 - -(p * p * d)) := by
+      rw [show t = 0 by simpa using h0]
+      field_simp
+      ring
+    rw [e]
+    exact mem_ordBall_congr (by ring) (mul_mem_ordBall_add (mul_mem_ordBall_add hpi hpi) hab)
+  let γ : K⟮z⟯ := ⟨z, IntermediateField.mem_adjoin_simple_self K z⟩
+  have hγ : γ ^ 2 - algebraMap K K⟮z⟯ t * γ + algebraMap K K⟮z⟯ d = 0 := by
+    apply Subtype.ext
+    simpa using hzroot
+  obtain ⟨hu, v, hv, hmat, hγm⟩ := exists_adapted_of_maximal_root hβ hD hγ
+  exact ⟨K⟮z⟯, inferInstance, hsep, v, γ, hu, hv, hmat, hγm⟩
 
 /-- **The field of a stratum on the Iwahori order, inside $\bar K$.** Let $\beta \in \mathfrak{P}^{-(2m+1)}_{\mathfrak{J}}$ with $\beta_{01} \notin \mathfrak{p}^{-m}_K$ and $\beta_{10} \notin \mathfrak{p}^{1-m}_K$. Then there are a quadratic extension $L \subseteq \bar K$, a basis of $L$ adapted to $\mathfrak{J}$ and $\gamma \in L$ minimal of level $2m+1$ whose matrix is $\beta$. -/
 theorem exists_field_of_iwahori (h2 : (2 : 𝓀[K]) ≠ 0) {m : ℕ} {β : Matrix (Fin 2) (Fin 2) K}
