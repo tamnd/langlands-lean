@@ -2843,6 +2843,10 @@ status:
       kind: theorem
       status: proved
       note: 'For ramified E, the basis (varpi_E, 1) is adapted to the Iwahori order'
+    - name: Langlands.LocalGL2.IsAdapted.isTotallyRamifiedExt_of_iwahori
+      kind: theorem
+      status: proved
+      note: 'A basis adapted to the Iwahori order gives a totally ramified extension'
     - name: Langlands.LocalGL2.psiAlpha
       kind: definition
       status: proved
@@ -5226,7 +5230,15 @@ status:
     - name: Langlands.LocalGL2.sub_mem_or_sub_galConj_mem
       kind: theorem
       status: proved
-      note: 'A conjugate of beta near alpha gives beta near alpha or near its Galois conjugate'
+      note: 'A conjugate of beta near alpha gives beta near alpha or near its Galois conjugate, for E/F tamely ramified'
+    - name: Langlands.LocalGL2.disc_ne_zero_and_ord_le
+      kind: theorem
+      status: proved
+      note: 'The discriminant of a minimal element is not zero and has a large order, for E/F tamely ramified'
+    - name: Langlands.LocalGL2.IsTameQuadratic.two_ne_zero_of_isTotallyRamifiedExt
+      kind: theorem
+      status: proved
+      note: 'A tamely and totally ramified quadratic extension has p ne 2'
     - name: Langlands.LocalGL2.TameDatum.exists_smul_conj_sub_mem
       kind: theorem
       status: proved

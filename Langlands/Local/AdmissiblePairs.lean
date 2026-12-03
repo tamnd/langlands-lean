@@ -33,6 +33,7 @@ Let $F$ be a nonarchimedean local field. An admissible pair $(E/F, \xi)$ is a ta
 
 * `Langlands.LocalGL2.exists_extend_char`: each character of a subgroup of an abelian group extends to the group, since $\mathbb{C}^\times$ is divisible.
 * `Langlands.LocalGL2.isSeparable_of_two_ne_zero`: a quadratic extension is separable when $2 \ne 0$ in $F$.
+* `Langlands.LocalGL2.IsTameQuadratic.two_ne_zero_of_isTotallyRamifiedExt`: a tamely and totally ramified quadratic extension has $p \ne 2$.
 * `Langlands.LocalGL2.exists_eq_div_galConj`: Hilbert 90, an element of norm $1$ is $y / \sigma(y)$.
 * `Langlands.LocalGL2.exists_eq_comp_normUnits_iff`: $\xi$ factors through $N_{E/F}$ exactly when $\xi \circ \sigma = \xi$.
 * `Langlands.LocalGL2.isSmoothChar_iff_exists_unitFilt_le`: a character is smooth exactly when it is trivial on some $U^n_K$.
@@ -569,6 +570,12 @@ theorem IsTotallyRamifiedExt.not_isUnramifiedExt (h : IsTotallyRamifiedExt F E) 
 /-- The quadratic extension $E/F$ is tamely ramified: the residue characteristic $p$ of $F$ is not $2$, or $E/F$ is unramified. For a quadratic extension $e(E|F) \in \{1, 2\}$, so this is the condition that $p$ does not divide $e(E|F)$. -/
 def IsTameQuadratic : Prop :=
   (2 : 𝓀[F]) ≠ 0 ∨ IsUnramifiedExt F E
+
+variable {F E} in
+/-- **A tamely and totally ramified quadratic extension has $p \ne 2$.** If $E/F$ is tamely ramified and totally ramified, then $2 \ne 0$ in $k_F$, because $E/F$ is not unramified. -/
+theorem IsTameQuadratic.two_ne_zero_of_isTotallyRamifiedExt (ht : IsTameQuadratic F E)
+    (hr : IsTotallyRamifiedExt F E) : (2 : 𝓀[F]) ≠ 0 :=
+  ht.resolve_right hr.not_isUnramifiedExt
 
 /-- **Admissible pairs** (BH 18.2). Let $E/F$ be a tamely ramified quadratic extension. A character $\xi$ of $E^\times$ is admissible over $F$ when it is smooth and has these two properties.
 
