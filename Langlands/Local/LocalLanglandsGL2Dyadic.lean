@@ -127,20 +127,10 @@ theorem inv_twist_rectUnr_iso {P : TamePair K} (hu : IsUnramifiedExt K P.L) :
   rw [MonoidHom.inv_apply, twistChar_apply, twistChar_apply, mul_inv, h, MonoidHom.inv_apply]
   exact congrArg (fun z => (P.ξ z)⁻¹ * rectUnr K (normUnits K P.L z)) (Units.ext rfl)
 
-/-- For pairs of level zero, the tame parameters are isomorphic exactly when the pairs are. Both fields are the unramified quadratic extension. -/
+/-- For pairs of level zero, the tame parameters are isomorphic exactly when the pairs are. Both fields are unramified, so this is a case of `Langlands.LocalGL2.TamePair.mk_param_eq_iff_of_isTameQuadratic`. -/
 theorem mk_param_eq_iff_of_isLevelZero {P Q : TamePair K} (hP : P.IsLevelZero)
-    (hQ : Q.IsLevelZero) : WDIso.mk P.param = WDIso.mk Q.param ↔ P.Iso Q := by
-  obtain ⟨L, ξ, hξ⟩ := P
-  obtain ⟨L', ξ', hξ'⟩ := Q
-  have hL : L = L' := uniqueUnramifiedQuad_holds L L' hP.1 hQ.1
-  subst hL
-  constructor
-  · intro h
-    exact exists_algEquiv_of_tameParam_iso (artinCompat_holds K L).1 (isLocalArtinMap_artOf L)
-      hξ.smooth hξ'.smooth (Quotient.exact h)
-  · rintro ⟨j, hj⟩
-    exact Quotient.sound (tameParam_iso (artinCompat_holds K L).1 (isLocalArtinMap_artOf L)
-      hξ.smooth hξ'.smooth j hj)
+    (hQ : Q.IsLevelZero) : WDIso.mk P.param = WDIso.mk Q.param ↔ P.Iso Q :=
+  mk_param_eq_iff_of_isTameQuadratic (Or.inr hP.1) (Or.inr hQ.1)
 
 end TamePair
 
