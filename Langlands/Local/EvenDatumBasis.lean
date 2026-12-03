@@ -8,7 +8,7 @@ import Langlands.Local.TypeCharAgree
 /-!
 # Even data with the same basis
 
-Let $p \ne 2$. Two even data for one pair $(L/K, \xi)$, with the same chain order and the same basis, give isomorphic representations. The two data may differ in $\psi$, $\alpha$, the factorization $\xi = \xi_0 \otimes \chi_L$ and the type $\Lambda_0$.
+Two even data for one pair $(L/K, \xi)$, with the same chain order and the same basis, give isomorphic representations. The two data may differ in $\psi$, $\alpha$, the factorization $\xi = \xi_0 \otimes \chi_L$ and the type $\Lambda_0$. The field of an even datum is unramified (`Langlands.LocalGL2.EvenDatum.isUnramifiedExt`), so the results hold for each residue characteristic, also for $p = 2$.
 
 ## Main results
 
@@ -155,8 +155,8 @@ theorem n_eq [Algebra.IsSeparable K L] (D D' : EvenDatum K L ξ) : D'.n = D.n :=
     (level_le_of_twistChar_eq D.minimal.admissible D'.minimal (D.eq.symm.trans D'.eq))
     (level_le_of_twistChar_eq D'.minimal.admissible D.minimal (D'.eq.symm.trans D.eq))
 
-/-- **Data with the same basis** (BH §15 and §19.3). Let $p \ne 2$. Two even data for $(L/K, \xi)$ with the same chain order and the same basis give isomorphic representations. -/
-theorem rep_iso_of_eq_basis (h2 : (2 : 𝓀[K]) ≠ 0) [Algebra.IsSeparable K L]
+/-- **Data with the same basis** (BH §15 and §19.3). Two even data for $(L/K, \xi)$ with the same chain order and the same basis give isomorphic representations. -/
+theorem rep_iso_of_eq_basis [Algebra.IsSeparable K L]
     (D D' : EvenDatum K L ξ) (hA : D'.A = D.A) (hv : D'.v = D.v) : D.rep.Iso D'.rep := by
   have hn := D.n_eq D'
   obtain ⟨ψ', hψ', A', v', hv', ξ₀', n', hl', α', hα', hc', χ', hmin', hev', hpos', hme', hsm',
@@ -179,7 +179,7 @@ theorem rep_iso_of_eq_basis (h2 : (2 : 𝓀[K]) ≠ 0) [Algebra.IsSeparable K L]
   have hθ1 : IsThetaScalar D.hv D.ψ D.hψ D.hα D.ξ₀ D.compat Λ₁ := by
     intro g hg hg1
     change (θJ g : ℂ) • Λ' g = _
-    rw [hθ' g hg hg1, smul_smul, typeChar_eq_mul_detChar D.hv (Or.inl h2) D.hψ hψ' D.hα hα' D.compat hc'
+    rw [hθ' g hg hg1, smul_smul, typeChar_eq_mul_detChar D.hv (Or.inr D.isUnramifiedExt) D.hψ hψ' D.hα hα' D.compat hc'
       hφ heq0 ⟨g, hg⟩, Units.val_mul, mul_comm]
     rfl
   have hz1 : ∀ c : Kˣ, Λ₁ ⟨Langlands.scalarGL K 2 c, scalarGL_mem_jGroup D.hv _ c⟩ =
@@ -197,7 +197,7 @@ theorem rep_iso_of_eq_basis (h2 : (2 : 𝓀[K]) ≠ 0) [Algebra.IsSeparable K L]
     change LinearMap.det ((θJ _ : ℂ) • Λ' _) = _
     rw [LinearMap.det_smul, hd' x, heq0, twistChar_apply, Units.val_mul, mul_pow, mul_comm]
     simp [θJ, detChar, det_embGL_eq_normUnits]
-  have hiso := cIndRep_iso_of_detNormal (Or.inl h2) D.minElt D.even D.pos D.irreducible_jOne D.theta hθ1
+  have hiso := cIndRep_iso_of_detNormal (Or.inr D.isUnramifiedExt) D.minElt D.even D.pos D.irreducible_jOne D.theta hθ1
     D.central hz1 D.det hd1
   have hφo := isOpen_ker_detChar K 2 φ hφ
   have ho := isOpen_ker_detChar K 2 D.χ D.smooth

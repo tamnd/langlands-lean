@@ -19,6 +19,7 @@ Let $p \ne 2$ and let $(L/K, \xi)$ be a pair with $\xi = \xi_0 \otimes \chi_L$ f
 
 ## Main results
 
+* `Langlands.LocalGL2.EvenDatum.isUnramifiedExt`: the field of an even datum is unramified over $K$, for each $p$.
 * `Langlands.LocalGL2.EvenDatum.rep_props`: the representation is irreducible, admissible and supercuspidal.
 * `Langlands.LocalGL2.EvenDatum.hasCentralChar_rep`: its central character is $\xi|_{K^\times}$.
 * `Langlands.LocalGL2.EvenDatum.twist_rep_iso`: the twist rule $\pi_D \otimes (\varphi \circ \det) \cong \pi_{D \otimes \varphi}$.
@@ -187,6 +188,14 @@ noncomputable def congrChar {ξ' : Lˣ →* ℂˣ} (D : EvenDatum K L ξ) (h : �
 theorem congrChar_rep {ξ' : Lˣ →* ℂˣ} (D : EvenDatum K L ξ) (h : ξ = ξ') :
     (D.congrChar h).rep = D.rep :=
   rfl
+
+/-- **An even datum has an unramified field.** The element $\alpha$ of the datum is minimal of even level. Over a ramified extension a minimal element has odd level (`Langlands.LocalGL2.IsMinimalElt.odd_of_ramIdx_eq_two`), so $L/K$ is unramified. This holds for each residue characteristic. -/
+theorem isUnramifiedExt (D : EvenDatum K L ξ) : IsUnramifiedExt K L := by
+  rcases ramIdx_eq_one_or_two K L with h | h
+  · exact isUnramifiedExt_iff_ramIdx.2 h
+  · obtain ⟨k, hk⟩ := D.minElt.odd_of_ramIdx_eq_two h
+    have := D.even
+    omega
 
 end EvenDatum
 

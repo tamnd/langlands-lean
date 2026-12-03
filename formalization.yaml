@@ -3511,6 +3511,10 @@ status:
       kind: theorem
       status: proved
       note: 'The twist rule (BH §19).'
+    - name: Langlands.LocalGL2.EvenDatum.isUnramifiedExt
+      kind: theorem
+      status: proved
+      note: 'The field of an even datum is unramified, for each residue characteristic.'
     - name: Langlands.LocalGL2.EvenDatum.congrChar
       kind: def
       status: proved

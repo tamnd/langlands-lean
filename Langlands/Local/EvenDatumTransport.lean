@@ -7,7 +7,7 @@ import Langlands.Local.EvenDatumRebase
 /-!
 # Transport of an even datum
 
-Let $p \ne 2$. An even datum for $(L'/K, \xi')$ and a $K$-isomorphism $j : L \to L'$ give an even datum for $(L/K, \xi' \circ j)$, with the same group and the same type. So isomorphic pairs have isomorphic representations.
+An even datum for $(L'/K, \xi')$ and a $K$-isomorphism $j : L \to L'$ give an even datum for $(L/K, \xi' \circ j)$, with the same group and the same type. So isomorphic pairs have isomorphic representations. The field of an even datum is unramified (`Langlands.LocalGL2.EvenDatum.isUnramifiedExt`), so the results hold for each residue characteristic, also for $p = 2$.
 
 ## Main definitions
 
@@ -181,12 +181,12 @@ theorem transport_rep_iso (D : EvenDatum K L' ξ') (j : L ≃ₐ[K] L') :
         exact Subtype.ext (by simp only [inv_one, one_mul, mul_one]; rfl)
   exact h.twist (detChar K 2 D.χ) (isOpen_ker_detChar K 2 D.χ D.smooth)
 
-/-- **Independence for isomorphic pairs** (BH §19.3). Let $p \ne 2$, and let $P \cong Q$ be isomorphic pairs. Even data for $P$ and $Q$ give isomorphic representations. -/
-theorem rep_iso_of_iso (h2 : (2 : 𝓀[K]) ≠ 0) {P Q : TamePair K} (hPQ : P.Iso Q)
+/-- **Independence for isomorphic pairs** (BH §19.3). Let $P \cong Q$ be isomorphic pairs. Even data for $P$ and $Q$ give isomorphic representations. -/
+theorem rep_iso_of_iso {P Q : TamePair K} (hPQ : P.Iso Q)
     (D : EvenDatum K P.L P.ξ) (D' : EvenDatum K Q.L Q.ξ) : D.rep.Iso D'.rep := by
   obtain ⟨j, hj⟩ := hPQ
   have : Algebra.IsSeparable K P.L := P.sep
-  exact (D.rep_iso h2 ((D'.transport j).congrChar hj.symm)).trans (D'.transport_rep_iso j).symm
+  exact (D.rep_iso ((D'.transport j).congrChar hj.symm)).trans (D'.transport_rep_iso j).symm
 
 end EvenDatum
 

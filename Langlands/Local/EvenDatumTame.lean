@@ -89,7 +89,7 @@ theorem not_iso_tameDatum_of_mk_eq_evenParam (h2 : (2 : 𝓀[K]) ≠ 0)
     (h0 : ¬ P.IsLevelZero) (π : IrrRep (GL (Fin 2) K)) (hπ : IrrSmooth.mk π = evenParam x₀ P)
     (Q : TamePair K) (D : TameDatum K Q.L Q.ξ) : ¬ π.1.Iso D.rep := by
   have h := P.nonempty_evenDatum h2 hP h0
-  rw [evenParam_of_nonempty x₀ h, TamePair.mk_eq_evenClass_iff h2 h h.some] at hπ
+  rw [evenParam_of_nonempty x₀ h, TamePair.mk_eq_evenClass_iff h h.some] at hπ
   exact fun e => h.some.not_iso_tameDatum D (hπ.symm.trans e)
 
 end Langlands.LocalGL2

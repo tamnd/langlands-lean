@@ -15,7 +15,7 @@ Let $(\mathfrak{A}, n, \alpha)$ and $(\mathfrak{A}', n', \alpha')$ be minimal st
 
 ## Main results
 
-* `Langlands.LocalGL2.IsMinimalElt.odd_of_ramIdx_eq_two`: over a ramified extension, a minimal element has odd level.
+* `Langlands.LocalGL2.IsMinimalElt.odd_of_iwahori`: a stratum for the Iwahori order has odd level. It uses `Langlands.LocalGL2.IsMinimalElt.odd_of_ramIdx_eq_two` from `Langlands.Local.GL2TameTypes`.
 * `Langlands.LocalGL2.IntertwinesPsi.A_eq_and_level_eq`: intertwining strata have the same order and level, and $g \in \mathfrak{K}_{\mathfrak{A}}$.
 
 ## Proof notes
@@ -39,36 +39,6 @@ variable {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarch
 variable {E : Type v} [Field E] [ValuativeRel E] [TopologicalSpace E] [IsNonarchimedeanLocalField E]
   [Algebra F E] [Valuation.HasExtension (valuation F) (valuation E)]
   [Algebra.IsQuadraticExtension F E]
-
-/-- **A minimal element over a ramified extension has odd level.** Write $n = 2k$. Then $\varpi_F^k \alpha$ is integral, so it is congruent to some $c \in \mathcal{O}_F$ modulo $\mathfrak{p}_E$, and $\alpha - c \varpi_F^{-k} \in \mathfrak{p}^{1-n}_E$. -/
-theorem IsMinimalElt.odd_of_ramIdx_eq_two {n : ℕ} {α : E} (hα : IsMinimalElt F n α)
-    (he : ramIdx F E = 2) : Odd n := by
-  by_contra hodd
-  obtain ⟨k, hk⟩ := Nat.not_odd_iff_even.1 hodd
-  have hr : IsTotallyRamifiedExt F E := isTotallyRamifiedExt_iff_ramIdx.2 he
-  set t : F := (unif F : F) ^ (k : ℤ) with ht
-  have ht0 : t ≠ 0 := zpow_ne_zero _ (Units.ne_zero _)
-  have hti : algebraMap F E t⁻¹ ∈ ordBall E (-(2 * k : ℤ)) := by
-    refine mem_ordBall_of_le ((map_ne_zero _).2 (inv_ne_zero ht0)) ?_
-    rw [ord_algebraMap_eq, he, ht, ← zpow_neg, ord_zpow, ord_unif]
-    omega
-  have hto : algebraMap F E t ∈ ordBall E (2 * k : ℤ) := by
-    refine mem_ordBall_of_le ((map_ne_zero _).2 ht0) ?_
-    rw [ord_algebraMap_eq, he, ht, ord_zpow, ord_unif]
-    omega
-  have hβ : α * algebraMap F E t ∈ ordBall E 0 := by
-    have := mul_mem_ordBall_add hα.1 hto
-    refine mem_ordBall_congr ?_ this
-    omega
-  obtain ⟨c, -, hc⟩ := exists_sub_mem_ordBall_one hr hβ
-  apply hα.2 (c * t⁻¹)
-  have h1 := mul_mem_ordBall_add hc hti
-  have e : (α * algebraMap F E t - algebraMap F E c) * algebraMap F E t⁻¹ =
-      α - algebraMap F E (c * t⁻¹) := by
-    rw [map_mul, sub_mul, mul_assoc, ← map_mul, mul_inv_cancel₀ ht0, map_one, mul_one]
-  rw [e] at h1
-  refine mem_ordBall_congr ?_ h1
-  omega
 
 /-- **A stratum for the Iwahori order has odd level.** -/
 theorem IsMinimalElt.odd_of_iwahori {n : ℕ} {α : E} {v : Module.Basis (Fin 2) F E}

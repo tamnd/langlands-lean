@@ -8,7 +8,7 @@ import Langlands.Local.LevelZeroUncovered
 /-!
 # The class of a pair of even level
 
-Let $p \ne 2$. A tame pair $(L/K, \xi)$ that is not covered and not of level zero has an even datum. The class $\pi_\xi$ of the representation of a datum does not depend on the datum, and these classes satisfy the twist and contragredient rules (BH §19.3). With the pairs of level zero, this gives `Langlands.LocalGL2.UncoveredConstruction`.
+Let $p \ne 2$. A tame pair $(L/K, \xi)$ that is not covered and not of level zero has an even datum. The class $\pi_\xi$ of the representation of a datum does not depend on the datum, and these classes satisfy the twist and contragredient rules (BH §19.3). With the pairs of level zero, this gives `Langlands.LocalGL2.UncoveredConstruction`. The lemmas on the class of a datum hold for each $p$, because the field of an even datum is unramified (`Langlands.LocalGL2.EvenDatum.isUnramifiedExt`).
 
 ## Main definitions
 
@@ -76,11 +76,11 @@ noncomputable def evenClass (P : TamePair K) (h : Nonempty (EvenDatum K P.L P.ξ
   IrrSmooth.mk (P.evenRep h)
 
 /-- A representation lies in the class of a pair exactly when it is isomorphic to the representation of any datum for the pair. -/
-theorem mk_eq_evenClass_iff (h2 : (2 : 𝓀[K]) ≠ 0) {P : TamePair K}
+theorem mk_eq_evenClass_iff {P : TamePair K}
     (h : Nonempty (EvenDatum K P.L P.ξ)) (D : EvenDatum K P.L P.ξ) (π : IrrRep (GL (Fin 2) K)) :
     IrrSmooth.mk π = P.evenClass h ↔ π.1.Iso D.rep :=
-  mk_eq_mk_iff_iso.trans ⟨fun e => e.trans (h.some.rep_iso h2 D),
-    fun e => e.trans (D.rep_iso h2 h.some)⟩
+  mk_eq_mk_iff_iso.trans ⟨fun e => e.trans (h.some.rep_iso D),
+    fun e => e.trans (D.rep_iso h.some)⟩
 
 /-- The class of a pair of even level is supercuspidal. -/
 theorem evenClass_mem_scClasses {P : TamePair K} (h : Nonempty (EvenDatum K P.L P.ξ)) :
@@ -88,11 +88,11 @@ theorem evenClass_mem_scClasses {P : TamePair K} (h : Nonempty (EvenDatum K P.L 
   ⟨_, rfl, h.some.rep_props.2.2⟩
 
 /-- Each representation in the class of a pair of even level has central character $\xi|_{K^\times}$. -/
-theorem hasCentralChar_of_mk_eq_evenClass (h2 : (2 : 𝓀[K]) ≠ 0) {P : TamePair K}
+theorem hasCentralChar_of_mk_eq_evenClass {P : TamePair K}
     (h : Nonempty (EvenDatum K P.L P.ξ)) (π : IrrRep (GL (Fin 2) K))
     (hπ : IrrSmooth.mk π = P.evenClass h) :
     π.1.HasCentralChar (P.ξ.comp (Units.map (algebraMap K P.L).toMonoidHom)) :=
-  SmoothRep.HasCentralChar.of_iso ((mk_eq_evenClass_iff h2 h h.some π).1 hπ)
+  SmoothRep.HasCentralChar.of_iso ((mk_eq_evenClass_iff h h.some π).1 hπ)
     h.some.hasCentralChar_rep
 
 /-- The twist of a pair with an even datum has an even datum. -/
@@ -106,25 +106,25 @@ theorem nonempty_evenDatum_inv {P : TamePair K} (h : Nonempty (EvenDatum K P.L P
     Nonempty (EvenDatum K P.inv.L P.inv.ξ) :=
   ⟨h.some.inv⟩
 
-/-- **The twist rule for the pairs of even level** (BH §19). Let $2 \ne 0$ in $k_K$. -/
-theorem evenClass_twist (h2 : (2 : 𝓀[K]) ≠ 0) {P : TamePair K}
+/-- **The twist rule for the pairs of even level** (BH §19). This holds for each residue characteristic. -/
+theorem evenClass_twist {P : TamePair K}
     (h : Nonempty (EvenDatum K P.L P.ξ)) (χ : Kˣ →* ℂˣ) (hχ : IsSmoothChar K χ)
     {y : IrrSmooth (GL (Fin 2) K)}
     (hy : IrrSmooth.IsTwist y (P.evenClass h) (detChar K 2 χ) (isOpen_ker_detChar K 2 χ hχ)) :
     y = (P.twist χ hχ).evenClass (nonempty_evenDatum_twist h χ hχ) := by
   obtain ⟨π, π', hπ, rfl, hπ'⟩ := hy
-  rw [mk_eq_evenClass_iff h2 h h.some] at hπ
-  rw [mk_eq_evenClass_iff h2 _ (h.some.twist χ hχ)]
+  rw [mk_eq_evenClass_iff h h.some] at hπ
+  rw [mk_eq_evenClass_iff _ (h.some.twist χ hχ)]
   exact hπ'.trans ((hπ.twist _ _).trans (h.some.twist_rep_iso χ hχ))
 
-/-- **The contragredient rule for the pairs of even level** (BH §19.3). Let $2 \ne 0$ in $k_K$. -/
-theorem evenClass_inv (h2 : (2 : 𝓀[K]) ≠ 0) {P : TamePair K}
+/-- **The contragredient rule for the pairs of even level** (BH §19.3). This holds for each residue characteristic. -/
+theorem evenClass_inv {P : TamePair K}
     (h : Nonempty (EvenDatum K P.L P.ξ)) {y : IrrSmooth (GL (Fin 2) K)}
     (hy : IrrSmooth.IsContragredient y (P.evenClass h)) :
     y = P.inv.evenClass (nonempty_evenDatum_inv h) := by
   obtain ⟨π, π', hπ, rfl, hπ'⟩ := hy
-  rw [mk_eq_evenClass_iff h2 h h.some] at hπ
-  rw [mk_eq_evenClass_iff h2 _ h.some.inv]
+  rw [mk_eq_evenClass_iff h h.some] at hπ
+  rw [mk_eq_evenClass_iff _ h.some.inv]
   exact (h.some.inv_rep_iso π'.2.1 (hπ'.trans (iso_contragredient_of_iso hπ))).symm
 
 end TamePair
@@ -146,11 +146,11 @@ theorem uncoveredConstruction_evenParam (h2 : (2 : 𝓀[K]) ≠ 0) (x₀ : IrrSm
   refine uncoveredConstruction_withLevelZero h2 fun P hP h0 => ?_
   have h := P.nonempty_evenDatum h2 hP h0
   rw [evenParam_of_nonempty x₀ h]
-  refine ⟨TamePair.evenClass_mem_scClasses h, TamePair.hasCentralChar_of_mk_eq_evenClass h2 h,
+  refine ⟨TamePair.evenClass_mem_scClasses h, TamePair.hasCentralChar_of_mk_eq_evenClass h,
     fun χ hχ y hy => ?_, fun y hy => ?_⟩
   · rw [evenParam_of_nonempty x₀ (TamePair.nonempty_evenDatum_twist h χ hχ)]
-    exact TamePair.evenClass_twist h2 h χ hχ hy
+    exact TamePair.evenClass_twist h χ hχ hy
   · rw [evenParam_of_nonempty x₀ (TamePair.nonempty_evenDatum_inv h)]
-    exact TamePair.evenClass_inv h2 h hy
+    exact TamePair.evenClass_inv h hy
 
 end Langlands.LocalGL2
