@@ -17,15 +17,15 @@ Let $\alpha$ be a minimal element of even level $n = 2m \ge 2$ and $\xi$ a chara
 
 ## Main results
 
-* `Langlands.LocalGL2.coprime_ringChar`: $p$ is prime to $2 |k_E^\times|$.
-* `Langlands.LocalGL2.pow_mem_fJOne`: $J_\alpha / F^\times J^1$ is killed by $2 |k_E^\times|$.
+* `Langlands.LocalGL2.coprime_ringChar`: $p$ is prime to the exponent $M$ of $E^\times / F^\times U^1_E$, when $E/F$ is tamely ramified.
+* `Langlands.LocalGL2.pow_mem_fJOne`: $J_\alpha / F^\times J^1$ is killed by $M$.
 * `Langlands.LocalGL2.exists_evenType_detNormal`: a normalized type exists.
 * `Langlands.LocalGL2.evenType_equiv_of_detNormal`: it is unique up to isomorphism.
 * `Langlands.LocalGL2.cIndRep_iso_of_detNormal`: so is the induced representation.
 
 ## Proof notes
 
-Write $d = \dim \Lambda$, a power of $p$, and $M = 2 |k_E^\times|$, so $d$ is prime to $M$. For existence, start from any $\Lambda_0$. The character $\beta(x) = \xi(x)^d \det \Lambda_0(x)^{-1}$ of $E^\times$ is trivial on $F^\times U^1_E$, so it factors through $E^\times / (E^\times \cap F^\times J^1) \cong J_\alpha / F^\times J^1$. This group is killed by $M$, so $\beta$ has a $d$-th root $\varphi$ there, and $\Lambda = \varphi \otimes \Lambda_0$ works. For uniqueness, $\Lambda' \cong \varphi \otimes \Lambda$ with $\varphi$ trivial on $F^\times J^1$. Comparing determinants gives $\varphi(x)^d = 1$ for $x \in E^\times$, and also $\varphi(x)^M = 1$, so $\varphi(x) = 1$. As $J_\alpha = E^\times F^\times J^1$, the character $\varphi$ is trivial.
+Write $d = \dim \Lambda$, a power of $p$, and let $M$ be `Langlands.LocalGL2.cycExp`, that is $|k_E^\times|$ if $E/F$ is unramified and $2$ if $E/F$ is ramified. Then $d$ is prime to $M$. For existence, start from any $\Lambda_0$. The character $\beta(x) = \xi(x)^d \det \Lambda_0(x)^{-1}$ of $E^\times$ is trivial on $F^\times U^1_E$, so it factors through $E^\times / (E^\times \cap F^\times J^1) \cong J_\alpha / F^\times J^1$. This group is killed by $M$, so $\beta$ has a $d$-th root $\varphi$ there, and $\Lambda = \varphi \otimes \Lambda_0$ works. For uniqueness, $\Lambda' \cong \varphi \otimes \Lambda$ with $\varphi$ trivial on $F^\times J^1$. Comparing determinants gives $\varphi(x)^d = 1$ for $x \in E^\times$, and also $\varphi(x)^M = 1$, so $\varphi(x) = 1$. As $J_\alpha = E^\times F^\times J^1$, the character $\varphi$ is trivial.
 
 ## References
 
@@ -63,15 +63,19 @@ theorem ringChar_eq_zero_residue : ((ringChar 𝓀[F] : ℕ) : 𝓀[E]) = 0 := b
   exact (mem_ordBall_one_iff _).1 hE
 
 variable (F E) in
-/-- **The residue characteristic is prime to $2 (q_E - 1)$.** If $p \ne 2$, then $p$ is prime to $2 |k_E^\times|$. -/
-theorem coprime_ringChar (h2 : (2 : 𝓀[F]) ≠ 0) :
-    Nat.Coprime (ringChar 𝓀[F]) (2 * Nat.card 𝓀[E]ˣ) := by
+/-- **The residue characteristic is prime to the exponent of $E^\times / F^\times U^1_E$.** If $E/F$ is tamely ramified, then $p$ is prime to `Langlands.LocalGL2.cycExp`. This holds also for $p = 2$ when $E/F$ is unramified, because $p$ never divides $|k_E^\times|$. -/
+theorem coprime_ringChar (ht : IsTameQuadratic F E) :
+    Nat.Coprime (ringChar 𝓀[F]) (cycExp F E) := by
   have hp : (ringChar 𝓀[F]).Prime := CharP.char_is_prime 𝓀[F] (ringChar 𝓀[F])
   have : Fact (ringChar 𝓀[F]).Prime := ⟨hp⟩
   have : CharP 𝓀[E] (ringChar 𝓀[F]) :=
     (CharP.charP_iff_prime_eq_zero hp).2 (ringChar_eq_zero_residue F E)
-  refine Nat.Coprime.mul_right ?_ ?_
-  · rw [Nat.coprime_two_right]
+  unfold cycExp
+  split_ifs with he
+  swap
+  · have h2 : (2 : 𝓀[F]) ≠ 0 :=
+      Or.resolve_right ht fun hu => he (isUnramifiedExt_iff_ramIdx.1 hu)
+    rw [Nat.coprime_two_right]
     refine hp.odd_of_ne_two fun h => h2 ?_
     have := ringChar.Nat.cast_ringChar (R := 𝓀[F])
     rwa [h, Nat.cast_ofNat] at this
@@ -89,9 +93,9 @@ theorem coprime_ringChar (h2 : (2 : 𝓀[F]) ≠ 0) :
 
 variable [Algebra.IsQuadraticExtension F E]
 
-/-- **$J_\alpha / F^\times J^1$ is killed by $2 |k_E^\times|$.** -/
+/-- **$J_\alpha / F^\times J^1$ is killed by the exponent `Langlands.LocalGL2.cycExp`.** -/
 theorem pow_mem_fJOne (hv : IsAdapted A v) {m : ℕ} (hm : 1 ≤ m) (g : jGroup v hv m) :
-    g ^ (2 * Nat.card 𝓀[E]ˣ) ∈ (fJOne hv m).subgroupOf (jGroup v hv m) := by
+    g ^ cycExp F E ∈ (fJOne hv m).subgroupOf (jGroup v hv m) := by
   have := normal_fJOne hv m
   obtain ⟨y, d, -, hyd, hgen, -, hdM⟩ := exists_cyclic_generator hv hm
   obtain ⟨i, hi⟩ := hgen g
@@ -207,7 +211,7 @@ theorem exists_evenType_detNormal (h2 : (2 : 𝓀[F]) ≠ 0) (hα : IsMinimalElt
   have hψ' : ∀ x, ψ' (π x) = β x := fun x => by
     have : e.symm (π x) = QuotientGroup.mk x := e.symm_apply_eq.2 rfl
     simp only [ψ', MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, this, QuotientGroup.lift_mk]
-  set M := 2 * Nat.card 𝓀[E]ˣ with hMdef
+  set M := cycExp F E with hMdef
   have hψM : ∀ q, ψ' q ^ M = 1 := by
     intro q
     induction q using QuotientGroup.induction_on with
@@ -217,18 +221,26 @@ theorem exists_evenType_detNormal (h2 : (2 : 𝓀[F]) ≠ 0) (hα : IsMinimalElt
   have hcop : Nat.Coprime d M := by
     change Nat.Coprime (Module.finrank ℂ W) M
     rw [hk]
-    exact Nat.Coprime.pow_left k (coprime_ringChar F E h2)
-  have hM : 1 < M := by
-    have : 0 < Nat.card 𝓀[E]ˣ := Nat.card_pos
-    omega
-  obtain ⟨a, -, ha⟩ := Nat.exists_mul_mod_eq_one_of_coprime hcop hM
+    exact Nat.Coprime.pow_left k (coprime_ringChar F E (Or.inl h2))
+  have ha : ∃ a : ℕ, ∀ q, ψ' q ^ (d * a) = ψ' q := by
+    by_cases hM : 1 < M
+    · obtain ⟨a, -, ha⟩ := Nat.exists_mul_mod_eq_one_of_coprime hcop hM
+      refine ⟨a, fun q => ?_⟩
+      rw [← Nat.div_add_mod (d * a) M, ha, pow_add, pow_mul, hψM, one_pow, one_mul, pow_one]
+    · have hM1 : M = 1 := by
+        have : 0 < M := cycExp_pos
+        omega
+      refine ⟨0, fun q => ?_⟩
+      have h := hψM q
+      rw [hM1, pow_one] at h
+      rw [mul_zero, pow_zero, h]
+  obtain ⟨a, ha⟩ := ha
   let φ : jGroup v hv (n / 2) →* ℂˣ := (ψ' ^ a).comp (QuotientGroup.mk' N)
   have hφN : ∀ g ∈ N, φ g = 1 := fun g hg => by
     simp [φ, (QuotientGroup.eq_one_iff _).2 hg]
   have hφd : ∀ x, φ (ι x) ^ d = β x := fun x => by
     have h' : φ (ι x) = ψ' (π x) ^ a := rfl
-    rw [h', ← pow_mul, mul_comm, ← Nat.div_add_mod (d * a) M, ha, pow_add, pow_mul, hψM,
-      one_pow, one_mul, pow_one, hψ']
+    rw [h', ← pow_mul, mul_comm, ha, hψ']
   let Λ := twistRepr Λ₀ φ
   have hΛ : ∀ g, g ∈ N → Λ g = Λ₀ g := fun g hg => by
     change (φ g : ℂ) • Λ₀ g = Λ₀ g
@@ -288,12 +300,12 @@ theorem evenType_equiv_of_detNormal (h2 : (2 : 𝓀[F]) ≠ 0) (hα : IsMinimalE
     ext
     rw [Units.val_pow_eq_pow_val, Units.val_one]
     exact (mul_eq_right₀ hne).1 e
-  have hφM : ∀ x, φ (ι x) ^ (2 * Nat.card 𝓀[E]ˣ) = 1 := fun x => by
+  have hφM : ∀ x, φ (ι x) ^ cycExp F E = 1 := fun x => by
     rw [← map_pow]
     exact hφN _ (pow_mem_fJOne hv hm _)
-  have hcop : Nat.Coprime (Module.finrank ℂ V) (2 * Nat.card 𝓀[E]ˣ) := by
+  have hcop : Nat.Coprime (Module.finrank ℂ V) (cycExp F E) := by
     rw [hdV]
-    exact Nat.Coprime.pow_left k (coprime_ringChar F E h2)
+    exact Nat.Coprime.pow_left k (coprime_ringChar F E (Or.inl h2))
   have hφι : ∀ x, φ (ι x) = 1 := fun x => by
     have := pow_gcd_eq_one.2 ⟨hφd x, hφM x⟩
     rwa [hcop.gcd_eq_one, pow_one] at this

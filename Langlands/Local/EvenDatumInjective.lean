@@ -221,7 +221,7 @@ theorem eq_comp_of_equiv (h2 : (2 : 𝓀[K]) ≠ 0) {ζ : Lˣ →* ℂˣ} (D : E
     simp only [LinearMap.comp_apply, LinearMap.smul_apply, one_apply_eq_self,
       LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply, map_smul] at h'
     exact Units.ext (smul_left_injective ℂ hew₀ h')
-  set M := 2 * Nat.card 𝓀[L]ˣ with hM
+  set M := cycExp K L with hM
   have hpow : ∀ z : Lˣ, ξ z ^ M = ζ (unitsMap σ z) ^ M := fun z => by
     have h := pow_mem_fJOne D.hv D.pos ⟨embGL D.v z, embGL_mem_jGroup D.hv _ z⟩
     rw [Subgroup.mem_subgroupOf, Subgroup.coe_pow, ← map_pow] at h
@@ -230,7 +230,7 @@ theorem eq_comp_of_equiv (h2 : (2 : 𝓀[K]) ≠ 0) {ζ : Lˣ →* ℂˣ} (D : E
   obtain ⟨k, hk⟩ := D.exists_finrank_eq_pow
   have hcop : Nat.Coprime (Module.finrank ℂ D.W) M := by
     rw [hk]
-    exact Nat.Coprime.pow_left k (coprime_ringChar K L h2)
+    exact Nat.Coprime.pow_left k (coprime_ringChar K L (Or.inl h2))
   ext1 z
   set q := ξ z * (ζ (unitsMap σ z))⁻¹ with hq
   have hqd : q ^ Module.finrank ℂ D.W = 1 := by

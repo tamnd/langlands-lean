@@ -3450,11 +3450,11 @@ status:
     - name: Langlands.LocalGL2.coprime_ringChar
       kind: theorem
       status: proved
-      note: 'The residue characteristic is prime to $2 (q_E - 1)$.'
+      note: 'The residue characteristic is prime to the exponent of $E^\times / F^\times U^1_E$ when E/F is tamely ramified, also for p = 2.'
     - name: Langlands.LocalGL2.pow_mem_fJOne
       kind: theorem
       status: proved
-      note: '$J_\alpha / F^\times J^1$ is killed by $2 |k_E^\times|$.'
+      note: '$J_\alpha / F^\times J^1$ is killed by the exponent `cycExp`.'
     - name: Langlands.LocalGL2.exists_embGL_inv_mul_mem_fJOne
       kind: theorem
       status: proved
@@ -4627,10 +4627,22 @@ status:
       kind: theorem
       status: proved
       note: 'The kernel of the reduction U_K to k_K^x lies in U^1_K.'
+    - name: Langlands.LocalGL2.cycExp
+      kind: def
+      status: proved
+      note: 'The exponent of E^x / F^x U^1_E: |k_E^x| if E/F is unramified, 2 if E/F is ramified.'
+    - name: Langlands.LocalGL2.cycExp_pos
+      kind: theorem
+      status: proved
+      note: 'The exponent cycExp is positive.'
+    - name: Langlands.LocalGL2.cycExp_dvd
+      kind: theorem
+      status: proved
+      note: 'The exponent cycExp divides 2 |k_E^x|.'
     - name: Langlands.LocalGL2.exists_isOfFinOrder_mem_zpowers
       kind: theorem
       status: proved
-      note: 'A homomorphism of E^x trivial on F^x U^1_E has cyclic image with a generator of finite order.'
+      note: 'A homomorphism of E^x trivial on F^x U^1_E has cyclic image, with a generator killed by cycExp.'
     - name: Langlands.LocalGL2.normal_fJOne
       kind: theorem
       status: proved
