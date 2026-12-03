@@ -137,10 +137,10 @@ theorem exhaustion_evenParam (h2 : (2 : 𝓀[K]) ≠ 0) (x₀ : IrrSmooth (GL (F
   rcases h with h0 | ⟨n, hn, α, hα, hD, hc⟩ | ⟨m, α, hα, h01, h10, hc⟩
   · right
     let π' : IrrRep (GL (Fin 2) K) := ⟨_, hirr, hadm⟩
-    obtain ⟨P, hP, e⟩ := exists_isLevelZero_iso h2 π' (hsc.twist _ hθ) (levelZeroFixed_ne_bot h0)
+    obtain ⟨P, hP, e⟩ := exists_isLevelZero_iso π' (hsc.twist _ hθ) (levelZeroFixed_ne_bot h0)
     refine ⟨P.twist χ⁻¹ hχ', TamePair.not_covered_of_isLevelZero (hP.twist _ hχ'), ?_⟩
     rw [withLevelZero_of_isLevelZero _ (hP.twist _ hχ')]
-    refine (TamePair.levelZeroClass_twist h2 hP χ⁻¹ hχ'
+    refine (TamePair.levelZeroClass_twist hP χ⁻¹ hχ'
       ⟨π', π, (TamePair.mk_eq_levelZeroClass_iff hP π').2 e.symm, rfl, ?_⟩).symm
     exact iso_twist_detChar_inv hχ (SmoothRep.Iso.refl _)
   · rcases Nat.even_or_odd n with he | ho

@@ -423,8 +423,8 @@ theorem TamePair.not_covered_of_isLevelZero {P : TamePair K} (hP : P.IsLevelZero
   rw [D.eq, twistChar_apply, twistChar_apply, mul_assoc] at h1
   rw [MonoidHom.inv_apply, MonoidHom.mul_apply, eq_inv_of_mul_eq_one_left h1]
 
-/-- **Exhaustion at level zero** (Bushnell and Henniart, The local Langlands conjecture for GL(2), 14.5 and 19.1). Let $2 \ne 0$ in $k_K$, and let $\pi$ be an irreducible supercuspidal representation with $V^{K_1} \ne 0$. Then $\pi$ is isomorphic to the representation of a pair of level zero. -/
-theorem exists_isLevelZero_iso (h2 : (2 : 𝓀[K]) ≠ 0) (π : IrrRep (GL (Fin 2) K))
+/-- **Exhaustion at level zero** (Bushnell and Henniart, The local Langlands conjecture for GL(2), 14.5 and 19.1). Let $\pi$ be an irreducible supercuspidal representation with $V^{K_1} \ne 0$. Then $\pi$ is isomorphic to the representation of a pair of level zero. -/
+theorem exists_isLevelZero_iso (π : IrrRep (GL (Fin 2) K))
     (hsc : π.1.IsSupercuspidal (scalarGL K 2)) (h0 : levelZeroFixed π.1 ≠ ⊥) :
     ∃ (P : TamePair K) (h : P.IsLevelZero), (P.levelZeroSCRep h).Iso π.1 := by
   have hc := psSupercuspidalJacquet_holds (K := K) π hsc
@@ -456,7 +456,7 @@ theorem exists_isLevelZero_iso (h2 : (2 : 𝓀[K]) ≠ 0) (π : IrrRep (GL (Fin 
     rw [twistChar_one]
     exact h
   have hP : P.IsLevelZero := ⟨hu, 1, isSmoothChar_one', hm⟩
-  refine ⟨P, hP, (TamePair.levelZeroSCRep_iso h2 hP isSmoothChar_one' hm).trans ?_⟩
+  refine ⟨P, hP, (TamePair.levelZeroSCRep_iso hP isSmoothChar_one' hm).trans ?_⟩
   refine (twist_iso_of_eq_one _ _ (MonoidHom.ext fun g => ?_)).trans ?_
   · rw [detChar, MonoidHom.comp_apply, MonoidHom.inv_apply, MonoidHom.one_apply, inv_one,
       MonoidHom.one_apply]

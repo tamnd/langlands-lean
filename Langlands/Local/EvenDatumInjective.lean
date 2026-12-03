@@ -416,7 +416,7 @@ theorem evenParam_eq_iff (x₀ : IrrSmooth (GL (Fin 2) K)) {P Q : TamePair K}
 /-- **`UncoveredInjective` for the map of even level** (BH 20.2). Let $p \ne 2$. The map that is $\pi_\xi$ of level zero on the pairs of level zero and `evenParam x₀` on the other pairs is injective on the pairs that are not covered, and its classes are not the classes of tame data. -/
 theorem uncoveredInjective_evenParam (h2 : (2 : 𝓀[K]) ≠ 0) (x₀ : IrrSmooth (GL (Fin 2) K)) :
     UncoveredInjective K (withLevelZero (evenParam x₀)) :=
-  uncoveredInjective_withLevelZero h2
+  uncoveredInjective_withLevelZero
     (fun _ _ hP hQ hP0 hQ0 => evenParam_eq_iff x₀ (Or.inl h2) (Or.inl h2) hP hQ hP0 hQ0)
     (fun P Q hQ hP hQ0 => by
       rw [evenParam_of_nonempty x₀ (Q.nonempty_evenDatum (Or.inl h2) hQ hQ0)]

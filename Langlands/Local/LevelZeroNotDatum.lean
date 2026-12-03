@@ -264,9 +264,8 @@ theorem not_iso_rep_of_mk_eq_levelZeroClass {P : TamePair K} (hP : P.IsLevelZero
 
 end TamePair
 
-/-- **Injectivity at level zero** (Bushnell and Henniart, The local Langlands conjecture for GL(2), 15.8 and 20.2, at level zero). Let $2 \ne 0$ in $k_K$. Assume that $\sigma$ separates the isomorphism classes of the pairs that are not covered and not of level zero, that its values there are not the classes $\pi_\xi$ of the pairs of level zero, and that they contain no representation of a datum. Then `withLevelZero σ` satisfies `Langlands.LocalGL2.UncoveredInjective`. -/
-theorem uncoveredInjective_withLevelZero (h2 : (2 : 𝓀[K]) ≠ 0)
-    {σ : TamePair K → IrrSmooth (GL (Fin 2) K)}
+/-- **Injectivity at level zero** (Bushnell and Henniart, The local Langlands conjecture for GL(2), 15.8 and 20.2, at level zero). Assume that $\sigma$ separates the isomorphism classes of the pairs that are not covered and not of level zero, that its values there are not the classes $\pi_\xi$ of the pairs of level zero, and that they contain no representation of a datum. Then `withLevelZero σ` satisfies `Langlands.LocalGL2.UncoveredInjective`. -/
+theorem uncoveredInjective_withLevelZero {σ : TamePair K → IrrSmooth (GL (Fin 2) K)}
     (hσ : ∀ P Q : TamePair K, ¬ Covered K P → ¬ Covered K Q → ¬ P.IsLevelZero →
       ¬ Q.IsLevelZero → (σ P = σ Q ↔ P.Iso Q))
     (hσ' : ∀ P Q : TamePair K, ¬ Covered K Q → ∀ hP : P.IsLevelZero, ¬ Q.IsLevelZero →
@@ -277,7 +276,7 @@ theorem uncoveredInjective_withLevelZero (h2 : (2 : 𝓀[K]) ≠ 0)
   refine ⟨fun P Q hP hQ => ?_, fun P hP π hπ Q D => ?_⟩
   · by_cases hP0 : P.IsLevelZero <;> by_cases hQ0 : Q.IsLevelZero
     · rw [withLevelZero_of_isLevelZero σ hP0, withLevelZero_of_isLevelZero σ hQ0]
-      exact TamePair.levelZeroClass_eq_iff h2 hP0 hQ0
+      exact TamePair.levelZeroClass_eq_iff hP0 hQ0
     · rw [withLevelZero_of_isLevelZero σ hP0, withLevelZero_of_not_isLevelZero σ hQ0]
       exact iff_of_false (fun h => hσ' P Q hQ hP0 hQ0 h.symm) fun h => hQ0 (hP0.of_iso h)
     · rw [withLevelZero_of_not_isLevelZero σ hP0, withLevelZero_of_isLevelZero σ hQ0]

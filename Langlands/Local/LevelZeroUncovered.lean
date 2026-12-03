@@ -4,13 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Langlands.Local.LevelZeroTwist
 import Langlands.Local.AdaptedUnramified
+import Langlands.Local.RectifierProof
 import Langlands.Local.SupercuspidalLFactor
 import Langlands.Smooth.Classification
 
 /-!
 # The level zero pairs
 
-A pair $(L/K, \xi)$ has level zero when $L/K$ is unramified and $\xi \otimes \chi_L$ is minimal of level zero for a smooth character $\chi$ of $K^\times$. Its representation is $\pi_{\xi \otimes \chi_L} \otimes \chi^{-1} \circ \det$, where $\pi_{\xi \otimes \chi_L}$ is the level zero representation of `Langlands.LocalGL2.levelZeroPairRep`. When $2 \ne 0$ in $k_K$, the class of this representation does not depend on $\chi$ (Bushnell and Henniart, The local Langlands conjecture for GL(2), 19.1 and 19.3, at level zero).
+A pair $(L/K, \xi)$ has level zero when $L/K$ is unramified and $\xi \otimes \chi_L$ is minimal of level zero for a smooth character $\chi$ of $K^\times$. Its representation is $\pi_{\xi \otimes \chi_L} \otimes \chi^{-1} \circ \det$, where $\pi_{\xi \otimes \chi_L}$ is the level zero representation of `Langlands.LocalGL2.levelZeroPairRep`. The class of this representation does not depend on $\chi$, for each residue characteristic $p$ (Bushnell and Henniart, The local Langlands conjecture for GL(2), 19.1 and 19.3, at level zero).
 
 ## Main definitions
 
@@ -20,6 +21,7 @@ A pair $(L/K, \xi)$ has level zero when $L/K$ is unramified and $\xi \otimes \ch
 
 ## Main results
 
+* `Langlands.LocalGL2.trivial_unitFilt_one_of_comp_normUnits`: for $L/K$ unramified and $\varphi$ smooth, if $\varphi \circ N_{L/K}$ is trivial on $U^1_L$, then $\varphi$ is trivial on $U^1_K$. This holds for each $p$.
 * `Langlands.LocalGL2.levelZeroTwistRep_iso`: the representation does not depend on the witness $\chi$.
 * `Langlands.LocalGL2.TamePair.levelZeroClass_eq_of_iso`: isomorphic pairs have the same class.
 * `Langlands.LocalGL2.TamePair.levelZeroClass_twist` and `Langlands.LocalGL2.TamePair.levelZeroClass_inv`: the twist and contragredient rules.
@@ -45,14 +47,134 @@ theorem inclUnits_mem_unitFilt_of_unramified (hu : IsUnramifiedExt K L) {m : ℕ
   · rw [val_inclUnits, ← map_one (algebraMap K L), ← map_sub, algebraMap_mem_ordBall_iff hu]
     exact ha.2
 
-/-- Let $2 \ne 0$ in $k_K$ and $L/K$ unramified. If $\varphi \circ N_{L/K}$ is trivial on $U^1_L$, then $\varphi$ is trivial on $U^1_K$. Each $u \in U^1_K$ is $b^2 = N_{L/K}(b)$ for some $b \in U^1_K$. -/
-theorem trivial_one_of_comp_normUnits (h2 : (2 : 𝓀[K]) ≠ 0) (hu : IsUnramifiedExt K L)
-    {φ : Kˣ →* ℂˣ} (h : ∀ x ∈ unitFilt L 1, φ (normUnits K L x) = 1) :
+variable [Algebra.IsSeparable K L]
+
+/-- For $L/K$ unramified, the reduction of the Galois conjugation is not the identity of $k_L$. -/
+theorem residueAlgEquiv_galConj_ne_one (hu : IsUnramifiedExt K L) :
+    residueAlgEquiv (galConj K L) ≠ 1 := by
+  classical
+  let := Fintype.ofFinite 𝓀[K]
+  intro h
+  have h2 := FiniteField.orderOf_frobeniusAlgEquivOfAlgebraic 𝓀[K] 𝓀[L]
+  rw [← residueAlgEquiv_galConj (finrank_residueField_eq_two L hu), h, orderOf_one,
+    finrank_residueField_eq_two L hu] at h2
+  exact absurd h2 (by norm_num)
+
+/-- For $L/K$ unramified, there is an integer $\beta$ of $L$ with $\beta + \sigma(\beta) = 1$. Take $a$ with $\bar a + \bar\sigma(\bar a) \ne 0$ in $k_L$ and $\beta = a / (a + \sigma(a))$. -/
+theorem exists_integral_add_galConj_eq_one (hu : IsUnramifiedExt K L) :
+    ∃ β : L, β ∈ ordBall L 0 ∧ β + galConj K L β = 1 := by
+  obtain ⟨y, hy⟩ : ∃ y : 𝓀[L], y + residueAlgEquiv (galConj K L) y ≠ 0 := by
+    by_contra hc
+    push Not at hc
+    apply residueAlgEquiv_galConj_ne_one hu
+    have h1 := hc 1
+    rw [map_one] at h1
+    refine AlgEquiv.ext fun z => ?_
+    have := hc z
+    rw [AlgEquiv.one_apply]
+    linear_combination this - z * h1
+  obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective y
+  set s : 𝒪[L] := a + ⟨galConj K L a, map_mem_integer _ a.2⟩ with hs
+  have hsm : s ∉ IsLocalRing.maximalIdeal 𝒪[L] := by
+    intro hm
+    apply hy
+    rw [residueAlgEquiv_residue, ← (IsLocalRing.residue 𝒪[L]).map_add,
+      IsLocalRing.residue_eq_zero_iff]
+    exact hm
+  have hd0 : (a : L) + galConj K L a ≠ 0 := by
+    intro h0
+    apply hsm
+    have : s = 0 := Subtype.ext h0
+    rw [this]
+    exact zero_mem _
+  have hdord : ord L ((a : L) + galConj K L a) = 0 := ord_eq_zero_of_not_mem hsm
+  have ha : (a : L) ∈ ordBall L 0 := by
+    rw [ordBall_zero_eq_integer]
+    exact a.2
+  have hdi : ((a : L) + galConj K L a)⁻¹ ∈ ordBall L 0 :=
+    mem_ordBall_of_le (inv_ne_zero hd0) (by rw [ord_inv hd0, hdord, neg_zero])
+  refine ⟨(a : L) / ((a : L) + galConj K L a), ?_, ?_⟩
+  · have := mul_mem_ordBall_add ha hdi
+    rwa [add_zero, ← div_eq_mul_inv] at this
+  · have hadd : galConj K L ((a : L) + galConj K L a) = galConj K L a + galConj K L (galConj K L a) :=
+      (galConj K L).toRingEquiv.map_add _ _
+    rw [map_div₀, hadd, galConj_galConj, add_comm (galConj K L (a : L)) (a : L), ← add_div,
+      div_self hd0]
+
+/-- **One step of the descent.** Let $L/K$ be unramified, $m \ge 1$ and $u \in U^m_K$. There is $b \in U^m_L$ with $u N_{L/K}(b)^{-1} \in U^{m+1}_K$. For $u = 1 + x$ take $b = 1 + x \beta$ with $\beta$ integral and $\beta + \sigma(\beta) = 1$; then $N(b) = u + x^2 N(\beta)$. -/
+theorem exists_mul_inv_normUnits_mem_unitFilt (hu : IsUnramifiedExt K L) {m : ℕ} (hm : 1 ≤ m)
+    {u : Kˣ} (hum : u ∈ unitFilt K m) :
+    ∃ b : Lˣ, b ∈ unitFilt L m ∧ u * (normUnits K L b)⁻¹ ∈ unitFilt K (m + 1) := by
+  obtain ⟨β, hβ0, hβ⟩ := exists_integral_add_galConj_eq_one hu
+  obtain ⟨x, hx⟩ : ∃ x : K, (u : K) = 1 + x := ⟨(u : K) - 1, by ring⟩
+  have hxm : x ∈ ordBall K m := by
+    have := hum.2
+    rwa [hx, add_sub_cancel_left] at this
+  have hyL : algebraMap K L x * β ∈ ordBall L m := by
+    have := mul_mem_ordBall_add ((algebraMap_mem_ordBall_iff hu x m).2 hxm) hβ0
+    rwa [add_zero] at this
+  obtain ⟨b, hbm, hb⟩ := exists_unitFilt_one_add hm hyL
+  set c : K := Algebra.norm K β with hcdef
+  have hc : algebraMap K L c = β * galConj K L β := algebraMap_norm_eq_mul β
+  have hc0 : c ∈ ordBall K 0 := by
+    have hβi : β ∈ 𝒪[L] := by
+      rw [ordBall_zero_eq_integer] at hβ0
+      exact hβ0
+    have hσ : galConj K L β ∈ ordBall L 0 := by
+      rw [ordBall_zero_eq_integer]
+      exact map_mem_integer _ hβi
+    have := mul_mem_ordBall_add hβ0 hσ
+    rw [add_zero, ← hc, algebraMap_mem_ordBall_iff hu] at this
+    exact this
+  have hσb : galConj K L (b : L) = 1 + algebraMap K L x * galConj K L β := by
+    have hadd : galConj K L (1 + algebraMap K L x * β) =
+        galConj K L 1 + galConj K L (algebraMap K L x) * galConj K L β := by
+      refine ((galConj K L).toRingEquiv.map_add _ _).trans ?_
+      exact congrArg _ ((galConj K L).toRingEquiv.map_mul _ _)
+    rw [hb, hadd, (galConj K L).commutes x]
+    exact congrArg (· + algebraMap K L x * galConj K L β) ((galConj K L).toRingEquiv.map_one)
+  have hN : ((normUnits K L b : Kˣ) : K) = (u : K) + x ^ 2 * c := by
+    apply (algebraMap K L).injective
+    rw [val_normUnits, algebraMap_norm_eq_mul, hσb, hb, map_add, map_mul, map_pow, hc, hx,
+      map_add, map_one]
+    linear_combination (algebraMap K L x) * hβ
+  have hn0 : ((normUnits K L b : Kˣ) : K) ≠ 0 := Units.ne_zero _
+  have hnord : ord K ((normUnits K L b : Kˣ) : K) = 0 := by
+    rw [rect_ord_normUnits hu, hbm.1, mul_zero]
+  have hninv : ((normUnits K L b : Kˣ) : K)⁻¹ ∈ ordBall K 0 :=
+    mem_ordBall_of_le (inv_ne_zero hn0) (by rw [ord_inv hn0, hnord, neg_zero])
+  have hx2c : x ^ 2 * c ∈ ordBall K (m + m + 0) :=
+    mul_mem_ordBall_add (by rw [sq]; exact mul_mem_ordBall_add hxm hxm) hc0
+  have hmem := mul_mem_ordBall_add (neg_mem_ordBall hx2c) hninv
+  refine ⟨b, hbm, ?_, ?_⟩
+  · rw [Units.val_mul, Units.val_inv_eq_inv_val, ord_mul u.ne_zero (inv_ne_zero hn0),
+      ord_inv hn0, hnord, hum.1, neg_zero, add_zero]
+  · have hkey : ((u * (normUnits K L b)⁻¹ : Kˣ) : K) - 1 =
+        -(x ^ 2 * c) * ((normUnits K L b : Kˣ) : K)⁻¹ := by
+      rw [Units.val_mul, Units.val_inv_eq_inv_val]
+      linear_combination (-((normUnits K L b : Kˣ) : K)⁻¹) * hN + mul_inv_cancel₀ hn0
+    rw [hkey]
+    exact ordBall_anti (by push_cast; omega) hmem
+
+/-- **Characters trivial on the norms of $U^1_L$, for all $p$.** Let $L/K$ be unramified and $\varphi$ a smooth character of $K^\times$. If $\varphi \circ N_{L/K}$ is trivial on $U^1_L$, then $\varphi$ is trivial on $U^1_K$. -/
+theorem trivial_unitFilt_one_of_comp_normUnits (hu : IsUnramifiedExt K L) {φ : Kˣ →* ℂˣ}
+    (hφ : IsSmoothChar K φ) (h : ∀ x ∈ unitFilt L 1, φ (normUnits K L x) = 1) :
     unitFilt K 1 ≤ φ.ker := by
-  intro u hu1
-  obtain ⟨b, hb, rfl⟩ := exists_sq_eq_of_mem_unitFilt h2 le_rfl hu1
-  rw [MonoidHom.mem_ker, ← normUnits_inclUnits (E := L)]
-  exact h _ (inclUnits_mem_unitFilt_of_unramified hu hb)
+  obtain ⟨M, hM⟩ := (isSmoothChar_iff_exists_unitFilt_le φ).1 hφ
+  have key : ∀ d m : ℕ, 1 ≤ m → M ≤ m + d → unitFilt K m ≤ φ.ker := by
+    intro d
+    induction d with
+    | zero =>
+      intro m _ hmM
+      exact (unitFilt_anti (by omega)).trans hM
+    | succ d ih =>
+      intro m hm hmM v hv
+      obtain ⟨b, hb, hvb⟩ := exists_mul_inv_normUnits_mem_unitFilt hu hm hv
+      have h1 := ih (m + 1) (by omega) (by omega) hvb
+      have h2 := h b (unitFilt_anti hm hb)
+      rw [MonoidHom.mem_ker, map_mul, map_inv, h2, inv_one, mul_one] at h1
+      exact h1
+  exact key M 1 le_rfl (by omega)
 
 end Norm
 
@@ -222,8 +344,8 @@ theorem hasCentralChar_levelZeroTwistRep {χ : Kˣ →* ℂˣ} (hχ : IsSmoothCh
   rw [he]
   exact this
 
-/-- **The representation does not depend on the witness.** Let $2 \ne 0$ in $k_K$. For two smooth characters $\chi$, $\chi'$ with $\xi \otimes \chi_L$ and $\xi \otimes \chi'_L$ minimal of level zero, the two representations are isomorphic. The character $\varphi = \chi' \chi^{-1}$ has $\varphi \circ N_{L/K}$ trivial on $U^1_L$, so $\varphi$ is trivial on $U^1_K$. -/
-theorem levelZeroTwistRep_iso (h2 : (2 : 𝓀[K]) ≠ 0) {χ χ' : Kˣ →* ℂˣ} (hχ : IsSmoothChar K χ)
+/-- **The representation does not depend on the witness.** For two smooth characters $\chi$, $\chi'$ with $\xi \otimes \chi_L$ and $\xi \otimes \chi'_L$ minimal of level zero, the two representations are isomorphic. The character $\varphi = \chi' \chi^{-1}$ has $\varphi \circ N_{L/K}$ trivial on $U^1_L$, so $\varphi$ is trivial on $U^1_K$ by `Langlands.LocalGL2.trivial_unitFilt_one_of_comp_normUnits`. -/
+theorem levelZeroTwistRep_iso {χ χ' : Kˣ →* ℂˣ} (hχ : IsSmoothChar K χ)
     (hχ' : IsSmoothChar K χ') (h : IsLevelZeroMinimal (twistChar K L ξ χ))
     (h' : IsLevelZeroMinimal (twistChar K L ξ χ')) :
     (levelZeroTwistRep hu ξ hχ' h').Iso (levelZeroTwistRep hu ξ hχ h) := by
@@ -234,7 +356,7 @@ theorem levelZeroTwistRep_iso (h2 : (2 : 𝓀[K]) ≠ 0) {χ χ' : Kˣ →* ℂ�
     ext x
     simp
   have hφ : unitFilt K 1 ≤ (χ' * χ⁻¹).ker := by
-    refine trivial_one_of_comp_normUnits h2 hu fun x hx => ?_
+    refine trivial_unitFilt_one_of_comp_normUnits hu hφs fun x hx => ?_
     have h1 := h.trivial_one hx
     have h1' := h'.trivial_one hx
     rw [he, MonoidHom.mem_ker, twistChar_apply, MonoidHom.mem_ker.mp h1, one_mul] at h1'
@@ -358,11 +480,11 @@ theorem levelZeroSCRep_props (P : TamePair K) (h : P.IsLevelZero) :
       (P.levelZeroSCRep h).IsSupercuspidal (scalarGL K 2) :=
   levelZeroTwistRep_props h.1 P.ξ _ _
 
-/-- The representation of a pair of level zero is the representation of any witness, given $2 \ne 0$ in $k_K$. -/
-theorem levelZeroSCRep_iso (h2 : (2 : 𝓀[K]) ≠ 0) {P : TamePair K} (h : P.IsLevelZero)
+/-- The representation of a pair of level zero is the representation of any witness. -/
+theorem levelZeroSCRep_iso {P : TamePair K} (h : P.IsLevelZero)
     {χ : Kˣ →* ℂˣ} (hχ : IsSmoothChar K χ) (hm : IsLevelZeroMinimal (twistChar K P.L P.ξ χ)) :
     (P.levelZeroSCRep h).Iso (levelZeroTwistRep h.1 P.ξ hχ hm) :=
-  levelZeroTwistRep_iso h.1 P.ξ h2 hχ h.2.choose_spec.1 hm h.2.choose_spec.2
+  levelZeroTwistRep_iso h.1 P.ξ hχ h.2.choose_spec.1 hm h.2.choose_spec.2
 
 /-- The class $\pi_\xi$ of a pair of level zero. -/
 noncomputable def levelZeroClass (P : TamePair K) (h : P.IsLevelZero) :
@@ -386,8 +508,8 @@ theorem hasCentralChar_of_mk_eq_levelZeroClass {P : TamePair K} (h : P.IsLevelZe
   SmoothRep.HasCentralChar.of_iso ((mk_eq_levelZeroClass_iff h π).1 hπ)
     (hasCentralChar_levelZeroTwistRep h.1 P.ξ _ _)
 
-/-- **Isomorphic pairs have the same class.** Let $2 \ne 0$ in $k_K$. -/
-theorem levelZeroClass_eq_of_iso (h2 : (2 : 𝓀[K]) ≠ 0) {P Q : TamePair K} (hP : P.IsLevelZero)
+/-- **Isomorphic pairs have the same class.** -/
+theorem levelZeroClass_eq_of_iso {P Q : TamePair K} (hP : P.IsLevelZero)
     (hQ : Q.IsLevelZero) (hPQ : P.Iso Q) : P.levelZeroClass hP = Q.levelZeroClass hQ := by
   obtain ⟨LP, ξP, admP⟩ := P
   obtain ⟨LQ, ξQ, admQ⟩ := Q
@@ -401,12 +523,12 @@ theorem levelZeroClass_eq_of_iso (h2 : (2 : 𝓀[K]) ≠ 0) {P Q : TamePair K} (
   have hm : IsLevelZeroMinimal (twistChar K LQ (ξP.comp (unitsMap j')) hP.2.choose) := by
     rw [twistChar_comp_unitsMap_aut]
     exact hP.2.choose_spec.2.comp_unitsMap j'
-  refine (levelZeroSCRep_iso h2 hQ hP.2.choose_spec.1 hm).trans ?_
+  refine (levelZeroSCRep_iso hQ hP.2.choose_spec.1 hm).trans ?_
   rw [levelZeroTwistRep_comp_unitsMap hQ.1 ξP j' hP.2.choose_spec.1 hP.2.choose_spec.2 hm]
   exact SmoothRep.Iso.refl _
 
-/-- **The twist rule for the pairs of level zero.** Let $2 \ne 0$ in $k_K$. -/
-theorem levelZeroClass_twist (h2 : (2 : 𝓀[K]) ≠ 0) {P : TamePair K} (h : P.IsLevelZero)
+/-- **The twist rule for the pairs of level zero.** -/
+theorem levelZeroClass_twist {P : TamePair K} (h : P.IsLevelZero)
     (ψ : Kˣ →* ℂˣ) (hψ : IsSmoothChar K ψ) {y : IrrSmooth (GL (Fin 2) K)}
     (hy : IrrSmooth.IsTwist y (P.levelZeroClass h) (detChar K 2 ψ) (isOpen_ker_detChar K 2 ψ hψ)) :
     y = (P.twist ψ hψ).levelZeroClass (h.twist ψ hψ) := by
@@ -418,10 +540,10 @@ theorem levelZeroClass_twist (h2 : (2 : 𝓀[K]) ≠ 0) {P : TamePair K} (h : P.
     exact h.2.choose_spec.2
   refine hπ'.trans ((hπ.twist _ _).trans ?_)
   refine (levelZeroTwistRep_twist_iso h.1 P.ξ h.2.choose_spec.1 h.2.choose_spec.2 hψ hm).trans ?_
-  exact (levelZeroSCRep_iso h2 (h.twist ψ hψ) (isSmoothChar_mul_inv h.2.choose_spec.1 hψ) hm).symm
+  exact (levelZeroSCRep_iso (h.twist ψ hψ) (isSmoothChar_mul_inv h.2.choose_spec.1 hψ) hm).symm
 
-/-- **The contragredient rule for the pairs of level zero.** Let $2 \ne 0$ in $k_K$. -/
-theorem levelZeroClass_inv (h2 : (2 : 𝓀[K]) ≠ 0) {P : TamePair K} (h : P.IsLevelZero)
+/-- **The contragredient rule for the pairs of level zero.** -/
+theorem levelZeroClass_inv {P : TamePair K} (h : P.IsLevelZero)
     {y : IrrSmooth (GL (Fin 2) K)} (hy : IrrSmooth.IsContragredient y (P.levelZeroClass h)) :
     y = P.inv.levelZeroClass h.inv := by
   obtain ⟨π, π', hπ, rfl, hπ'⟩ := hy
@@ -432,7 +554,7 @@ theorem levelZeroClass_inv (h2 : (2 : 𝓀[K]) ≠ 0) {P : TamePair K} (h : P.Is
     exact h.2.choose_spec.2.inv
   refine (levelZeroTwistRep_inv_iso h.1 P.ξ h.2.choose_spec.1 h.2.choose_spec.2 hm π'.2.1
     (hπ'.trans (iso_contragredient_of_iso hπ))).trans ?_
-  exact (levelZeroSCRep_iso h2 h.inv (isSmoothChar_inv h.2.choose_spec.1) hm).symm
+  exact (levelZeroSCRep_iso h.inv (isSmoothChar_inv h.2.choose_spec.1) hm).symm
 
 end TamePair
 
@@ -452,9 +574,8 @@ theorem withLevelZero_of_not_isLevelZero (σ : TamePair K → IrrSmooth (GL (Fin
     {P : TamePair K} (h : ¬ P.IsLevelZero) : withLevelZero σ P = σ P := by
   simp [withLevelZero, h]
 
-/-- **The construction at level zero** (Bushnell and Henniart, The local Langlands conjecture for GL(2), 19.1 and 19.3, at level zero). Let $2 \ne 0$ in $k_K$. If $\sigma$ satisfies the rules of `Langlands.LocalGL2.UncoveredConstruction` on the pairs that are not covered and not of level zero, then `withLevelZero σ` satisfies `Langlands.LocalGL2.UncoveredConstruction`. -/
-theorem uncoveredConstruction_withLevelZero (h2 : (2 : 𝓀[K]) ≠ 0)
-    {σ : TamePair K → IrrSmooth (GL (Fin 2) K)}
+/-- **The construction at level zero** (Bushnell and Henniart, The local Langlands conjecture for GL(2), 19.1 and 19.3, at level zero). If $\sigma$ satisfies the rules of `Langlands.LocalGL2.UncoveredConstruction` on the pairs that are not covered and not of level zero, then `withLevelZero σ` satisfies `Langlands.LocalGL2.UncoveredConstruction`. -/
+theorem uncoveredConstruction_withLevelZero {σ : TamePair K → IrrSmooth (GL (Fin 2) K)}
     (hσ : ∀ P : TamePair K, ¬ Covered K P → ¬ P.IsLevelZero →
       σ P ∈ scClasses K ∧
       (∀ π : IrrRep (GL (Fin 2) K), IrrSmooth.mk π = σ P →
@@ -470,9 +591,9 @@ theorem uncoveredConstruction_withLevelZero (h2 : (2 : 𝓀[K]) ≠ 0)
     refine ⟨TamePair.levelZeroClass_mem_scClasses h,
       TamePair.hasCentralChar_of_mk_eq_levelZeroClass h, fun χ hχ y hy => ?_, fun y hy => ?_⟩
     · rw [withLevelZero_of_isLevelZero σ (h.twist χ hχ)]
-      exact TamePair.levelZeroClass_twist h2 h χ hχ hy
+      exact TamePair.levelZeroClass_twist h χ hχ hy
     · rw [withLevelZero_of_isLevelZero σ h.inv]
-      exact TamePair.levelZeroClass_inv h2 h hy
+      exact TamePair.levelZeroClass_inv h hy
   · obtain ⟨h1, h2', h3, h4⟩ := hσ P hP h
     rw [withLevelZero_of_not_isLevelZero σ h]
     refine ⟨h1, h2', fun χ hχ y hy => ?_, fun y hy => ?_⟩
