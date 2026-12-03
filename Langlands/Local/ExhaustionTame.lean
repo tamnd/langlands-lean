@@ -14,6 +14,7 @@ This file assembles the exhaustion for the strata that give tame data (BH §15).
 ## Main results
 
 * `Langlands.LocalGL2.matDisc_transfer`: the discriminant condition passes to a congruent matrix.
+* `Langlands.LocalGL2.charPoly_transfer`: the condition that the characteristic polynomial has no root passes to a congruent matrix.
 * `Langlands.LocalGL2.corner_transfer`: the corner condition passes to a congruent matrix.
 * `Langlands.LocalGL2.exists_datum_of_maximal_odd`: exhaustion for a nonsplit stratum of odd level.
 * `Langlands.LocalGL2.exists_datum_of_iwahori`: exhaustion for a ramified stratum.
@@ -100,6 +101,38 @@ theorem matDisc_transfer {n : ℕ} {α β : Matrix (Fin 2) (Fin 2) F}
   have h' := add_mem_ordBall h (matDisc_sub_mem hα hαβ)
   rwa [sub_add_sub_cancel] at h'
 
+/-- **Transfer of a stratum with no root (maximal order).** If the characteristic polynomial of $\alpha \in \mathfrak{P}^{-n}_{\mathfrak{M}}$ has no root in $\mathfrak{p}^{-n}_F$ modulo $\mathfrak{p}^{1-2n}_F$, then the same holds for each $\beta$ with $\alpha - \beta \in \mathfrak{P}^{1-n}_{\mathfrak{M}}$. The two polynomials differ by $(\mathrm{tr}\, \alpha - \mathrm{tr}\, \beta) r$ and $\det \beta - \det \alpha$, which are in $\mathfrak{p}^{1-2n}_F$ for $r \in \mathfrak{p}^{-n}_F$. -/
+theorem charPoly_transfer {n : ℕ} {α β : Matrix (Fin 2) (Fin 2) F}
+    (hα : α ∈ radPow F maximal (-(n : ℤ))) (hαβ : α - β ∈ radPow F maximal (1 - n))
+    (hD : ∀ r ∈ ordBall F (-(n : ℤ)), r ^ 2 - (α 0 0 + α 1 1) * r +
+      (α 0 0 * α 1 1 - α 0 1 * α 1 0) ∉ ordBall F (1 - 2 * n)) :
+    ∀ r ∈ ordBall F (-(n : ℤ)), r ^ 2 - (β 0 0 + β 1 1) * r +
+      (β 0 0 * β 1 1 - β 0 1 * β 1 0) ∉ ordBall F (1 - 2 * n) := by
+  intro r hr h
+  apply hD r hr
+  have ha := mem_radPow_maximal_iff.1 hα
+  have he := mem_radPow_maximal_iff.1 hαβ
+  simp only [Matrix.sub_apply] at he
+  have hm : ∀ {x y : F} {a b : ℤ}, x ∈ ordBall F a → y ∈ ordBall F b → a + b = 1 - 2 * n →
+      x * y ∈ ordBall F (1 - 2 * n) := fun hx hy hab => hab ▸ mul_mem_ordBall_add hx hy
+  have hs : ∀ {x y : F} {N : ℤ}, x ∈ ordBall F N → y ∈ ordBall F N → x - y ∈ ordBall F N :=
+    fun hx hy => by
+      rw [sub_eq_add_neg]
+      exact add_mem_ordBall hx (neg_mem_ordBall hy)
+  have hβe : ∀ i j, β i j ∈ ordBall F (-(n : ℤ)) := fun i j => by
+    have e : β i j = α i j - (α i j - β i j) := by ring
+    rw [e]
+    exact hs (ha i j) (ordBall_anti (by omega) (he i j))
+  have e : r ^ 2 - (α 0 0 + α 1 1) * r + (α 0 0 * α 1 1 - α 0 1 * α 1 0) =
+      (r ^ 2 - (β 0 0 + β 1 1) * r + (β 0 0 * β 1 1 - β 0 1 * β 1 0)) -
+        ((α 0 0 - β 0 0) + (α 1 1 - β 1 1)) * r +
+        ((α 0 0 - β 0 0) * α 1 1 + β 0 0 * (α 1 1 - β 1 1)) -
+        ((α 0 1 - β 0 1) * α 1 0 + β 0 1 * (α 1 0 - β 1 0)) := by ring
+  rw [e]
+  refine hs (add_mem_ordBall (hs h (hm (add_mem_ordBall (he 0 0) (he 1 1)) hr (by ring)))
+    (add_mem_ordBall (hm (he 0 0) (ha 1 1) (by ring)) (hm (hβe 0 0) (he 1 1) (by ring))))
+    (add_mem_ordBall (hm (he 0 1) (ha 1 0) (by ring)) (hm (hβe 0 1) (he 1 0) (by ring)))
+
 /-- **Transfer of a ramified stratum (Iwahori order).** If $\alpha - \beta \in \mathfrak{P}^{-2m}_{\mathfrak{I}}$ and the corner entries of $\alpha$ have exact valuations $-m-1$ and $-m$, then so have those of $\beta$. -/
 theorem corner_transfer {m : ℕ} {α β : Matrix (Fin 2) (Fin 2) F}
     (hαβ : α - β ∈ radPow F iwahori (1 - ((2 * m + 1 : ℕ) : ℤ)))
@@ -138,22 +171,22 @@ theorem exists_pair_of_datum {L : IntermediateField K (AlgebraicClosure K)}
     ∃ (Q : TamePair K) (D : TameDatum K Q.L Q.ξ), π.Iso D.rep :=
   ⟨⟨L, ξ, D.eq ▸ D.minimal.admissible.twist D.smooth⟩, D, h.symm⟩
 
-/-- **Exhaustion for a nonsplit stratum of odd level (maximal order).** -/
-theorem exists_datum_of_maximal_odd (h2 : (2 : 𝓀[K]) ≠ 0) {ψ : AddChar K ℂ}
+/-- **Exhaustion for a nonsplit stratum of odd level (maximal order).** If $\pi$ contains a stratum $(\mathfrak{M}, n, \alpha)$ of odd level whose characteristic polynomial has no root in $\mathfrak{p}^{-n}_K$ modulo $\mathfrak{p}^{1-2n}_K$, then $\pi$ is the representation of a cuspidal type datum. There is no condition on $p$: the field of the stratum is unramified over $K$. -/
+theorem exists_datum_of_maximal_odd {ψ : AddChar K ℂ}
     (hψ : IsConductor ψ (-1)) {π : SmoothRep (GL (Fin 2) K)} (hπ : π.IsIrreducible)
     (hadm : π.IsAdmissible) {n : ℕ} (hn : 1 ≤ n) (hodd : Odd n) {α : Matrix (Fin 2) (Fin 2) K}
     (hα : α ∈ radPow K maximal (-(n : ℤ)))
-    (hD : ∀ r ∈ ordBall K (-(n : ℤ)),
-      r ^ 2 - ((α 0 0 - α 1 1) ^ 2 + 4 * α 0 1 * α 1 0) ∉ ordBall K (1 - 2 * n))
+    (hD : ∀ r ∈ ordBall K (-(n : ℤ)), r ^ 2 - (α 0 0 + α 1 1) * r +
+      (α 0 0 * α 1 1 - α 0 1 * α 1 0) ∉ ordBall K (1 - 2 * n))
     (hc : ContainsOn π (unitsFilt K maximal n) (psiAlphaFun K ψ α)) :
     ∃ (Q : TamePair K) (D : TameDatum K Q.L Q.ξ), π.Iso D.rep := by
   obtain ⟨β, hβ, hαβ, w₀, hw₀, hw₀U⟩ :=
     exists_refined_stratum hadm hψ maximal (j := n / 2 + 1) (by omega) (by omega) (by omega) hα hc
-  obtain ⟨L, _, v, γ, hv, hmat, hmin⟩ :=
-    exists_field_of_maximal h2 hβ (matDisc_transfer hα hαβ hD)
-  have := isSeparable_of_two_ne_zero K L (two_ne_zero_of_residue h2)
+  obtain ⟨L, _, _, v, γ, hu, hv, hmat, hmin⟩ :=
+    exists_field_of_maximal_root hβ (charPoly_transfer hα hαβ hD)
   subst hmat
-  obtain ⟨ξ, D, hD⟩ := exists_tameDatum_iso_of_odd h2 hv ψ hψ hodd hβ hmin hπ hadm hw₀ hw₀U
+  obtain ⟨ξ, D, hD⟩ :=
+    exists_tameDatum_iso_of_odd (Or.inr hu) hv ψ hψ hodd hβ hmin hπ hadm hw₀ hw₀U
   exact exists_pair_of_datum D hD
 
 /-- **Exhaustion for a ramified stratum (Iwahori order).** -/
@@ -172,7 +205,7 @@ theorem exists_datum_of_iwahori (h2 : (2 : 𝓀[K]) ≠ 0) {ψ : AddChar K ℂ}
   have := isSeparable_of_two_ne_zero K L (two_ne_zero_of_residue h2)
   subst hmat
   obtain ⟨ξ, D, hD⟩ :=
-    exists_tameDatum_iso_of_odd h2 hv ψ hψ (by simp) hβ hmin hπ hadm hw₀ hw₀U
+    exists_tameDatum_iso_of_odd (Or.inl h2) hv ψ hψ (by simp) hβ hmin hπ hadm hw₀ hw₀U
   exact exists_pair_of_datum D hD
 
 /-- A representation is isomorphic to the twist back of its twist. -/

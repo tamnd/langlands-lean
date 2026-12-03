@@ -398,8 +398,9 @@ theorem exists_tameDatum_iso_of_eigenvector {A : ChainOrder} {v : Module.Basis (
       mul := fun x => by simp [detChar] }
   exact ⟨D, cInd_iso_of_eigenvector (isOpen_jGroup hv _) D.isOpen_ker D.isIrreducible hπ hw hwJ⟩
 
-/-- **Exhaustion at odd level** (BH §15). Let $2 \ne 0$ in $k_K$, let $\alpha \in L$ be minimal of odd level $n$ with $\alpha \in \mathfrak{P}^{-n}_{\mathfrak{A}}$ for a basis adapted to $\mathfrak{A}$, and let $\pi$ be an irreducible admissible representation of $GL_2(K)$ with a nonzero vector on which $U^{[n/2]+1}_{\mathfrak{A}}$ acts by $\psi_\alpha$. Then $\pi$ is the representation of a cuspidal type datum. -/
-theorem exists_tameDatum_iso_of_odd (h2 : (2 : 𝓀[K]) ≠ 0) {A : ChainOrder}
+/-- **Exhaustion at odd level** (BH §15). Let $L/K$ be separable and tamely ramified, let $\alpha \in L$ be minimal of odd level $n$ with $\alpha \in \mathfrak{P}^{-n}_{\mathfrak{A}}$ for a basis adapted to $\mathfrak{A}$, and let $\pi$ be an irreducible admissible representation of $GL_2(K)$ with a nonzero vector on which $U^{[n/2]+1}_{\mathfrak{A}}$ acts by $\psi_\alpha$. Then $\pi$ is the representation of a cuspidal type datum. -/
+theorem exists_tameDatum_iso_of_odd [Algebra.IsSeparable K L] (htame : IsTameQuadratic K L)
+    {A : ChainOrder}
     {v : Module.Basis (Fin 2) K L} (hv : IsAdapted A v) (ψ : AddChar K ℂ) (hψ : IsConductor ψ (-1))
     {n : ℕ} (hodd : Odd n) {α : L} (hα : Algebra.leftMulMatrix v α ∈ radPow K A (-(n : ℤ)))
     (hαm : IsMinimalElt K n α) {π : SmoothRep (GL (Fin 2) K)} (hπ : π.IsIrreducible)
@@ -407,12 +408,11 @@ theorem exists_tameDatum_iso_of_odd (h2 : (2 : 𝓀[K]) ≠ 0) {A : ChainOrder}
     (hw₀U : ∀ g ∈ unitsFilt K A (n / 2 + 1),
       π.ρ g w₀ = psiAlphaFun K ψ (Algebra.leftMulMatrix v α) g • w₀) :
     ∃ (ξ : Lˣ →* ℂˣ) (D : TameDatum K L ξ), D.rep.Iso π := by
-  have : Algebra.IsSeparable K L := isSeparable_of_two_ne_zero K L (two_ne_zero_of_residue h2)
   obtain ⟨ξ, Λ, w, hw, hmem, hwJ⟩ := exists_cuspType_eigenvector hv ψ hψ hα hodd hadm hw₀ hw₀U
   have hn : 1 ≤ n := by
     obtain ⟨k, rfl⟩ := hodd
     omega
-  obtain ⟨hmin, hlev⟩ := (isCompatible_of_mem_cuspTypes hv ψ hψ n α hα ξ hmem).isMinimal (Or.inl h2) hψ hn hαm
+  obtain ⟨hmin, hlev⟩ := (isCompatible_of_mem_cuspTypes hv ψ hψ n α hα ξ hmem).isMinimal htame hψ hn hαm
   exact ⟨ξ, exists_tameDatum_iso_of_eigenvector hv ψ hψ hlev hodd hα hmin hαm hmem hπ hw hwJ⟩
 
 end Datum

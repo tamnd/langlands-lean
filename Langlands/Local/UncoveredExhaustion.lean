@@ -143,11 +143,10 @@ theorem exhaustion_evenParam (h2 : (2 : 𝓀[K]) ≠ 0) (x₀ : IrrSmooth (GL (F
     refine (TamePair.levelZeroClass_twist hP χ⁻¹ hχ'
       ⟨π', π, (TamePair.mk_eq_levelZeroClass_iff hP π').2 e.symm, rfl, ?_⟩).symm
     exact iso_twist_detChar_inv hχ (SmoothRep.Iso.refl _)
-  · replace hD := disc_not_sq_of_no_root h2 (mem_radPow_maximal_iff.1 hα) hD
-    rcases Nat.even_or_odd n with he | ho
+  · rcases Nat.even_or_odd n with he | ho
     · right
       obtain ⟨k, hk⟩ := he
-      obtain ⟨P, D, e⟩ := exists_evenDatum_of_maximal h2 hψ hirr hadm (n := n) (by omega)
+      obtain ⟨P, D, e⟩ := exists_evenDatum_of_maximal hψ hirr hadm (n := n) (by omega)
         (by omega) hα hD hc
       let D' : EvenDatum K (P.twist χ⁻¹ hχ').L (P.twist χ⁻¹ hχ').ξ := D.twist χ⁻¹ hχ'
       refine ⟨P.twist χ⁻¹ hχ', TamePair.not_covered_of_evenDatum D', ?_⟩
@@ -156,7 +155,7 @@ theorem exhaustion_evenParam (h2 : (2 : 𝓀[K]) ≠ 0) (x₀ : IrrSmooth (GL (F
       refine ((TamePair.mk_eq_evenClass_iff ⟨D'⟩ D' π).2 ?_).symm
       exact (iso_twist_detChar_inv hχ e).trans (D.twist_rep_iso χ⁻¹ hχ')
     · left
-      exact exists_datum_of_twist hχ (exists_datum_of_maximal_odd h2 hψ hirr hadm hn ho hα hD hc)
+      exact exists_datum_of_twist hχ (exists_datum_of_maximal_odd hψ hirr hadm hn ho hα hD hc)
   · left
     exact exists_datum_of_twist hχ (exists_datum_of_iwahori h2 hψ hirr hadm hα h01 h10 hc)
 

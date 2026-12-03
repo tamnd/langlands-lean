@@ -155,8 +155,8 @@ theorem typeChar_eq_of_unitsFilt_one {hα : Algebra.leftMulMatrix v α ∈ radPo
 variable [Algebra.IsQuadraticExtension F E]
 
 set_option maxHeartbeats 400000 in
-/-- **The type inside a representation, even level** (BH §15.6 and §19.3). Let $2 \ne 0$ in $k_F$, let $\alpha \in E$ be minimal of even level $n \ge 2$ with $\alpha \in \mathfrak{P}^{-n}_{\mathfrak{A}}$, and let $\pi$ be an admissible representation of $GL_2(F)$ with a nonzero vector on which $U^{n/2+1}_{\mathfrak{A}}$ acts by $\psi_\alpha$. Then there are a character $\xi$ compatible with $\alpha$ and a normalized type $\Lambda$ for $\xi$ with a nonzero $J_\alpha$-map from $\Lambda$ to $\pi$. -/
-theorem exists_evenType_of_rep (h2 : (2 : 𝓀[F]) ≠ 0)
+/-- **The type inside a representation, even level** (BH §15.6 and §19.3). Let $E/F$ be tamely ramified, let $\alpha \in E$ be minimal of even level $n \ge 2$ with $\alpha \in \mathfrak{P}^{-n}_{\mathfrak{A}}$, and let $\pi$ be an admissible representation of $GL_2(F)$ with a nonzero vector on which $U^{n/2+1}_{\mathfrak{A}}$ acts by $\psi_\alpha$. Then there are a character $\xi$ compatible with $\alpha$ and a normalized type $\Lambda$ for $\xi$ with a nonzero $J_\alpha$-map from $\Lambda$ to $\pi$. -/
+theorem exists_evenType_of_rep (htame : IsTameQuadratic F E)
     (hα : Algebra.leftMulMatrix v α ∈ radPow F A (-(n : ℤ))) (hαm : IsMinimalElt F n α)
     (hn : 2 * (n / 2) = n) (hm : 1 ≤ n / 2) {π : SmoothRep (GL (Fin 2) F)}
     (hadm : π.IsAdmissible) {w₀ : π.V} (hw₀ : w₀ ≠ 0)
@@ -209,7 +209,7 @@ theorem exists_evenType_of_rep (h2 : (2 : 𝓀[F]) ≠ 0)
     rw [hincl, LinearMap.smul_apply, one_apply_eq_self, map_smul, hincl_val]
     exact x.1.2.2 c
   obtain ⟨W, _, _, Λ₁, hfd, hirr, hirr1, hθ₁, hz₁, hd₁⟩ :=
-    exists_evenType_detNormal hv ψ hψ hα ξ hξ (Or.inl h2) hαm hn hm
+    exists_evenType_detNormal hv ψ hψ hα ξ hξ htame hαm hn hm
   obtain ⟨φ, T, hφ, hT⟩ := evenType_iso_twist hαm hn hm hirr1 hθ₁ hθ' hz₁ hz'
   let ι : Eˣ →* (jGroup v hv (n / 2)) := (embGL v).codRestrict (jGroup v hv (n / 2)) (fun y => embGL_mem_jGroup hv _ y)
   let ξ' : Eˣ →* ℂˣ := ξ * φ.comp ι
@@ -268,8 +268,9 @@ open Matrix Langlands.WeilGroup Langlands.WeilGroup.FiniteExt
 variable {K : Type u} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
 variable {L : IntermediateField K (AlgebraicClosure K)} [Algebra.IsQuadraticExtension K L]
 
-/-- **Exhaustion at even level** (BH §15.6 and §19.3). Let $2 \ne 0$ in $k_K$, let $\alpha \in L$ be minimal of even level $n \ge 2$ with $\alpha \in \mathfrak{P}^{-n}_{\mathfrak{A}}$ for a basis adapted to $\mathfrak{A}$, and let $\pi$ be an irreducible admissible representation of $GL_2(K)$ with a nonzero vector on which $U^{n/2+1}_{\mathfrak{A}}$ acts by $\psi_\alpha$. Then $\pi$ is the representation of an even datum. -/
-theorem exists_evenDatum_iso (h2 : (2 : 𝓀[K]) ≠ 0) {A : ChainOrder}
+/-- **Exhaustion at even level** (BH §15.6 and §19.3). Let $L/K$ be separable and tamely ramified, let $\alpha \in L$ be minimal of even level $n \ge 2$ with $\alpha \in \mathfrak{P}^{-n}_{\mathfrak{A}}$ for a basis adapted to $\mathfrak{A}$, and let $\pi$ be an irreducible admissible representation of $GL_2(K)$ with a nonzero vector on which $U^{n/2+1}_{\mathfrak{A}}$ acts by $\psi_\alpha$. Then $\pi$ is the representation of an even datum. -/
+theorem exists_evenDatum_iso [Algebra.IsSeparable K L] (htame : IsTameQuadratic K L)
+    {A : ChainOrder}
     {v : Module.Basis (Fin 2) K L} (hv : IsAdapted A v) (ψ : AddChar K ℂ) (hψ : IsConductor ψ (-1))
     {n : ℕ} (hn : 2 * (n / 2) = n) (hm : 1 ≤ n / 2) {α : L}
     (hα : Algebra.leftMulMatrix v α ∈ radPow K A (-(n : ℤ))) (hαm : IsMinimalElt K n α)
@@ -278,10 +279,9 @@ theorem exists_evenDatum_iso (h2 : (2 : 𝓀[K]) ≠ 0) {A : ChainOrder}
     (hw₀U : ∀ g ∈ unitsFilt K A (n / 2 + 1),
       π.ρ g w₀ = psiAlphaFun K ψ (Algebra.leftMulMatrix v α) g • w₀) :
     ∃ (ξ : Lˣ →* ℂˣ) (D : EvenDatum K L ξ), D.rep.Iso π := by
-  have : Algebra.IsSeparable K L := isSeparable_of_two_ne_zero K L (two_ne_zero_of_residue h2)
   obtain ⟨ξ, hξ, W, _, _, Λ, hfd, hirr, hirr1, hθ, hz, hd, T, hT0, hT⟩ :=
-    exists_evenType_of_rep hv ψ hψ h2 hα hαm hn hm hadm hw₀ hw₀U
-  obtain ⟨hmin, hlev⟩ := hξ.isMinimal (Or.inl h2) hψ (by omega) hαm
+    exists_evenType_of_rep hv ψ hψ htame hα hαm hn hm hadm hw₀ hw₀U
+  obtain ⟨hmin, hlev⟩ := hξ.isMinimal htame hψ (by omega) hαm
   subst hlev
   let D : EvenDatum K L ξ :=
     { ψ := ψ, hψ := hψ, A := A, v := v, hv := hv, ξ₀ := ξ, n := level ξ, level_eq := rfl,
@@ -312,22 +312,21 @@ open Langlands.WeilGroup Langlands.WeilGroup.FiniteExt
 
 variable {K : Type u} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
 
-/-- **Exhaustion for a nonsplit stratum of even level (maximal order).** Let $2 \ne 0$ in $k_K$ and let $n \ge 2$ be even. If $\pi$ contains a stratum $(\mathfrak{M}, n, \alpha)$ whose characteristic polynomial has no root modulo $\mathfrak{p}^{1-n}$, then $\pi$ is the representation of an even datum. -/
-theorem exists_evenDatum_of_maximal (h2 : (2 : 𝓀[K]) ≠ 0) {ψ : AddChar K ℂ}
+/-- **Exhaustion for a nonsplit stratum of even level (maximal order).** Let $n \ge 2$ be even. If $\pi$ contains a stratum $(\mathfrak{M}, n, \alpha)$ whose characteristic polynomial has no root in $\mathfrak{p}^{-n}_K$ modulo $\mathfrak{p}^{1-2n}_K$, then $\pi$ is the representation of an even datum. There is no condition on $p$: the field of the stratum is unramified over $K$. -/
+theorem exists_evenDatum_of_maximal {ψ : AddChar K ℂ}
     (hψ : IsConductor ψ (-1)) {π : SmoothRep (GL (Fin 2) K)} (hπ : π.IsIrreducible)
     (hadm : π.IsAdmissible) {n : ℕ} (hn : 2 * (n / 2) = n) (hm : 1 ≤ n / 2)
     {α : Matrix (Fin 2) (Fin 2) K} (hα : α ∈ radPow K maximal (-(n : ℤ)))
-    (hD : ∀ r ∈ ordBall K (-(n : ℤ)),
-      r ^ 2 - ((α 0 0 - α 1 1) ^ 2 + 4 * α 0 1 * α 1 0) ∉ ordBall K (1 - 2 * n))
+    (hD : ∀ r ∈ ordBall K (-(n : ℤ)), r ^ 2 - (α 0 0 + α 1 1) * r +
+      (α 0 0 * α 1 1 - α 0 1 * α 1 0) ∉ ordBall K (1 - 2 * n))
     (hc : ContainsOn π (unitsFilt K maximal n) (psiAlphaFun K ψ α)) :
     ∃ (P : TamePair K) (D : EvenDatum K P.L P.ξ), π.Iso D.rep := by
   obtain ⟨β, hβ, hαβ, w₀, hw₀, hw₀U⟩ :=
     exists_refined_stratum hadm hψ maximal (j := n / 2 + 1) (by omega) (by omega) (by omega) hα hc
-  obtain ⟨L, _, v, γ, hv, hmat, hmin⟩ :=
-    exists_field_of_maximal h2 hβ (matDisc_transfer hα hαβ hD)
-  have := isSeparable_of_two_ne_zero K L (two_ne_zero_of_residue h2)
+  obtain ⟨L, _, _, v, γ, hu, hv, hmat, hmin⟩ :=
+    exists_field_of_maximal_root hβ (charPoly_transfer hα hαβ hD)
   subst hmat
-  obtain ⟨ξ, D, hD⟩ := exists_evenDatum_iso h2 hv ψ hψ hn hm hβ hmin hπ hadm hw₀ hw₀U
+  obtain ⟨ξ, D, hD⟩ := exists_evenDatum_iso (Or.inr hu) hv ψ hψ hn hm hβ hmin hπ hadm hw₀ hw₀U
   exact exists_evenPair_of_datum D hD
 
 end Assembly
