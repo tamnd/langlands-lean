@@ -2783,6 +2783,18 @@ status:
       kind: theorem
       status: proved
       note: 'an irreducible parameter fixed by the twist with kappa_u is sigma(P) for an unramified pair, for each p'
+    - name: Langlands.LocalGL2.TamePair.twist_unramQuadChar
+      kind: theorem
+      status: proved
+      note: 'for L/K unramified, the twist of P by kappa_u is P'
+    - name: Langlands.LocalGL2.TamePair.isUnramDihedral_typeParam
+      kind: theorem
+      status: proved
+      note: 'the class of a covered unramified pair is unramified dihedral, for each p'
+    - name: Langlands.LocalGL2.TamePair.isUnramDihedral_evenClass
+      kind: theorem
+      status: proved
+      note: 'the even level class of an unramified pair is unramified dihedral, for each p'
     - name: Langlands.LocalGL2.ArtinTransferCompat
       kind: statement
       status: proved

@@ -11,6 +11,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - The Galois inputs hold for each p (`LocalGL2.galoisTameInputs_holds`). The parameter map is injective on the pairs whose fields are tame over K, for each p: `LocalGL2.eq_of_tameParam_iso_of_isTameQuadratic` and `LocalGL2.TamePair.mk_param_eq_iff_of_isTameQuadratic`. For p = 2 both fields are unramified, and the proof uses the uniqueness of the unramified quadratic extension.
 - The parameter of an unramified pair is fixed by the twist with the unramified quadratic character kappa_u, for each p: `LocalGL2.TamePair.isTwist_param_self`, `LocalGL2.TamePair.isUnramImprimitive_param` and `LocalGL2.TamePair.isImprimitive_param`, in the new file `GaloisUnramified`. The proof uses that kappa_u is trivial on the norms from an unramified quadratic extension (`LocalGL2.unramQuadChar_normUnits`).
 - Clifford theory for the unramified quadratic twist, for each p: an irreducible parameter whose class is fixed by the twist with kappa_u is sigma(P) for a pair P with an unramified field (`LocalGL2.exists_unramPair_of_isUnramImprimitive`). New lemmas `LocalGL2.mem_lineStab_of_commute_mat` and `LocalGL2.exists_tamePair_of_line_stab`, the Clifford theorem with the stabilizer of the line.
+- The class of an unramified pair is unramified dihedral, for each p: `LocalGL2.TamePair.isUnramDihedral_typeParam` for odd level and `LocalGL2.TamePair.isUnramDihedral_evenClass` for even level, in the new file `UnramDihedral`.
 
 ### Changed
 
