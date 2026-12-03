@@ -9,6 +9,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - The minimal elements and the compatible characters no longer need p odd when E/F is unramified (`LocalGL2.IsMinimalElt.sub_galConj_not_mem`, `LocalGL2.IsCompatible.exists_norm_eq_one`, `LocalGL2.IsCompatible.isMinimal`). The proofs used 1/2. They now use an integer beta of E whose trace tau is a unit: alpha - tr(alpha beta)/tau = (alpha - sigma(alpha)) sigma(beta)/tau.
 - The rectifier lemmas `LocalGL2.rectChar_comp_galConj`, `LocalGL2.rectChar_inv` and `LocalGL2.rectChar_comp_unitsMap` take `IsTameQuadratic` in place of p odd. If E/F is unramified, the rectifier factors through the norm and has order 2, so the lemmas hold also for p = 2.
 - The exponent of E^x / F^x U^1_E is now `LocalGL2.cycExp`: it is |k_E^x| if E/F is unramified and 2 if E/F is ramified. Before, the proofs used 2 |k_E^x|, which is even. Now `LocalGL2.coprime_ringChar` takes `IsTameQuadratic`, so p is prime to the exponent also when p = 2 and E/F is unramified. `LocalGL2.pow_mem_fJOne` and `LocalGL2.exists_cyclic_generator` use the new exponent.
+- The descent of `TypeCharAgree` now holds for p = 2 when E/F is unramified. `LocalGL2.unitsFilt_le_of_commutator_mem` takes `IsTameQuadratic`. For p = 2 the step from U^{2j}_A to U^j_A uses an integer beta of E such that beta - sigma(beta) is a unit (`LocalGL2.exists_sub_galConj_inv_mem`) and a commutator with the matrix of beta (`LocalGL2.unitsFilt_le_of_two_mul_le_of_sub_galConj`). It does not divide by 2.
 
 ## v0.5.4 (2026-12-02)
 

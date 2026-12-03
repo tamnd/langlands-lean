@@ -128,7 +128,7 @@ theorem typeChar_eq_mul_detChar [Algebra.IsSeparable F E] (h2 : (2 : 𝓀[F]) �
     rw [typeChar_eq_one hv _ _ _ _ _ _ ⟨x, hxJ⟩ hx1, typeChar_eq_one hv _ _ _ _ _ _ ⟨x, hxJ⟩ hx1,
       one_mul]
     exact h1.symm
-  have hU := unitsFilt_le_of_commutator_mem hv h2 hE (by omega : 1 ≤ n / 2 + 1) hc hN
+  have hU := unitsFilt_le_of_commutator_mem hv (Or.inl h2) hE (by omega : 1 ≤ n / 2 + 1) hc hN
   refine (hρ g).1 ?_
   obtain ⟨y, u, hu, hx⟩ := (mem_jGroup_iff_exists_mul hv _ g).1 g.2
   have e : g = ⟨embGL v y, embGL_mem_jGroup hv _ y⟩ * ⟨u, unitsFilt_le_jGroup hv _ hu⟩ :=

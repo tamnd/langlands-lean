@@ -5130,7 +5130,15 @@ status:
     - name: Langlands.LocalGL2.unitsFilt_le_of_commutator_mem
       kind: theorem
       status: proved
-      note: 'A subgroup that contains L^x, the commutators and a deep unit group contains U^m_A, p odd'
+      note: 'A subgroup that contains L^x, the commutators and a deep unit group contains U^m_A, for L/K tamely ramified'
+    - name: Langlands.LocalGL2.exists_sub_galConj_inv_mem
+      kind: theorem
+      status: proved
+      note: 'For 2 = 0 and E/F unramified, an integer beta of E with beta - sigma(beta) a unit'
+    - name: Langlands.LocalGL2.unitsFilt_le_of_two_mul_le_of_sub_galConj
+      kind: theorem
+      status: proved
+      note: 'The descent step U^{2j}_A in H implies U^j_A in H, with no division by 2, from an integer beta with beta - sigma(beta) a unit'
     - name: Langlands.LocalGL2.psContragredientIso_holds
       kind: theorem
       status: proved
