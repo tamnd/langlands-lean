@@ -3082,7 +3082,19 @@ status:
     - name: Langlands.LocalGL2.rectifier_holds
       kind: theorem
       status: proved
-      note: 'Rectifier: Delta_xi = i^(ord N) for L/K unramified, and R_L or R_L^(-1) by a well-order on theta_xi = xi / xi o sigma otherwise; theta_xi is not quadratic by Hensel square roots in U^1_L'
+      note: 'Rectifier for p odd, from rectifierTame_holds, since each pair is tame when p is odd'
+    - name: Langlands.LocalGL2.RectifierTame
+      kind: statement
+      status: proved
+      note: 'proved as rectifierTame_holds: the rectifier on the pairs with a tame field, for each p (Bushnell and Henniart, 34.4)'
+    - name: Langlands.LocalGL2.rectifierTame_holds
+      kind: theorem
+      status: proved
+      note: 'RectifierTame: Delta_xi = i^(ord N) for L/K unramified, and R_L or R_L^(-1) by a well-order on theta_xi = xi / xi o sigma otherwise; for L/K unramified R_L = i^(ord N) and there is no hypothesis on p'
+    - name: Langlands.LocalGL2.rect_exists_R
+      kind: theorem
+      status: proved
+      note: 'a character R_L of L^x with R_L restricted to K^x equal to kappa_{L/K} and R_L trivial on U^1_L, for each tame L/K'
     - name: Langlands.LocalGL2.SupercuspidalLFactor
       kind: statement
       status: proved

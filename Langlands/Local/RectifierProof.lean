@@ -16,9 +16,11 @@ admissible pairs $(L/K, \xi)$ such that $\Delta|_{K^\times} = \kappa_{L/K}$, the
 $(L/K, \xi) \mapsto (L/K, \Delta \xi)$ is a bijection on isomorphism classes, and it commutes
 with twists and inverses.
 
+The proof gives the rectifier on the pairs whose field is tame over $K$, for each $p$ (`Langlands.LocalGL2.rectifierTame_holds`). If $p = 2$, these are the unramified pairs. The rectifier for $p \ne 2$ follows, since then each pair is tame.
+
 * If $L/K$ is unramified, $\Delta(x) = i^{\mathrm{ord}_K N_{L/K}(x)}$. Its square is trivial and
   its restriction to $K^\times$ is $\kappa_{L/K}$, whose kernel is the norm group.
-* If $L/K$ is not unramified, fix a character $R_L$ of $L^\times$ trivial on $U^1_L$ with
+* If $L/K$ is not unramified and $p \ne 2$, fix a character $R_L$ of $L^\times$ trivial on $U^1_L$ with
   $R_L|_{K^\times} = \kappa_{L/K}$ (`Langlands.LocalGL2.rect_exists_ram`); then $R_L \circ
   \sigma = R_L^{-1}$. For $\xi$ admissible the character $\theta_\xi = \xi / \xi \circ \sigma$
   of $U^1_L$ is not quadratic (`Langlands.LocalGL2.rectTheta_ne_inv`), by Hensel's lemma for
@@ -570,6 +572,30 @@ theorem rect_normUnits_algebraMap (a : Fˣ) :
   rw [val_normUnits, Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_ofClass,
     Algebra.norm_algebraMap, Algebra.IsQuadraticExtension.finrank_eq_two, Units.val_pow_eq_pow_val]
 
+/-- **The unramified rectifier on $F^\times$.** Let $E/F$ be unramified, and let $\kappa$ have values $\pm 1$ and kernel the norm group. Then the character $x \mapsto i^{\mathrm{ord}_F N_{E/F}(x)}$ of $E^\times$ restricts to $\kappa$ on $F^\times$. There is no hypothesis on $p$. -/
+theorem rectUnr_normUnits_restrict (hu : IsUnramifiedExt F E) (κ : Fˣ →* ℂˣ)
+    (hκ2 : ∀ a, κ a = 1 ∨ κ a = -1) (hκ1 : ∀ a, κ a = 1 ↔ ∃ y : Eˣ, normUnits F E y = a) :
+    ((rectUnr F).comp (normUnits F E)).comp (Units.map (algebraMap F E).toMonoidHom) = κ := by
+  ext1 a
+  have hI : Units.mk0 Complex.I Complex.I_ne_zero ^ 2 = -1 :=
+    Units.ext (by simp [sq])
+  rw [MonoidHom.comp_apply, MonoidHom.comp_apply, rect_normUnits_algebraMap, rectUnr_apply,
+    Units.val_pow_eq_pow_val, ← zpow_natCast, ord_zpow, Nat.cast_ofNat, zpow_mul, zpow_two, ← sq,
+    hI]
+  rcases Int.even_or_odd (ord F (a : F)) with h | h
+  · rw [h.neg_one_zpow, eq_comm, rect_kappa_eq_one_iff κ hu hκ2 hκ1]
+    exact h
+  · rw [h.neg_one_zpow]
+    have h1 : κ a ≠ 1 := fun h1 =>
+      (Int.not_even_iff_odd.2 h) ((rect_kappa_eq_one_iff κ hu hκ2 hκ1 a).1 h1)
+    exact ((hκ2 a).resolve_left h1).symm
+
+/-- If $E/F$ is unramified, the character $x \mapsto i^{\mathrm{ord}_F N_{E/F}(x)}$ is trivial on $U^1_E$, since $\mathrm{ord}_F N_{E/F}(x) = 2 \, \mathrm{ord}_E(x)$. -/
+theorem rectUnr_normUnits_le_ker (hu : IsUnramifiedExt F E) :
+    unitFilt E 1 ≤ ((rectUnr F).comp (normUnits F E)).ker := fun u hu' => by
+  rw [MonoidHom.mem_ker, MonoidHom.comp_apply, rectUnr_apply, rect_ord_normUnits hu,
+    (mem_unitFilt.1 hu').1, mul_zero, zpow_zero]
+
 /-- **The restriction of the rectifier to $F^\times$** is $\kappa$. -/
 theorem rectChar_restrict (κ : Fˣ →* ℂˣ) (hκ2 : ∀ a, κ a = 1 ∨ κ a = -1)
     (hκ1 : ∀ a, κ a = 1 ↔ ∃ y : Eˣ, normUnits F E y = a) {R : Eˣ →* ℂˣ}
@@ -577,19 +603,7 @@ theorem rectChar_restrict (κ : Fˣ →* ℂˣ) (hκ2 : ∀ a, κ a = 1 ∨ κ a
     (rectChar F R ξ).comp (Units.map (algebraMap F E).toMonoidHom) = κ := by
   by_cases hu : IsUnramifiedExt F E
   · rw [rectChar_of_unr _ _ hu]
-    ext1 a
-    have hI : Units.mk0 Complex.I Complex.I_ne_zero ^ 2 = -1 :=
-      Units.ext (by simp [sq])
-    rw [MonoidHom.comp_apply, MonoidHom.comp_apply, rect_normUnits_algebraMap, rectUnr_apply,
-      Units.val_pow_eq_pow_val, ← zpow_natCast, ord_zpow, Nat.cast_ofNat, zpow_mul, zpow_two, ← sq,
-      hI]
-    rcases Int.even_or_odd (ord F (a : F)) with h | h
-    · rw [h.neg_one_zpow, eq_comm, rect_kappa_eq_one_iff κ hu hκ2 hκ1]
-      exact h
-    · rw [h.neg_one_zpow]
-      have h1 : κ a ≠ 1 := fun h1 =>
-        (Int.not_even_iff_odd.2 h) ((rect_kappa_eq_one_iff κ hu hκ2 hκ1 a).1 h1)
-      exact ((hκ2 a).resolve_left h1).symm
+    exact rectUnr_normUnits_restrict hu κ hκ2 hκ1
   · rcases rectChar_of_ram R ξ hu with h | h <;> rw [h]
     · exact hRκ
     · ext1 a
@@ -678,30 +692,40 @@ theorem rectKappa_eq_one_iff (L : IntermediateField K (AlgebraicClosure K))
     rectKappa L a = 1 ↔ ∃ y : Lˣ, normUnits K L y = a :=
   (quadChar_eq_one_iff (exists_isLocalArtinMap K).choose_spec a).trans MonoidHom.mem_range
 
-theorem rect_exists_R (h2 : (2 : 𝓀[K]) ≠ 0) (L : IntermediateField K (AlgebraicClosure K))
-    [Algebra.IsQuadraticExtension K L] [Algebra.IsSeparable K L] :
+/-- **The character $R_L$ for a tame extension.** Let $L/K$ be tame. There is a character $R$ of $L^\times$ with $R|_{K^\times} = \kappa_{L/K}$ and $R$ trivial on $U^1_L$. If $L/K$ is unramified, $R$ is $x \mapsto i^{\mathrm{ord}_K N_{L/K}(x)}$, for each $p$. Otherwise $p \ne 2$, and `Langlands.LocalGL2.rect_exists_ram` gives $R$. -/
+theorem rect_exists_R (L : IntermediateField K (AlgebraicClosure K))
+    [Algebra.IsQuadraticExtension K L] [Algebra.IsSeparable K L] (ht : IsTameQuadratic K L) :
     ∃ R : Lˣ →* ℂˣ, R.comp (Units.map (algebraMap K L).toMonoidHom) = rectKappa L ∧
-      unitFilt L 1 ≤ R.ker :=
-  rect_exists_ram (rectKappa L) h2 (rect_quadChar_sign L _)
+      unitFilt L 1 ≤ R.ker := by
+  by_cases hu : IsUnramifiedExt K L
+  · exact ⟨(rectUnr K).comp (normUnits K L), rectUnr_normUnits_restrict hu (rectKappa L)
+      (rect_quadChar_sign L _) (rectKappa_eq_one_iff L), rectUnr_normUnits_le_ker hu⟩
+  · exact rect_exists_ram (rectKappa L) (Or.resolve_right ht hu) (rect_quadChar_sign L _)
 
-/-- The fixed character $R_L$ of $L^\times$ with $R_L|_{K^\times} = \kappa_{L/K}$ and $R_L$ trivial on $U^1_L$. -/
-noncomputable def rectR (h2 : (2 : 𝓀[K]) ≠ 0) (L : IntermediateField K (AlgebraicClosure K))
+open scoped Classical in
+/-- The fixed character $R_L$ of $L^\times$. If $L/K$ is tame, $R_L|_{K^\times} = \kappa_{L/K}$ and $R_L$ is trivial on $U^1_L$. If $L/K$ is not tame, $R_L$ is trivial. -/
+noncomputable def rectR (L : IntermediateField K (AlgebraicClosure K))
     [Algebra.IsQuadraticExtension K L] [Algebra.IsSeparable K L] : Lˣ →* ℂˣ :=
-  (rect_exists_R h2 L).choose
+  if ht : IsTameQuadratic K L then (rect_exists_R L ht).choose else 1
 
-theorem rectR_restrict (h2 : (2 : 𝓀[K]) ≠ 0) (L : IntermediateField K (AlgebraicClosure K))
-    [Algebra.IsQuadraticExtension K L] [Algebra.IsSeparable K L] :
-    (rectR h2 L).comp (Units.map (algebraMap K L).toMonoidHom) = rectKappa L :=
-  (rect_exists_R h2 L).choose_spec.1
+theorem rectR_restrict (L : IntermediateField K (AlgebraicClosure K))
+    [Algebra.IsQuadraticExtension K L] [Algebra.IsSeparable K L] (ht : IsTameQuadratic K L) :
+    (rectR L).comp (Units.map (algebraMap K L).toMonoidHom) = rectKappa L := by
+  rw [rectR, dif_pos ht]
+  exact (rect_exists_R L ht).choose_spec.1
 
-theorem rectR_le_ker (h2 : (2 : 𝓀[K]) ≠ 0) (L : IntermediateField K (AlgebraicClosure K))
-    [Algebra.IsQuadraticExtension K L] [Algebra.IsSeparable K L] : unitFilt L 1 ≤ (rectR h2 L).ker :=
-  (rect_exists_R h2 L).choose_spec.2
+/-- The character $R_L$ is trivial on $U^1_L$, for each $L$. -/
+theorem rectR_le_ker (L : IntermediateField K (AlgebraicClosure K))
+    [Algebra.IsQuadraticExtension K L] [Algebra.IsSeparable K L] : unitFilt L 1 ≤ (rectR L).ker := by
+  unfold rectR
+  split_ifs with ht
+  · exact (rect_exists_R L ht).choose_spec.2
+  · exact fun u _ => MonoidHom.mem_ker.2 (MonoidHom.one_apply u)
 
-theorem rectR_comp_galConj (h2 : (2 : 𝓀[K]) ≠ 0) (L : IntermediateField K (AlgebraicClosure K))
-    [Algebra.IsQuadraticExtension K L] [Algebra.IsSeparable K L] :
-    (rectR h2 L).comp (galConjUnits K L) = (rectR h2 L)⁻¹ :=
-  rect_comp_galConj_eq_inv (fun y => (rectKappa_eq_one_iff L _).2 ⟨y, rfl⟩) (rectR_restrict h2 L)
+theorem rectR_comp_galConj (L : IntermediateField K (AlgebraicClosure K))
+    [Algebra.IsQuadraticExtension K L] [Algebra.IsSeparable K L] (ht : IsTameQuadratic K L) :
+    (rectR L).comp (galConjUnits K L) = (rectR L)⁻¹ :=
+  rect_comp_galConj_eq_inv (fun y => (rectKappa_eq_one_iff L _).2 ⟨y, rfl⟩) (rectR_restrict L ht)
 
 omit [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K] in
 /-- Two quadratic subextensions of $\bar K / K$ that are $K$-isomorphic are equal. -/
@@ -722,50 +746,71 @@ theorem rect_iso_of_eq (L : IntermediateField K (AlgebraicClosure K))
     TamePair.Iso ⟨L, ξ, hξ⟩ ⟨L, ξ', hξ'⟩ :=
   ⟨1, by rw [rect_comp_unitsMap_one]; exact h⟩
 
-theorem rect_rectify_iff (h2 : (2 : 𝓀[K]) ≠ 0) (L : IntermediateField K (AlgebraicClosure K))
-    [Algebra.IsQuadraticExtension K L] [Algebra.IsSeparable K L] {ξ ξ' : Lˣ →* ℂˣ}
-    (hξ' : IsAdmissible K L ξ') (j : L ≃ₐ[K] L) :
-    rectChar K (rectR h2 L) ξ * ξ = (rectChar K (rectR h2 L) ξ' * ξ').comp (unitsMap j) ↔
+theorem rect_rectify_iff (L : IntermediateField K (AlgebraicClosure K))
+    [Algebra.IsQuadraticExtension K L] [Algebra.IsSeparable K L] (ht : IsTameQuadratic K L)
+    {ξ ξ' : Lˣ →* ℂˣ} (hξ' : IsAdmissible K L ξ') (j : L ≃ₐ[K] L) :
+    rectChar K (rectR L) ξ * ξ = (rectChar K (rectR L) ξ' * ξ').comp (unitsMap j) ↔
       ξ = ξ'.comp (unitsMap j) := by
-  rw [MonoidHom.mul_comp, ← rectChar_comp_unitsMap (Or.inl h2) hξ' (rectR_comp_galConj h2 L) j]
-  exact ⟨rectChar_cancel (rectR_le_ker h2 L), fun h => by rw [h]⟩
+  rw [MonoidHom.mul_comp, ← rectChar_comp_unitsMap ht hξ' (rectR_comp_galConj L ht) j]
+  exact ⟨rectChar_cancel (rectR_le_ker L), fun h => by rw [h]⟩
 
-/-- **The rectifier for $p \ne 2$** (Bushnell and Henniart, 34.4). -/
-theorem rectifier_holds : Rectifier K := by
-  intro h2
-  refine ⟨fun P => rectChar K (rectR h2 P.L) P.ξ,
-    fun P => isAdmissible_rectChar_mul (rectR_le_ker h2 P.L) P.adm, ?_, ?_, ?_, ?_, ?_⟩
-  · intro P artK hartK
+variable (K) in
+/-- **The rectifier on the tame pairs** (Bushnell and Henniart, 34.4). This is `Langlands.LocalGL2.Rectifier` for the pairs whose field is tame over $K$, with no hypothesis on $p$. If $p \ne 2$, each pair is tame. If $p = 2$, the tame pairs are the unramified pairs. -/
+def RectifierTame : Prop :=
+  ∃ (Δ : ∀ P : TamePair K, P.Lˣ →* ℂˣ)
+    (hΔ : ∀ P : TamePair K, IsAdmissible K P.L (Δ P * P.ξ)),
+    (∀ P : TamePair K, IsTameQuadratic K P.L → ∀ (artK : Kˣ ≃ₜ* WeilGroup.Ab K),
+      IsLocalArtinMap K artK →
+        (Δ P).comp (Units.map (algebraMap K P.L).toMonoidHom) = quadChar P.L artK) ∧
+    (∀ P Q : TamePair K, IsTameQuadratic K P.L →
+      ((P.rectify Δ hΔ).Iso (Q.rectify Δ hΔ) ↔ P.Iso Q)) ∧
+    (∀ Q : TamePair K, ∃ P : TamePair K, P.L = Q.L ∧ (P.rectify Δ hΔ).Iso Q) ∧
+    (∀ (P : TamePair K) (χ : Kˣ →* ℂˣ) (hχ : IsSmoothChar K χ),
+      ((P.twist χ hχ).rectify Δ hΔ).Iso ((P.rectify Δ hΔ).twist χ hχ)) ∧
+    ∀ P : TamePair K, IsTameQuadratic K P.L → (P.inv.rectify Δ hΔ).Iso (P.rectify Δ hΔ).inv
+
+/-- **The rectifier on the tame pairs** (Bushnell and Henniart, 34.4), with no hypothesis on $p$. For a pair $(L/K, \xi)$ the rectifier is `Langlands.LocalGL2.rectChar` with the character `Langlands.LocalGL2.rectR`. -/
+theorem rectifierTame_holds : RectifierTame K := by
+  refine ⟨fun P => rectChar K (rectR P.L) P.ξ,
+    fun P => isAdmissible_rectChar_mul (rectR_le_ker P.L) P.adm, ?_, ?_, ?_, ?_, ?_⟩
+  · intro P ht artK hartK
     rw [rectChar_restrict (rectKappa P.L) (rect_quadChar_sign P.L _) (rectKappa_eq_one_iff P.L)
-      (rectR_restrict h2 P.L)]
+      (rectR_restrict P.L ht)]
     exact rect_quadChar_eq P.L (exists_isLocalArtinMap K).choose_spec hartK
-  · rintro ⟨L, ξ, hξ⟩ ⟨L', ξ', hξ'⟩
+  · rintro ⟨L, ξ, hξ⟩ ⟨L', ξ', hξ'⟩ ht
     by_cases hL : L = L'
     · subst hL
-      exact exists_congr fun j => rect_rectify_iff h2 L hξ' j
+      exact exists_congr fun j => rect_rectify_iff L ht hξ' j
     · constructor
       · rintro ⟨j, -⟩
         exact absurd (rect_L_eq j) hL
       · rintro ⟨j, -⟩
         exact absurd (rect_L_eq j) hL
   · rintro ⟨L, ξ, hξ⟩
-    refine ⟨⟨L, (rectChar K (rectR h2 L) ξ)⁻¹ * ξ,
-      isAdmissible_rectChar_inv_mul (rectR_le_ker h2 L) hξ⟩, rect_iso_of_eq L _ _ ?_⟩
-    change rectChar K (rectR h2 L) ((rectChar K (rectR h2 L) ξ)⁻¹ * ξ) *
-      ((rectChar K (rectR h2 L) ξ)⁻¹ * ξ) = ξ
-    rw [rectChar_rectChar_inv_mul (rectR_le_ker h2 L)]
-    exact mul_inv_cancel_left (rectChar K (rectR h2 L) ξ) ξ
+    refine ⟨⟨L, (rectChar K (rectR L) ξ)⁻¹ * ξ,
+      isAdmissible_rectChar_inv_mul (rectR_le_ker L) hξ⟩, rfl, rect_iso_of_eq L _ _ ?_⟩
+    change rectChar K (rectR L) ((rectChar K (rectR L) ξ)⁻¹ * ξ) *
+      ((rectChar K (rectR L) ξ)⁻¹ * ξ) = ξ
+    rw [rectChar_rectChar_inv_mul (rectR_le_ker L)]
+    exact mul_inv_cancel_left (rectChar K (rectR L) ξ) ξ
   · rintro ⟨L, ξ, hξ⟩ χ hχ
     refine rect_iso_of_eq L _ _ ?_
-    change rectChar K (rectR h2 L) (twistChar K L ξ χ) * twistChar K L ξ χ =
-      twistChar K L (rectChar K (rectR h2 L) ξ * ξ) χ
+    change rectChar K (rectR L) (twistChar K L ξ χ) * twistChar K L ξ χ =
+      twistChar K L (rectChar K (rectR L) ξ * ξ) χ
     rw [rectChar_twist]
-    exact (mul_assoc (rectChar K (rectR h2 L) ξ) ξ (χ.comp (normUnits K L))).symm
-  · rintro ⟨L, ξ, hξ⟩
+    exact (mul_assoc (rectChar K (rectR L) ξ) ξ (χ.comp (normUnits K L))).symm
+  · rintro ⟨L, ξ, hξ⟩ ht
     refine rect_iso_of_eq L _ _ ?_
-    change rectChar K (rectR h2 L) ξ⁻¹ * ξ⁻¹ = (rectChar K (rectR h2 L) ξ * ξ)⁻¹
-    rw [rectChar_inv (Or.inl h2) _ hξ]
-    exact (mul_inv (rectChar K (rectR h2 L) ξ) ξ).symm
+    change rectChar K (rectR L) ξ⁻¹ * ξ⁻¹ = (rectChar K (rectR L) ξ * ξ)⁻¹
+    rw [rectChar_inv ht _ hξ]
+    exact (mul_inv (rectChar K (rectR L) ξ) ξ).symm
+
+/-- **The rectifier for $p \ne 2$** (Bushnell and Henniart, 34.4). If $p \ne 2$, each pair is tame, so this follows from `Langlands.LocalGL2.rectifierTame_holds`. -/
+theorem rectifier_holds : Rectifier K := by
+  intro h2
+  obtain ⟨Δ, hΔ, h1, h2', h3, h4, h5⟩ := rectifierTame_holds (K := K)
+  exact ⟨Δ, hΔ, fun P => h1 P (Or.inl h2), fun P Q => h2' P Q (Or.inl h2),
+    fun Q => (h3 Q).imp fun _ h => h.2, h4, fun P => h5 P (Or.inl h2)⟩
 
 end Pairs
 
