@@ -2811,6 +2811,26 @@ status:
       kind: theorem
       status: proved
       note: 'the class of a representation that contains a ramified simple stratum of the Iwahori order is not unramified dihedral, for each p'
+    - name: Langlands.LocalGL2.exists_unramDatum_of_maximal_odd
+      kind: theorem
+      status: proved
+      note: 'a nonsplit stratum of odd level for the maximal order gives a cuspidal type datum for a pair (L/K, xi) with L/K unramified, for each p'
+    - name: Langlands.LocalGL2.exists_unramEvenDatum_of_maximal
+      kind: theorem
+      status: proved
+      note: 'a nonsplit stratum of even level for the maximal order gives an even datum for a pair (L/K, xi) with L/K unramified, for each p'
+    - name: Langlands.LocalGL2.exists_unramDatum_of_twist
+      kind: theorem
+      status: proved
+      note: 'untwisting a datum by chi o det keeps the field of the pair'
+    - name: Langlands.LocalGL2.exists_unramPair_of_isUnramDihedral
+      kind: theorem
+      status: proved
+      note: 'an unramified dihedral supercuspidal that is not of level zero is the representation of a cuspidal type datum or an even datum for a pair with L/K unramified, for each p (BH 15-20)'
+    - name: Langlands.LocalGL2.exists_unramPair_of_mem_posUnramDihedralClasses
+      kind: theorem
+      status: proved
+      note: 'each class in posUnramDihedralClasses comes from a pair (L/K, xi) with L/K unramified, for each p'
     - name: Langlands.LocalGL2.ArtinTransferCompat
       kind: statement
       status: proved
