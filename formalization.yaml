@@ -3206,11 +3206,11 @@ status:
     - name: Langlands.LocalGL2.nonempty_tameDatum_of_isMinimal
       kind: theorem
       status: proved
-      note: 'Each minimal xi of odd level has a cuspidal type datum, for p odd and a level-one psi.'
+      note: 'Each minimal xi of odd level has a cuspidal type datum, for a tamely ramified separable L/K and a level-one psi. This includes the unramified pairs when p = 2.'
     - name: Langlands.LocalGL2.covered_of_odd_level
       kind: theorem
       status: proved
-      note: 'Each pair whose minimal part has odd level is covered by a datum, for p odd and a level-one psi.'
+      note: 'Each pair whose minimal part has odd level is covered by a datum, for a tamely ramified L/K and a level-one psi.'
     - name: Langlands.LocalGL2.CIndSupercuspidal
       kind: def
       status: proved

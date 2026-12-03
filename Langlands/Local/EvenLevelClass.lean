@@ -52,7 +52,7 @@ theorem nonempty_evenDatum (h2 : (2 : 𝓀[K]) ≠ 0) (P : TamePair K) (hP : ¬ 
   have heven : Even (level ξ₀) := by
     rcases Nat.even_or_odd (level ξ₀) with h | h
     · exact h
-    · exact absurd (covered_of_isMinimal h2 hψ P hξ h hχ heq) hP
+    · exact absurd (covered_of_isMinimal hψ P (Or.inl h2) hξ h hχ heq) hP
   have hn : 1 ≤ level ξ₀ := by
     by_contra hlt
     have hl : level ξ₀ = 0 := by omega
