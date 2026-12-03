@@ -9,7 +9,7 @@ import Langlands.Local.LevelZeroUncovered
 /-!
 # Data of even level
 
-Let $p \ne 2$ and let $(L/K, \xi)$ be a pair with $\xi = \xi_0 \otimes \chi_L$ for a minimal character $\xi_0$ of even level $n = 2m \ge 2$. An *even datum* for $(L/K, \xi)$ records the choices that give the representation $\pi_\xi$ of BH §19.3: a character $\psi$ of $K$ of level one, an adapted basis $v$ of $L$, an element $\alpha$ compatible with $\xi_0$, and a normalized type $\Lambda_0$ of $J_\alpha = L^\times U^m_{\mathfrak{A}}$. The representation of the datum is $(c\text{-}\mathrm{Ind}_{J_\alpha}^{GL_2(K)} \Lambda_0) \otimes (\chi \circ \det)$.
+Let $(L/K, \xi)$ be a pair with $\xi = \xi_0 \otimes \chi_L$ for a minimal character $\xi_0$ of even level $n = 2m \ge 2$. An *even datum* for $(L/K, \xi)$ records the choices that give the representation $\pi_\xi$ of BH §19.3: a character $\psi$ of $K$ of level one, an adapted basis $v$ of $L$, an element $\alpha$ compatible with $\xi_0$, and a normalized type $\Lambda_0$ of $J_\alpha = L^\times U^m_{\mathfrak{A}}$. The representation of the datum is $(c\text{-}\mathrm{Ind}_{J_\alpha}^{GL_2(K)} \Lambda_0) \otimes (\chi \circ \det)$.
 
 ## Main definitions
 
@@ -201,15 +201,14 @@ end EvenDatum
 
 variable {L : IntermediateField K (AlgebraicClosure K)} [Algebra.IsQuadraticExtension K L]
 
-/-- **Data of even level exist** (BH §19.3). Let $2 \ne 0$ in $k_K$, let $\psi$ be a character of $K$ of level one and let $\xi_0$ be a minimal character of $L^\times$ of even level $n \ge 2$. There is an even datum for $(L/K, \xi_0)$. -/
-theorem EvenDatum.nonempty_of_isMinimal (h2 : (2 : 𝓀[K]) ≠ 0) {ψ : AddChar K ℂ}
-    (hψ : IsConductor ψ (-1)) {ξ₀ : Lˣ →* ℂˣ} (hξ : IsMinimal K L ξ₀) (heven : Even (level ξ₀))
+/-- **Data of even level exist** (BH §19.3). Let $L/K$ be tamely ramified and separable, let $\psi$ be a character of $K$ of level one and let $\xi_0$ be a minimal character of $L^\times$ of even level $n \ge 2$. There is an even datum for $(L/K, \xi_0)$. -/
+theorem EvenDatum.nonempty_of_isMinimal [Algebra.IsSeparable K L] (ht : IsTameQuadratic K L)
+    {ψ : AddChar K ℂ} (hψ : IsConductor ψ (-1)) {ξ₀ : Lˣ →* ℂˣ} (hξ : IsMinimal K L ξ₀) (heven : Even (level ξ₀))
     (hn : 1 ≤ level ξ₀) : Nonempty (EvenDatum K L ξ₀) := by
-  have := isSeparable_of_two_ne_zero K L (two_ne_zero_of_residue h2)
-  obtain ⟨α, hα0, hord, hαξ⟩ := hξ.admissible.exists_alpha (Or.inl h2) hψ hn
+  obtain ⟨α, hα0, hord, hαξ⟩ := hξ.admissible.exists_alpha ht hψ hn
   have hcomp : IsCompatible ψ (level ξ₀) α ξ₀ := fun y hy =>
     hαξ _ (mem_unitFilt.1 hy).2 y (by ring)
-  have hu := hξ.isUnramifiedExt_of_even h2 heven
+  have hu := hξ.isUnramifiedExt_of_even ht heven
   have hα := (isSimpleStratum_unramBasis hu hn hord
     (hξ.alpha_not_mem hu hψ hn (mem_ordBall_of_le hα0 hord.ge) hαξ)).mem
   have hmin := hξ.isMinimalElt_unram hu hψ hn hα0 hord hαξ
@@ -220,7 +219,7 @@ theorem EvenDatum.nonempty_of_isMinimal (h2 : (2 : 𝓀[K]) ≠ 0) {ψ : AddChar
     obtain ⟨k, hk⟩ := heven
     omega
   obtain ⟨W, _, _, Λ, hfd, hirr, hirr1, hθ, hz, hd⟩ := exists_evenType_detNormal
-    (isAdapted_unramBasis hu) ψ hψ hα ξ₀ hcomp (Or.inl h2) hmin hn2 hm
+    (isAdapted_unramBasis hu) ψ hψ hα ξ₀ hcomp (Or.inr hu) hmin hn2 hm
   exact ⟨{
     ψ := ψ
     hψ := hψ
@@ -248,12 +247,12 @@ theorem EvenDatum.nonempty_of_isMinimal (h2 : (2 : 𝓀[K]) ≠ 0) {ψ : AddChar
     central := hz
     det := hd }⟩
 
-/-- **Data of even level exist for twists** (BH §19.3). Let $2 \ne 0$ in $k_K$, let $\psi$ be a character of $K$ of level one, let $\xi_0$ be minimal of even level $n \ge 2$ and $\chi$ a smooth character of $K^\times$. There is an even datum for $(L/K, \xi_0 \otimes \chi_L)$. -/
-theorem EvenDatum.nonempty_of_twistChar (h2 : (2 : 𝓀[K]) ≠ 0) {ψ : AddChar K ℂ}
-    (hψ : IsConductor ψ (-1)) {ξ₀ : Lˣ →* ℂˣ} (hξ : IsMinimal K L ξ₀) (heven : Even (level ξ₀))
+/-- **Data of even level exist for twists** (BH §19.3). Let $L/K$ be tamely ramified and separable, let $\psi$ be a character of $K$ of level one, let $\xi_0$ be minimal of even level $n \ge 2$ and $\chi$ a smooth character of $K^\times$. There is an even datum for $(L/K, \xi_0 \otimes \chi_L)$. -/
+theorem EvenDatum.nonempty_of_twistChar [Algebra.IsSeparable K L] (ht : IsTameQuadratic K L)
+    {ψ : AddChar K ℂ} (hψ : IsConductor ψ (-1)) {ξ₀ : Lˣ →* ℂˣ} (hξ : IsMinimal K L ξ₀) (heven : Even (level ξ₀))
     (hn : 1 ≤ level ξ₀) {χ : Kˣ →* ℂˣ} (hχ : IsSmoothChar K χ) :
     Nonempty (EvenDatum K L (twistChar K L ξ₀ χ)) := by
-  obtain ⟨D⟩ := EvenDatum.nonempty_of_isMinimal h2 hψ hξ heven hn
+  obtain ⟨D⟩ := EvenDatum.nonempty_of_isMinimal ht hψ hξ heven hn
   exact ⟨D.twist χ hχ⟩
 
 end Langlands.LocalGL2

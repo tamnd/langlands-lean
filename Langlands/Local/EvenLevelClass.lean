@@ -8,7 +8,7 @@ import Langlands.Local.LevelZeroUncovered
 /-!
 # The class of a pair of even level
 
-Let $p \ne 2$. A tame pair $(L/K, \xi)$ that is not covered and not of level zero has an even datum. The class $\pi_\xi$ of the representation of a datum does not depend on the datum, and these classes satisfy the twist and contragredient rules (BH §19.3). With the pairs of level zero, this gives `Langlands.LocalGL2.UncoveredConstruction`. The lemmas on the class of a datum hold for each $p$, because the field of an even datum is unramified (`Langlands.LocalGL2.EvenDatum.isUnramifiedExt`).
+A pair $(L/K, \xi)$ with $L/K$ tamely ramified that is not covered and not of level zero has an even datum. For $p = 2$ this applies to the unramified pairs. The class $\pi_\xi$ of the representation of a datum does not depend on the datum, and these classes satisfy the twist and contragredient rules (BH §19.3). With the pairs of level zero, this gives `Langlands.LocalGL2.UncoveredConstruction` when $p \ne 2$. The lemmas on the class of a datum hold for each $p$, because the field of an even datum is unramified (`Langlands.LocalGL2.EvenDatum.isUnramifiedExt`).
 
 ## Main definitions
 
@@ -44,15 +44,15 @@ variable {K : Type u} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarch
 
 namespace TamePair
 
-/-- **Even data exist** (BH §19.3). Let $2 \ne 0$ in $k_K$. A pair that is not covered and not of level zero has an even datum. -/
-theorem nonempty_evenDatum (h2 : (2 : 𝓀[K]) ≠ 0) (P : TamePair K) (hP : ¬ Covered K P)
+/-- **Even data exist** (BH §19.3). Let $L/K$ be tamely ramified. A pair $(L/K, \xi)$ that is not covered and not of level zero has an even datum. -/
+theorem nonempty_evenDatum (P : TamePair K) (ht : IsTameQuadratic K P.L) (hP : ¬ Covered K P)
     (h0 : ¬ P.IsLevelZero) : Nonempty (EvenDatum K P.L P.ξ) := by
   obtain ⟨ψ, hψ⟩ := exists_isConductor_neg_one (K := K)
   obtain ⟨ξ₀, hξ, χ, hχ, heq⟩ := P.adm.exists_isMinimal_twistChar
   have heven : Even (level ξ₀) := by
     rcases Nat.even_or_odd (level ξ₀) with h | h
     · exact h
-    · exact absurd (covered_of_isMinimal hψ P (Or.inl h2) hξ h hχ heq) hP
+    · exact absurd (covered_of_isMinimal hψ P ht hξ h hχ heq) hP
   have hn : 1 ≤ level ξ₀ := by
     by_contra hlt
     have hl : level ξ₀ = 0 := by omega
@@ -61,9 +61,9 @@ theorem nonempty_evenDatum (h2 : (2 : 𝓀[K]) ≠ 0) (P : TamePair K) (hP : ¬ 
       have e : χ * χ⁻¹ = 1 := MonoidHom.ext fun x => by simp
       rw [heq, twistChar_twistChar, e, twistChar_one]
       exact hξ.isLevelZeroMinimal hl
-    · exact hP (covered_of_isTotallyRamifiedExt h2 hψ P hr)
+    · exact hP (covered_of_isTotallyRamifiedExt (ht.two_ne_zero_of_isTotallyRamifiedExt hr) hψ P hr)
   rw [heq]
-  exact EvenDatum.nonempty_of_twistChar h2 hψ hξ heven hn hχ
+  exact EvenDatum.nonempty_of_twistChar ht hψ hξ heven hn hχ
 
 /-- The representation of a chosen even datum, as an irreducible admissible representation. -/
 noncomputable def evenRep (P : TamePair K) (h : Nonempty (EvenDatum K P.L P.ξ)) :
@@ -144,7 +144,7 @@ theorem evenParam_of_nonempty (x₀ : IrrSmooth (GL (Fin 2) K)) {P : TamePair K}
 theorem uncoveredConstruction_evenParam (h2 : (2 : 𝓀[K]) ≠ 0) (x₀ : IrrSmooth (GL (Fin 2) K)) :
     UncoveredConstruction K (withLevelZero (evenParam x₀)) := by
   refine uncoveredConstruction_withLevelZero h2 fun P hP h0 => ?_
-  have h := P.nonempty_evenDatum h2 hP h0
+  have h := P.nonempty_evenDatum (Or.inl h2) hP h0
   rw [evenParam_of_nonempty x₀ h]
   refine ⟨TamePair.evenClass_mem_scClasses h, TamePair.hasCentralChar_of_mk_eq_evenClass h,
     fun χ hχ y hy => ?_, fun y hy => ?_⟩
