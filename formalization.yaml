@@ -2751,6 +2751,26 @@ status:
       kind: theorem
       status: proved
       note: 'for pairs with tame fields, sigma(P) iso sigma(Q) iff P iso Q, for each p (Bushnell and Henniart, 34.1)'
+    - name: Langlands.LocalGL2.unramQuadChar_normUnits
+      kind: theorem
+      status: proved
+      note: 'for L/K unramified, kappa_u is trivial on the norms from L^x, for each p'
+    - name: Langlands.LocalGL2.twistChar_unramQuadChar
+      kind: theorem
+      status: proved
+      note: 'for L/K unramified, xi twisted by kappa_u o N is xi, for each p'
+    - name: Langlands.LocalGL2.TamePair.isTwist_param_self
+      kind: theorem
+      status: proved
+      note: 'for L/K unramified, sigma(P) twisted by the character of W_K for kappa_u is sigma(P), for each p'
+    - name: Langlands.LocalGL2.TamePair.isUnramImprimitive_param
+      kind: theorem
+      status: proved
+      note: 'the class of sigma(P) is unramified imprimitive when L/K is unramified, for each p'
+    - name: Langlands.LocalGL2.TamePair.isImprimitive_param
+      kind: theorem
+      status: proved
+      note: 'the class of sigma(P) is imprimitive when L/K is unramified, for each p'
     - name: Langlands.LocalGL2.ArtinTransferCompat
       kind: statement
       status: proved
