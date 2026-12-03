@@ -413,13 +413,13 @@ theorem algebraMap_disc_leftMulMatrix (v : Module.Basis (Fin 2) F E) (x : E) :
     algebraMap_trace_eq_add, algebraMap_norm_eq_mul, map_ofNat]
   ring
 
-/-- **The discriminant of a minimal element has a large order.** Let $2 \ne 0$ in $k_F$, let $v$ be adapted to $\mathfrak{A}$ and let $\alpha$ be minimal of level $n$. Then the discriminant $d$ of $M(\alpha)$ is not $0$, and $e_{\mathfrak{A}} \, \mathrm{ord}_F(d) \le -2n$. -/
-theorem disc_ne_zero_and_ord_le (h2 : (2 : 𝓀[F]) ≠ 0) {A : ChainOrder}
+/-- **The discriminant of a minimal element has a large order.** Let $E/F$ be tamely ramified, let $v$ be adapted to $\mathfrak{A}$ and let $\alpha$ be minimal of level $n$. Then the discriminant $d$ of $M(\alpha)$ is not $0$, and $e_{\mathfrak{A}} \, \mathrm{ord}_F(d) \le -2n$. -/
+theorem disc_ne_zero_and_ord_le (ht : IsTameQuadratic F E) {A : ChainOrder}
     {v : Module.Basis (Fin 2) F E} (hv : IsAdapted A v) {n : ℕ} {α : E} (hα : IsMinimalElt F n α) :
     (Algebra.leftMulMatrix v α).trace ^ 2 - 4 * (Algebra.leftMulMatrix v α).det ≠ 0 ∧
       A.e * ord F ((Algebra.leftMulMatrix v α).trace ^ 2 - 4 * (Algebra.leftMulMatrix v α).det) ≤
         -(2 * n) := by
-  have hn := hα.sub_galConj_not_mem (Or.inl h2)
+  have hn := hα.sub_galConj_not_mem ht
   have h0 : α - galConj F E α ≠ 0 := fun h => hn (h ▸ zero_mem_ordBall _)
   have ho : ord E (α - galConj F E α) ≤ -n := by
     by_contra hc
@@ -434,8 +434,8 @@ theorem disc_ne_zero_and_ord_le (h2 : (2 : 𝓀[F]) ≠ 0) {A : ChainOrder}
   rw [ord_algebraMap_eq, hv.ramIdx_eq, pow_two (α - galConj F E α), ord_mul h0 h0] at this
   omega
 
-/-- **The intertwining element conjugates $\beta$ near $\alpha$ or near $\sigma(\alpha)$.** Let $2 \ne 0$ in $k_F$, let $v$ be adapted to $\mathfrak{A}$, let $\alpha$ be minimal of level $n$ and let $m \le n + 1$. Let $g \in GL_2(F)$ and $\beta \in E$ with $g^{-1} \beta g - \alpha \in \mathfrak{P}^{1-m}_{\mathfrak{A}}$. Then $\beta - \alpha$ or $\beta - \sigma(\alpha)$ lies in $\mathfrak{p}^{1-m}_E$. The proof applies the equation of Cayley and Hamilton for $B = g^{-1} \beta g$ to $\alpha = B - Z$. This gives $(\alpha - \beta)(\alpha - \sigma(\beta)) \in \mathfrak{p}^{1-m-n}_E$. Since $\alpha - \sigma(\alpha) \notin \mathfrak{p}^{1-n}_E$, one factor lies in $\mathfrak{p}^{1-m}_E$. -/
-theorem sub_mem_or_sub_galConj_mem (h2 : (2 : 𝓀[F]) ≠ 0) {A : ChainOrder}
+/-- **The intertwining element conjugates $\beta$ near $\alpha$ or near $\sigma(\alpha)$.** Let $E/F$ be tamely ramified, let $v$ be adapted to $\mathfrak{A}$, let $\alpha$ be minimal of level $n$ and let $m \le n + 1$. Let $g \in GL_2(F)$ and $\beta \in E$ with $g^{-1} \beta g - \alpha \in \mathfrak{P}^{1-m}_{\mathfrak{A}}$. Then $\beta - \alpha$ or $\beta - \sigma(\alpha)$ lies in $\mathfrak{p}^{1-m}_E$. The proof applies the equation of Cayley and Hamilton for $B = g^{-1} \beta g$ to $\alpha = B - Z$. This gives $(\alpha - \beta)(\alpha - \sigma(\beta)) \in \mathfrak{p}^{1-m-n}_E$. Since $\alpha - \sigma(\alpha) \notin \mathfrak{p}^{1-n}_E$, one factor lies in $\mathfrak{p}^{1-m}_E$. -/
+theorem sub_mem_or_sub_galConj_mem (ht : IsTameQuadratic F E) {A : ChainOrder}
     {v : Module.Basis (Fin 2) F E} (hv : IsAdapted A v) {n m : ℕ} {α β : E}
     (hα : IsMinimalElt F n α) (hmn : m ≤ n + 1) {g : GL (Fin 2) F}
     (hZ : ((g⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) * Algebra.leftMulMatrix v β *
@@ -491,7 +491,7 @@ theorem sub_mem_or_sub_galConj_mem (h2 : (2 : 𝓀[F]) ≠ 0) {A : ChainOrder}
       rw [e1]
       exact mul_mem_radPow (add_mem hB (adjugate_mem_radPow hB)) hZ
     exact add_mem (sub_mem (sub_mem h1 h2) h3) h4
-  have hσ := hα.sub_galConj_not_mem (Or.inl h2)
+  have hσ := hα.sub_galConj_not_mem ht
   by_contra hcon
   rw [not_or] at hcon
   obtain ⟨ha, hb⟩ := hcon
@@ -652,7 +652,7 @@ theorem typeNormalizerSameBasisIso_holds : TypeNormalizerSameBasisIso K := by
     exact hmem
   have hmn : m ≤ level D.ξ₀ + 1 := by omega
   have hjr : ((m : ℕ) : ℤ) - (level D.ξ₀ : ℤ) = 1 - m := by omega
-  rcases sub_mem_or_sub_galConj_mem h2 D.hv D.minElt hmn hZ with h | h
+  rcases sub_mem_or_sub_galConj_mem (Or.inl h2) D.hv D.minElt hmn hZ with h | h
   · refine ⟨AlgEquiv.refl, ?_⟩
     have hgJ : g ∈ D.J := by
       refine (D.hv.mem_jGroup_iff_conj_sub_mem D.minElt hm1 g).2 ⟨hgN, ?_⟩
@@ -734,7 +734,7 @@ theorem typeNormalizerRamifiedField_holds : TypeNormalizerRamifiedField K := by
   have hZm : Z ∈ radPow K D.A (1 - m) := by
     rw [hZ, sub_right_comm]
     exact hmem
-  obtain ⟨hd0, hdo⟩ := disc_ne_zero_and_ord_le h2 D.hv D.minElt
+  obtain ⟨hd0, hdo⟩ := disc_ne_zero_and_ord_le (Or.inl h2) D.hv D.minElt
   rw [hI] at hdo
   have hdo' : ord K (X.trace ^ 2 - 4 * X.det) ≤ -(n : ℤ) := by
     have he : ChainOrder.iwahori.e = 2 := rfl

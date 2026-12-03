@@ -321,7 +321,7 @@ theorem exists_eq_comp_of_iso_of_eq_basis (h2 : (2 : 𝓀[K]) ≠ 0) [Algebra.Is
   have hmn : m ≤ D.n + 1 := by omega
   have hjr : ((D.n / 2 : ℕ) : ℤ) - (D.n : ℤ) = 1 - m := by omega
   have hJJ := mem_J_iff_of_eq D D' hA hv hn
-  rcases sub_mem_or_sub_galConj_mem h2 D.hv D.minElt hmn hZ with h | h
+  rcases sub_mem_or_sub_galConj_mem (Or.inl h2) D.hv D.minElt hmn hZ with h | h
   · have hyJ : y ∈ D.J := by
       refine (D.hv.mem_jGroup_iff_conj_sub_mem D.minElt hm1 y).2 ⟨hyN, ?_⟩
       rw [hjr]

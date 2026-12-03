@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Helper lemmas for the type theory when p = 2. A basis adapted to the Iwahori order gives a totally ramified extension (`LocalGL2.IsAdapted.isTotallyRamifiedExt_of_iwahori`), and a tamely and totally ramified quadratic extension has p ne 2 (`LocalGL2.IsTameQuadratic.two_ne_zero_of_isTotallyRamifiedExt`). `LocalGL2.disc_ne_zero_and_ord_le` and `LocalGL2.sub_mem_or_sub_galConj_mem` take `IsTameQuadratic` in place of p odd.
+
 ## v0.5.5 (2026-12-03)
 
 ### Added

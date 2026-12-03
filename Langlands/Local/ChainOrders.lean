@@ -35,6 +35,7 @@ Let $F$ be a nonarchimedean local field. This file defines the two chain orders 
 * `Langlands.LocalGL2.IsAdapted.mem_radPow_iff`: for an adapted basis, $\mathfrak{P}^n_{\mathfrak{A}}$ is the set of $Y$ with $Y \mathfrak{p}^N_E \subseteq \mathfrak{p}^{N+n}_E$ for all $N$.
 * `Langlands.LocalGL2.IsAdapted.leftMulMatrix_mem_radPow_iff`, `Langlands.LocalGL2.IsAdapted.embGL_mem_unitsFilt_iff`, `Langlands.LocalGL2.IsAdapted.embGL_mem_normalizer`: $\mathfrak{P}^n_{\mathfrak{A}} \cap E = \mathfrak{p}^n_E$, $U^n_{\mathfrak{A}} \cap E^\times = U^n_E$, and $E^\times \subseteq \mathfrak{K}_{\mathfrak{A}}$.
 * `Langlands.LocalGL2.isAdapted_ramBasis`: for ramified $E/F$, the basis $(\varpi_E, 1)$ is adapted to $\mathfrak{J}$.
+* `Langlands.LocalGL2.IsAdapted.isTotallyRamifiedExt_of_iwahori`: if a basis of $E$ is adapted to $\mathfrak{J}$, then $E/F$ is totally ramified.
 * `Langlands.LocalGL2.IsAdapted.isSimpleStratum`, `Langlands.LocalGL2.isSimpleStratum_ramBasis`: if $\alpha \in E \setminus F$, $\mathrm{ord}_E(\alpha) = -n$ and $n$ is prime to $e$, then $(\mathfrak{A}_E, n, \alpha)$ is simple. For ramified $E/F$ and odd $n$ the condition $\alpha \notin F$ is automatic.
 * `Langlands.LocalGL2.psiAlphaFun_embGL`: on $E^\times$, $\psi_\alpha(y) = \psi(\mathrm{tr}_{E/F}(\alpha(y - 1)))$.
 
@@ -1101,6 +1102,12 @@ theorem linearIndependent_unif_one (he : 2 ≤ ramIdx F E) :
 /-- If $E/F$ is totally ramified, then $e(E|F) \ge 2$. -/
 theorem two_le_ramIdx (hr : IsTotallyRamifiedExt F E) : 2 ≤ ramIdx F E := by
   rw [isTotallyRamifiedExt_iff_ramIdx.1 hr]
+
+/-- **A basis adapted to the Iwahori order.** If a basis of $E$ over $F$ is adapted to $\mathfrak{J}$, then $E/F$ is totally ramified, because $e(E|F) = e_{\mathfrak{J}} = 2$. -/
+theorem IsAdapted.isTotallyRamifiedExt_of_iwahori {v : Module.Basis (Fin 2) F E}
+    (hv : IsAdapted iwahori v) : IsTotallyRamifiedExt F E := by
+  rw [isTotallyRamifiedExt_iff_ramIdx, hv.ramIdx_eq]
+  rfl
 
 variable [Algebra.IsQuadraticExtension F E]
 
