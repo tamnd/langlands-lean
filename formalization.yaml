@@ -4407,6 +4407,10 @@ status:
       kind: theorem
       status: proved
       note: 'If $\alpha \in \mathfrak{P}^{-n}_{\mathfrak{M}}$ has a discriminant that is not a square modulo $\mathfrak{p}^{1-2n}_F$, then so has each $\beta$ with $\alpha - \beta \in \mathfrak{P}^{1-n}_{\mathfrak{M}}$.'
+    - name: Langlands.LocalGL2.charPoly_transfer
+      kind: theorem
+      status: proved
+      note: 'If the characteristic polynomial of $\alpha \in \mathfrak{P}^{-n}_{\mathfrak{M}}$ has no root in $\mathfrak{p}^{-n}_F$ modulo $\mathfrak{p}^{1-2n}_F$, then the same holds for each $\beta$ with $\alpha - \beta \in \mathfrak{P}^{1-n}_{\mathfrak{M}}$.'
     - name: Langlands.LocalGL2.corner_transfer
       kind: theorem
       status: proved
