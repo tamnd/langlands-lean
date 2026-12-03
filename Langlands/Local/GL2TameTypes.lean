@@ -35,7 +35,7 @@ A cuspidal type datum for an admissible pair $(L/K, \xi)$ is a factorization $\x
 * `Langlands.LocalGL2.TameDatum.isIrreducible`: the representation of a datum is irreducible.
 * `Langlands.LocalGL2.TameDatum.hasCentralChar`: its central character is $\xi|_{K^\times}$.
 * `Langlands.LocalGL2.TameDatum.iso_twist`: its twist by $\chi \circ \det$ is the representation of the twisted datum.
-* `Langlands.LocalGL2.nonempty_tameDatum_of_isMinimal`: a minimal character of odd level has a datum.
+* `Langlands.LocalGL2.nonempty_tameDatum_of_isMinimal`: a minimal character of odd level has a datum. The extension must be tamely ramified and separable, so the result holds for unramified pairs when p = 2.
 * `Langlands.LocalGL2.covered_of_isTotallyRamifiedExt`, `Langlands.LocalGL2.covered_of_odd_level`: the ramified pairs and the pairs of odd minimal level are covered.
 * `Langlands.LocalGL2.tameParametrizationGL2_of_inputs`: `Langlands.LocalGL2.TameTypeInputs` gives `Langlands.LocalGL2.TameParametrizationGL2`.
 * `Langlands.LocalGL2.gl2OddInputs_of_tameTypeInputs`: it gives the field `tame` of `Langlands.LocalGL2.GL2OddInputs`.
@@ -393,16 +393,15 @@ section Existence
 
 variable {K : Type u} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
 
-/-- **Minimal pairs of odd level have a datum** (BH §15 and §19). Let $2 \ne 0$ in $k_K$, and let $\psi$ be a character of $K$ of level one. If $\xi$ is a minimal character of $L^\times$ of odd level, then there is a cuspidal type datum for $(L/K, \xi)$, with $\chi = 1$. -/
-theorem nonempty_tameDatum_of_isMinimal (h2 : (2 : 𝓀[K]) ≠ 0) {ψ : AddChar K ℂ}
-    (hψ : IsConductor ψ (-1)) {L : IntermediateField K (AlgebraicClosure K)}
-    [Algebra.IsQuadraticExtension K L] {ξ : Lˣ →* ℂˣ} (hξ : IsMinimal K L ξ)
+/-- **Minimal pairs of odd level have a datum** (BH §15 and §19). Let $L/K$ be tamely ramified and separable, and let $\psi$ be a character of $K$ of level one. If $\xi$ is a minimal character of $L^\times$ of odd level, then there is a cuspidal type datum for $(L/K, \xi)$, with $\chi = 1$. -/
+theorem nonempty_tameDatum_of_isMinimal {ψ : AddChar K ℂ} (hψ : IsConductor ψ (-1))
+    {L : IntermediateField K (AlgebraicClosure K)} [Algebra.IsQuadraticExtension K L]
+    [Algebra.IsSeparable K L] (ht : IsTameQuadratic K L) {ξ : Lˣ →* ℂˣ} (hξ : IsMinimal K L ξ)
     (hodd : Odd (level ξ)) : Nonempty (TameDatum K L ξ) := by
-  have := isSeparable_of_two_ne_zero K L (two_ne_zero_of_residue h2)
   have hn : 1 ≤ level ξ := by
     obtain ⟨k, hk⟩ := hodd
     omega
-  obtain ⟨α, hα0, hord, hαξ⟩ := hξ.admissible.exists_alpha (Or.inl h2) hψ hn
+  obtain ⟨α, hα0, hord, hαξ⟩ := hξ.admissible.exists_alpha ht hψ hn
   have hcomp : IsCompatible ψ (level ξ) α ξ := fun y hy =>
     hαξ _ (mem_unitFilt.1 hy).2 y (by ring)
   rcases isUnramifiedExt_or_isTotallyRamifiedExt (F := K) (E := L) with hu | hr
@@ -499,10 +498,10 @@ theorem Covered.of_iso {P Q : TamePair K} (h : Covered K P) (hPQ : P.Iso Q) : Co
   exact ⟨R, hR.trans hPQ, hD⟩
 
 /-- **Pairs that are twists of minimal pairs of odd level are covered** (BH §19). -/
-theorem covered_of_isMinimal (h2 : (2 : 𝓀[K]) ≠ 0) {ψ : AddChar K ℂ} (hψ : IsConductor ψ (-1))
-    (P : TamePair K) {ξ₀ : P.Lˣ →* ℂˣ} (hξ : IsMinimal K P.L ξ₀) (hodd : Odd (level ξ₀))
+theorem covered_of_isMinimal {ψ : AddChar K ℂ} (hψ : IsConductor ψ (-1)) (P : TamePair K)
+    (ht : IsTameQuadratic K P.L) {ξ₀ : P.Lˣ →* ℂˣ} (hξ : IsMinimal K P.L ξ₀) (hodd : Odd (level ξ₀))
     {χ : Kˣ →* ℂˣ} (hχ : IsSmoothChar K χ) (heq : P.ξ = twistChar K P.L ξ₀ χ) : Covered K P := by
-  obtain ⟨D⟩ := nonempty_tameDatum_of_isMinimal h2 hψ hξ hodd
+  obtain ⟨D⟩ := nonempty_tameDatum_of_isMinimal hψ ht hξ hodd
   have D' := D.twist χ hχ
   rw [← heq] at D'
   exact covered_of_datum D'
@@ -512,14 +511,14 @@ theorem covered_of_isTotallyRamifiedExt (h2 : (2 : 𝓀[K]) ≠ 0) {ψ : AddChar
     (hψ : IsConductor ψ (-1)) (P : TamePair K) (hr : IsTotallyRamifiedExt K P.L) :
     Covered K P := by
   obtain ⟨ξ₀, hξ, χ, hχ, heq⟩ := P.adm.exists_isMinimal_twistChar
-  exact covered_of_isMinimal h2 hψ P hξ (hξ.odd_level (Or.inl h2) hr) hχ heq
+  exact covered_of_isMinimal hψ P (Or.inl h2) hξ (hξ.odd_level (Or.inl h2) hr) hχ heq
 
-/-- **Unramified pairs of odd level are covered** (BH §19). Let $2 \ne 0$ in $k_K$ and let $\psi$ be a character of $K$ of level one. A pair $(L/K, \xi)$ with $\xi = \xi_0 \otimes \chi_L$ for a minimal $\xi_0$ of odd level is covered. With `covered_of_isTotallyRamifiedExt`, only the unramified pairs whose minimal part has even level, or level zero, can fail to be covered. -/
-theorem covered_of_odd_level (h2 : (2 : 𝓀[K]) ≠ 0) {ψ : AddChar K ℂ} (hψ : IsConductor ψ (-1))
-    (P : TamePair K) (h : ∃ ξ₀ : P.Lˣ →* ℂˣ, IsMinimal K P.L ξ₀ ∧ Odd (level ξ₀) ∧
+/-- **Unramified pairs of odd level are covered** (BH §19). Let $L/K$ be tamely ramified and let $\psi$ be a character of $K$ of level one. A pair $(L/K, \xi)$ with $\xi = \xi_0 \otimes \chi_L$ for a minimal $\xi_0$ of odd level is covered. With `covered_of_isTotallyRamifiedExt`, only the unramified pairs whose minimal part has even level, or level zero, can fail to be covered. -/
+theorem covered_of_odd_level {ψ : AddChar K ℂ} (hψ : IsConductor ψ (-1)) (P : TamePair K)
+    (ht : IsTameQuadratic K P.L) (h : ∃ ξ₀ : P.Lˣ →* ℂˣ, IsMinimal K P.L ξ₀ ∧ Odd (level ξ₀) ∧
       ∃ χ : Kˣ →* ℂˣ, IsSmoothChar K χ ∧ P.ξ = twistChar K P.L ξ₀ χ) : Covered K P := by
   obtain ⟨ξ₀, hξ, hodd, χ, hχ, heq⟩ := h
-  exact covered_of_isMinimal h2 hψ P hξ hodd hχ heq
+  exact covered_of_isMinimal hψ P ht hξ hodd hχ heq
 
 end Pairs
 
