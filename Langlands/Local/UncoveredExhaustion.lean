@@ -152,7 +152,7 @@ theorem exhaustion_evenParam (h2 : (2 : 𝓀[K]) ≠ 0) (x₀ : IrrSmooth (GL (F
       refine ⟨P.twist χ⁻¹ hχ', TamePair.not_covered_of_evenDatum D', ?_⟩
       rw [withLevelZero_of_not_isLevelZero _ (TamePair.not_isLevelZero_of_evenDatum D'),
         evenParam_of_nonempty x₀ ⟨D'⟩]
-      refine ((TamePair.mk_eq_evenClass_iff h2 ⟨D'⟩ D' π).2 ?_).symm
+      refine ((TamePair.mk_eq_evenClass_iff ⟨D'⟩ D' π).2 ?_).symm
       exact (iso_twist_detChar_inv hχ e).trans (D.twist_rep_iso χ⁻¹ hχ')
     · left
       exact exists_datum_of_twist hχ (exists_datum_of_maximal_odd h2 hψ hirr hadm hn ho hα hD hc)

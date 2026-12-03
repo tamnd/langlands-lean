@@ -9,7 +9,7 @@ import Langlands.Local.TypeIndependent
 /-!
 # Rebasing an even datum
 
-Let $p \ne 2$. An even datum for $(L/K, \xi)$ can be moved to any other basis of $L$ adapted to its chain order, by conjugating the group $J$ and the type $\Lambda_0$ by the change of basis. The representation does not change up to isomorphism. With `Langlands.LocalGL2.EvenDatum.rep_iso_of_eq_basis`, any two even data for $(L/K, \xi)$ give isomorphic representations.
+An even datum for $(L/K, \xi)$ can be moved to any other basis of $L$ adapted to its chain order, by conjugating the group $J$ and the type $\Lambda_0$ by the change of basis. The representation does not change up to isomorphism. With `Langlands.LocalGL2.EvenDatum.rep_iso_of_eq_basis`, any two even data for $(L/K, \xi)$ give isomorphic representations. The field of an even datum is unramified (`Langlands.LocalGL2.EvenDatum.isUnramifiedExt`), so the results hold for each residue characteristic, also for $p = 2$.
 
 ## Main definitions
 
@@ -228,11 +228,11 @@ theorem rebase_rep_iso (D : EvenDatum K L ξ) (w : Module.Basis (Fin 2) K L) (hw
 theorem A_eq (D D' : EvenDatum K L ξ) : D'.A = D.A :=
   ChainOrder.eq_of_e_eq (D'.hv.ramIdx_eq.symm.trans D.hv.ramIdx_eq)
 
-/-- **Independence for one pair** (BH §19.3). Let $p \ne 2$. Two even data for $(L/K, \xi)$ give isomorphic representations. -/
-theorem rep_iso (h2 : (2 : 𝓀[K]) ≠ 0) [Algebra.IsSeparable K L] (D D' : EvenDatum K L ξ) :
+/-- **Independence for one pair** (BH §19.3). Two even data for $(L/K, \xi)$ give isomorphic representations. -/
+theorem rep_iso [Algebra.IsSeparable K L] (D D' : EvenDatum K L ξ) :
     D.rep.Iso D'.rep := by
   have hw : IsAdapted D'.A D.v := (D.A_eq D') ▸ D.hv
-  exact (D.rep_iso_of_eq_basis h2 (D'.rebase D.v hw) (D.A_eq D') rfl).trans
+  exact (D.rep_iso_of_eq_basis (D'.rebase D.v hw) (D.A_eq D') rfl).trans
     (D'.rebase_rep_iso D.v hw).symm
 
 end EvenDatum

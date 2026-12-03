@@ -32,6 +32,7 @@ A cuspidal type datum for an admissible pair $(L/K, \xi)$ is a factorization $\x
 
 * `Langlands.iso_twist_cInd`: $(c\text{-}\mathrm{Ind}_J^G \Lambda) \otimes \theta \cong c\text{-}\mathrm{Ind}_J^G (\Lambda \cdot \theta|_J)$.
 * `Langlands.LocalGL2.IsMinimal.isMinimalElt_unram`: for an unramified minimal pair, each $\alpha$ for $\xi$ is a minimal element.
+* `Langlands.LocalGL2.IsMinimalElt.odd_of_ramIdx_eq_two`: over a ramified extension, a minimal element has odd level.
 * `Langlands.LocalGL2.TameDatum.isIrreducible`: the representation of a datum is irreducible.
 * `Langlands.LocalGL2.TameDatum.hasCentralChar`: its central character is $\xi|_{K^\times}$.
 * `Langlands.LocalGL2.TameDatum.iso_twist`: its twist by $\chi \circ \det$ is the representation of the twisted datum.
@@ -243,6 +244,36 @@ theorem IsMinimal.isMinimalElt_unram [Algebra.IsSeparable F E] (hu : IsUnramifie
     refine ordBall_anti ?_ (mul_mem_ordBall_add haE (mul_mem_ordBall_add hu'.2 hσ))
     omega
   rw [h4, mul_one, ← Algebra.smul_def, LinearMap.map_smul, smul_eq_mul]
+
+/-- **A minimal element over a ramified extension has odd level.** Write $n = 2k$. Then $\varpi_F^k \alpha$ is integral, so it is congruent to some $c \in \mathcal{O}_F$ modulo $\mathfrak{p}_E$, and $\alpha - c \varpi_F^{-k} \in \mathfrak{p}^{1-n}_E$. -/
+theorem IsMinimalElt.odd_of_ramIdx_eq_two {n : ℕ} {α : E} (hα : IsMinimalElt F n α)
+    (he : ramIdx F E = 2) : Odd n := by
+  by_contra hodd
+  obtain ⟨k, hk⟩ := Nat.not_odd_iff_even.1 hodd
+  have hr : IsTotallyRamifiedExt F E := isTotallyRamifiedExt_iff_ramIdx.2 he
+  set t : F := (unif F : F) ^ (k : ℤ) with ht
+  have ht0 : t ≠ 0 := zpow_ne_zero _ (Units.ne_zero _)
+  have hti : algebraMap F E t⁻¹ ∈ ordBall E (-(2 * k : ℤ)) := by
+    refine mem_ordBall_of_le ((map_ne_zero _).2 (inv_ne_zero ht0)) ?_
+    rw [ord_algebraMap_eq, he, ht, ← _root_.zpow_neg, ord_zpow, ord_unif]
+    omega
+  have hto : algebraMap F E t ∈ ordBall E (2 * k : ℤ) := by
+    refine mem_ordBall_of_le ((map_ne_zero _).2 ht0) ?_
+    rw [ord_algebraMap_eq, he, ht, ord_zpow, ord_unif]
+    omega
+  have hβ : α * algebraMap F E t ∈ ordBall E 0 := by
+    have := mul_mem_ordBall_add hα.1 hto
+    refine mem_ordBall_congr ?_ this
+    omega
+  obtain ⟨c, -, hc⟩ := exists_sub_mem_ordBall_one hr hβ
+  apply hα.2 (c * t⁻¹)
+  have h1 := mul_mem_ordBall_add hc hti
+  have e : (α * algebraMap F E t - algebraMap F E c) * algebraMap F E t⁻¹ =
+      α - algebraMap F E (c * t⁻¹) := by
+    rw [map_mul, sub_mul, mul_assoc, ← map_mul, mul_inv_cancel₀ ht0, map_one, mul_one]
+  rw [e] at h1
+  refine mem_ordBall_congr ?_ h1
+  omega
 
 end MinimalElement
 

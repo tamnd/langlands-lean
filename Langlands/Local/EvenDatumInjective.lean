@@ -8,7 +8,7 @@ import Langlands.Local.TypeNormalizerProps
 /-!
 # Injectivity on the pairs of even level
 
-Let $p \ne 2$. This file shows that the representations of even data for two pairs $P$ and $Q$ are isomorphic only when $P \cong Q$. So the map `evenParam x₀` is injective on the pairs of positive even level that are not covered, and `withLevelZero (evenParam x₀)` satisfies `UncoveredInjective` (BH §15.7 and §20.2).
+Let $p \ne 2$. This file shows that the representations of even data for two pairs $P$ and $Q$ are isomorphic only when $P \cong Q$. So the map `evenParam x₀` is injective on the pairs of positive even level that are not covered, and `withLevelZero (evenParam x₀)` satisfies `UncoveredInjective` (BH §15.7 and §20.2). The comparison of two data, `Langlands.LocalGL2.TamePair.iso_of_rep_iso`, holds for each $p$, because the field of an even datum is unramified (`Langlands.LocalGL2.EvenDatum.isUnramifiedExt`).
 
 ## Main results
 
@@ -171,7 +171,7 @@ theorem twist_embGL_of_mem_fJOne (D : EvenDatum K L ξ) {z : Lˣ}
   rw [D.Λ₀_embGL_of_mem_fJOne hz, smul_smul, detChar_embGL, D.apply_eq, Units.val_mul, mul_comm]
 
 /-- **Characters from an isomorphism of types** (BH 15.7 and 20.2). Let $D$ and $D'$ be even data for $(L/K, \xi)$ and $(L/K, \zeta)$ with the same chain order. Let $\sigma$ be a $K$-automorphism of $L$ and $b \in \mathfrak{K}_{\mathfrak{A}}$ with $b^{-1} \iota(z) b = \iota'(\sigma(z))$, and let $e$ be an isomorphism from the twisted type of $D$ to the twisted type of $D'$ conjugated by $b$. Then $\xi = \zeta \circ \sigma$. The characters $\xi$ and $\zeta \circ \sigma$ agree on $K^\times U^1_L$, because both types are scalar there. Their quotient has order prime to $p$ on $L^\times$, and the determinants show that its order divides the dimension $d$, a power of $p$. -/
-theorem eq_comp_of_equiv (h2 : (2 : 𝓀[K]) ≠ 0) {ζ : Lˣ →* ℂˣ} (D : EvenDatum K L ξ)
+theorem eq_comp_of_equiv {ζ : Lˣ →* ℂˣ} (D : EvenDatum K L ξ)
     (D' : EvenDatum K L ζ) (hA : D'.A = D.A) (σ : L ≃ₐ[K] L) {b : GL (Fin 2) K}
     (hbN : b ∈ normalizer K D.A) (hb : ∀ z : Lˣ, b⁻¹ * embGL D.v z * b = embGL D'.v (unitsMap σ z))
     (hJ : ∀ x : D.J, b⁻¹ * x * b ∈ D'.J) (e : D.W ≃ₗ[ℂ] D'.W)
@@ -230,7 +230,7 @@ theorem eq_comp_of_equiv (h2 : (2 : 𝓀[K]) ≠ 0) {ζ : Lˣ →* ℂˣ} (D : E
   obtain ⟨k, hk⟩ := D.exists_finrank_eq_pow
   have hcop : Nat.Coprime (Module.finrank ℂ D.W) M := by
     rw [hk]
-    exact Nat.Coprime.pow_left k (coprime_ringChar K L (Or.inl h2))
+    exact Nat.Coprime.pow_left k (coprime_ringChar K L (Or.inr D.isUnramifiedExt))
   ext1 z
   set q := ξ z * (ζ (unitsMap σ z))⁻¹ with hq
   have hqd : q ^ Module.finrank ℂ D.W = 1 := by
@@ -290,8 +290,8 @@ theorem mem_J_iff_of_eq {ζ : Lˣ →* ℂˣ} (D : EvenDatum K L ξ) (D' : EvenD
     rfl
   exact key D'.A D'.v D'.hv (D'.n / 2) hA hv (by rw [hn])
 
-/-- **Injectivity for one basis** (BH 15.7 and 20.2). Let $p \ne 2$ and let $D$ and $D'$ be even data for $(L/K, \xi)$ and $(L/K, \zeta)$ with the same basis. If $\pi_D \cong \pi_{D'}$, then $\xi = \zeta \circ \sigma$ for a $K$-automorphism $\sigma$ of $L$. An isomorphism gives $y$ and $T \ne 0$ that intertwine the twisted types. Then $y$ intertwines the strata, so the orders and the levels agree and $y$ normalizes the order. The congruence gives $\beta \in L$ with $y^{-1} \beta y - \alpha \in \mathfrak{P}^{-m}_{\mathfrak{A}}$. If $\beta - \alpha \in \mathfrak{p}^{-m}_L$, then $y \in J_\alpha$. If $\beta - \sigma(\alpha) \in \mathfrak{p}^{-m}_L$, then $b y \in J_\alpha$ for the change of basis $b$ from $v$ to $\sigma^{-1}(v)$. In both cases the Schur lemma and the comparison of the characters finish the proof. -/
-theorem exists_eq_comp_of_iso_of_eq_basis (h2 : (2 : 𝓀[K]) ≠ 0) [Algebra.IsSeparable K L]
+/-- **Injectivity for one basis** (BH 15.7 and 20.2). Let $D$ and $D'$ be even data for $(L/K, \xi)$ and $(L/K, \zeta)$ with the same basis. If $\pi_D \cong \pi_{D'}$, then $\xi = \zeta \circ \sigma$ for a $K$-automorphism $\sigma$ of $L$. An isomorphism gives $y$ and $T \ne 0$ that intertwine the twisted types. Then $y$ intertwines the strata, so the orders and the levels agree and $y$ normalizes the order. The congruence gives $\beta \in L$ with $y^{-1} \beta y - \alpha \in \mathfrak{P}^{-m}_{\mathfrak{A}}$. If $\beta - \alpha \in \mathfrak{p}^{-m}_L$, then $y \in J_\alpha$. If $\beta - \sigma(\alpha) \in \mathfrak{p}^{-m}_L$, then $b y \in J_\alpha$ for the change of basis $b$ from $v$ to $\sigma^{-1}(v)$. In both cases the Schur lemma and the comparison of the characters finish the proof. -/
+theorem exists_eq_comp_of_iso_of_eq_basis [Algebra.IsSeparable K L]
     {ζ : Lˣ →* ℂˣ}
     (D : EvenDatum K L ξ) (D' : EvenDatum K L ζ) (hv : D'.v = D.v) (e : D.rep.Iso D'.rep) :
     ∃ σ : L ≃ₐ[K] L, ξ = ζ.comp (unitsMap σ) := by
@@ -321,7 +321,7 @@ theorem exists_eq_comp_of_iso_of_eq_basis (h2 : (2 : 𝓀[K]) ≠ 0) [Algebra.Is
   have hmn : m ≤ D.n + 1 := by omega
   have hjr : ((D.n / 2 : ℕ) : ℤ) - (D.n : ℤ) = 1 - m := by omega
   have hJJ := mem_J_iff_of_eq D D' hA hv hn
-  rcases sub_mem_or_sub_galConj_mem (Or.inl h2) D.hv D.minElt hmn hZ with h | h
+  rcases sub_mem_or_sub_galConj_mem (Or.inr D.isUnramifiedExt) D.hv D.minElt hmn hZ with h | h
   · have hyJ : y ∈ D.J := by
       refine (D.hv.mem_jGroup_iff_conj_sub_mem D.minElt hm1 y).2 ⟨hyN, ?_⟩
       rw [hjr]
@@ -335,7 +335,7 @@ theorem exists_eq_comp_of_iso_of_eq_basis (h2 : (2 : 𝓀[K]) ≠ 0) [Algebra.Is
       abel
     obtain ⟨e, he⟩ := D.exists_equiv_of_intertwining D' (b := 1)
       (fun x => by rw [inv_one, one_mul, mul_one, hJJ]) (by rwa [one_mul]) hT hyT
-    refine ⟨AlgEquiv.refl, D.eq_comp_of_equiv h2 D' hA AlgEquiv.refl (one_mem _) (fun z => ?_)
+    refine ⟨AlgEquiv.refl, D.eq_comp_of_equiv D' hA AlgEquiv.refl (one_mem _) (fun z => ?_)
       (fun x => (hJJ _).2 (by rw [inv_one, one_mul, mul_one]; exact x.2)) e he⟩
     rw [inv_one, one_mul, mul_one, hv]
     exact congrArg (embGL D.v) (Units.ext rfl)
@@ -369,7 +369,7 @@ theorem exists_eq_comp_of_iso_of_eq_basis (h2 : (2 : 𝓀[K]) ≠ 0) [Algebra.Is
       abel
     obtain ⟨e, he⟩ := D.exists_equiv_of_intertwining D' (b := b)
       (fun x => (hbJ x).trans (hJJ _).symm) hbyJ hT hyT
-    refine ⟨σ, D.eq_comp_of_equiv h2 D' hA σ hb (fun z => ?_)
+    refine ⟨σ, D.eq_comp_of_equiv D' hA σ hb (fun z => ?_)
       (fun x => (hJJ _).2 ((hbJ x).1 x.2)) e he⟩
     rw [hbe, hv]
 
@@ -379,23 +379,19 @@ variable {K : Type u} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarch
 
 namespace TamePair
 
-/-- **Isomorphic representations come from isomorphic pairs** (BH 15.7 and 20.2). Let $p \ne 2$, and let $D$ and $D'$ be even data for the pairs $P$ and $Q$. If $\pi_D \cong \pi_{D'}$, then $P \cong Q$. Both extensions are unramified, so they are equal. Transport $D'$ to $P.L$ and change its basis to the basis of $D$, then apply the result for one basis. -/
-theorem iso_of_rep_iso (h2 : (2 : 𝓀[K]) ≠ 0) {P Q : TamePair K} (D : EvenDatum K P.L P.ξ)
+/-- **Isomorphic representations come from isomorphic pairs** (BH 15.7 and 20.2). Let $D$ and $D'$ be even data for the pairs $P$ and $Q$. If $\pi_D \cong \pi_{D'}$, then $P \cong Q$. Both extensions are unramified, so they are equal. Transport $D'$ to $P.L$ and change its basis to the basis of $D$, then apply the result for one basis. -/
+theorem iso_of_rep_iso {P Q : TamePair K} (D : EvenDatum K P.L P.ξ)
     (D' : EvenDatum K Q.L Q.ξ) (e : D.rep.Iso D'.rep) : P.Iso Q := by
   have : Algebra.IsSeparable K P.L := P.sep
   have : Algebra.IsSeparable K Q.L := Q.sep
-  have hev : ∀ {L : IntermediateField K (AlgebraicClosure K)} [Algebra.IsQuadraticExtension K L]
-      {ξ : Lˣ →* ℂˣ} (D : EvenDatum K L ξ), IsUnramifiedExt K L := fun D =>
-    IsMinimal.isUnramifiedExt_of_even h2 D.minimal
-      (by rw [D.level_eq]; exact ⟨D.n / 2, by have := D.even; omega⟩)
-  have hL : P.L = Q.L := uniqueUnramifiedQuad_holds P.L Q.L (hev D) (hev D')
+  have hL : P.L = Q.L := uniqueUnramifiedQuad_holds P.L Q.L D.isUnramifiedExt D'.isUnramifiedExt
   let j : P.L ≃ₐ[K] Q.L := IntermediateField.equivOfEq hL
   let D₁ := D'.transport j
   have hA : D₁.A = D.A := ChainOrder.eq_of_e_eq (D₁.hv.ramIdx_eq.symm.trans D.hv.ramIdx_eq)
   have hw : IsAdapted D₁.A D.v := by
     rw [hA]
     exact D.hv
-  obtain ⟨σ, hσ⟩ := EvenDatum.exists_eq_comp_of_iso_of_eq_basis h2 D (D₁.rebase D.v hw) rfl
+  obtain ⟨σ, hσ⟩ := EvenDatum.exists_eq_comp_of_iso_of_eq_basis D (D₁.rebase D.v hw) rfl
     (e.trans ((D'.transport_rep_iso j).trans (D₁.rebase_rep_iso D.v hw)))
   refine ⟨σ.trans j, ?_⟩
   rw [hσ]
@@ -411,10 +407,10 @@ theorem evenParam_eq_iff (h2 : (2 : 𝓀[K]) ≠ 0) (x₀ : IrrSmooth (GL (Fin 2
   have h' := Q.nonempty_evenDatum h2 hQ hQ0
   rw [evenParam_of_nonempty x₀ h, evenParam_of_nonempty x₀ h']
   refine ⟨fun heq => ?_, fun hPQ => ?_⟩
-  · exact TamePair.iso_of_rep_iso h2 h.some h'.some
-      ((TamePair.mk_eq_evenClass_iff h2 h' h'.some (P.evenRep h)).1 heq)
-  · exact (TamePair.mk_eq_evenClass_iff h2 h' h'.some (P.evenRep h)).2
-      (EvenDatum.rep_iso_of_iso h2 hPQ h.some h'.some)
+  · exact TamePair.iso_of_rep_iso h.some h'.some
+      ((TamePair.mk_eq_evenClass_iff h' h'.some (P.evenRep h)).1 heq)
+  · exact (TamePair.mk_eq_evenClass_iff h' h'.some (P.evenRep h)).2
+      (EvenDatum.rep_iso_of_iso hPQ h.some h'.some)
 
 /-- **`UncoveredInjective` for the map of even level** (BH 20.2). Let $p \ne 2$. The map that is $\pi_\xi$ of level zero on the pairs of level zero and `evenParam x₀` on the other pairs is injective on the pairs that are not covered, and its classes are not the classes of tame data. -/
 theorem uncoveredInjective_evenParam (h2 : (2 : 𝓀[K]) ≠ 0) (x₀ : IrrSmooth (GL (Fin 2) K)) :
@@ -423,7 +419,7 @@ theorem uncoveredInjective_evenParam (h2 : (2 : 𝓀[K]) ≠ 0) (x₀ : IrrSmoot
     (fun _ _ hP hQ hP0 hQ0 => evenParam_eq_iff h2 x₀ hP hQ hP0 hQ0)
     (fun P Q hQ hP hQ0 => by
       rw [evenParam_of_nonempty x₀ (Q.nonempty_evenDatum h2 hQ hQ0)]
-      exact TamePair.evenClass_ne_levelZeroClass h2 hP _)
+      exact TamePair.evenClass_ne_levelZeroClass hP _)
     (fun _ hP h0 π hπ Q D => not_iso_tameDatum_of_mk_eq_evenParam h2 x₀ hP h0 π hπ Q D)
 
 end Langlands.LocalGL2

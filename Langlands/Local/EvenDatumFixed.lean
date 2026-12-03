@@ -112,12 +112,12 @@ end EvenDatum
 namespace TamePair
 
 /-- **The class of a pair of even level is not of level zero** (BH §15.8 and §20.2). -/
-theorem evenClass_ne_levelZeroClass (h2 : (2 : 𝓀[K]) ≠ 0) {P Q : TamePair K}
+theorem evenClass_ne_levelZeroClass {P Q : TamePair K}
     (hP : P.IsLevelZero) (h : Nonempty (EvenDatum K Q.L Q.ξ)) :
     Q.evenClass h ≠ P.levelZeroClass hP := by
   intro e
   refine h.some.not_iso_of_isLevelZero hP ?_
-  exact (Q.mk_eq_evenClass_iff h2 h h.some
+  exact (Q.mk_eq_evenClass_iff h h.some
     ⟨P.levelZeroSCRep hP, (P.levelZeroSCRep_props hP).1, (P.levelZeroSCRep_props hP).2.1⟩).1
     e.symm
 
