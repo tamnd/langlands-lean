@@ -534,19 +534,19 @@ def CIndSupercuspidal : Prop :=
     (∀ g, Intertwines J Λ g → g ∈ J) →
     (SmoothRep.cInd J Λ).IsAdmissible ∧ (SmoothRep.cInd J Λ).IsSupercuspidal (scalarGL K 2)
 
-/-- **Cuspidal types determine the pair** (Bushnell and Henniart, The local Langlands conjecture for GL(2), 15.6 and 20.2). Let $p \ne 2$. If the representations of a datum for $(L/K, \xi)$ and of a datum for $(L'/K, \xi')$ are isomorphic, then the pairs are $K$-isomorphic. -/
+/-- **Cuspidal types determine the pair** (Bushnell and Henniart, The local Langlands conjecture for GL(2), 15.6 and 20.2). Let $L/K$ and $L'/K$ be tamely ramified. If the representations of a datum for $(L/K, \xi)$ and of a datum for $(L'/K, \xi')$ are isomorphic, then the pairs are $K$-isomorphic. -/
 def TypeRepInjective : Prop :=
-  (2 : 𝓀[K]) ≠ 0 → ∀ (P Q : TamePair K) (D : TameDatum K P.L P.ξ) (D' : TameDatum K Q.L Q.ξ),
-    D.rep.Iso D'.rep → P.Iso Q
+  ∀ (P Q : TamePair K), IsTameQuadratic K P.L → IsTameQuadratic K Q.L →
+    ∀ (D : TameDatum K P.L P.ξ) (D' : TameDatum K Q.L Q.ξ), D.rep.Iso D'.rep → P.Iso Q
 
-/-- **The representation does not depend on the choices** (Bushnell and Henniart, The local Langlands conjecture for GL(2), §19, the definition of $\pi_\xi$; the proof uses 15.6). Let $p \ne 2$. For $K$-isomorphic pairs, the representations of any two data are isomorphic. The choices are $\psi$, $\alpha$, the adapted basis, and the factorization $\xi = \xi_0 \otimes \chi_L$. -/
+/-- **The representation does not depend on the choices** (Bushnell and Henniart, The local Langlands conjecture for GL(2), §19, the definition of $\pi_\xi$; the proof uses 15.6). Let $L/K$ be tamely ramified. For $K$-isomorphic pairs, the representations of any two data are isomorphic. The choices are $\psi$, $\alpha$, the adapted basis, and the factorization $\xi = \xi_0 \otimes \chi_L$. -/
 def TypeRepIndependent : Prop :=
-  (2 : 𝓀[K]) ≠ 0 → ∀ (P Q : TamePair K) (D : TameDatum K P.L P.ξ) (D' : TameDatum K Q.L Q.ξ),
-    P.Iso Q → D.rep.Iso D'.rep
+  ∀ (P Q : TamePair K), IsTameQuadratic K P.L →
+    ∀ (D : TameDatum K P.L P.ξ) (D' : TameDatum K Q.L Q.ξ), P.Iso Q → D.rep.Iso D'.rep
 
-/-- **The contragredient of a type representation** (Bushnell and Henniart, The local Langlands conjecture for GL(2), 19.4). Let $p \ne 2$. If $\pi$ is isomorphic to the representation of a datum for $(L/K, \xi)$, then each representation isomorphic to the contragredient of $\pi$ is isomorphic to the representation of a datum for $(L/K, \xi^{-1})$. -/
+/-- **The contragredient of a type representation** (Bushnell and Henniart, The local Langlands conjecture for GL(2), 19.4). If $\pi$ is isomorphic to the representation of a datum for $(L/K, \xi)$, then each representation isomorphic to the contragredient of $\pi$ is isomorphic to the representation of a datum for $(L/K, \xi^{-1})$. -/
 def TypeRepContragredient : Prop :=
-  (2 : 𝓀[K]) ≠ 0 → ∀ (P : TamePair K) (D : TameDatum K P.L P.ξ)
+  ∀ (P : TamePair K) (D : TameDatum K P.L P.ξ)
     (π π' : SmoothRep (GL (Fin 2) K)), π.Iso D.rep → π'.Iso π.contragredient →
       ∃ D' : TameDatum K P.inv.L P.inv.ξ, π'.Iso D'.rep
 
@@ -658,7 +658,7 @@ theorem mk_eq_typeParam_iff (hind : TypeRepIndependent K) (h2 : (2 : 𝓀[K]) �
   · intro h
     exact ⟨hc.pair, hc.datum, hc.pair_iso, h⟩
   · rintro ⟨Q, D, hQ, hπ⟩
-    exact hπ.trans (hind h2 Q hc.pair D hc.datum (hQ.trans hc.pair_iso.symm))
+    exact hπ.trans (hind Q hc.pair (Or.inl h2) D hc.datum (hQ.trans hc.pair_iso.symm))
 
 /-- A twist of a pair that is not covered is not covered. -/
 theorem not_covered_twist {P : TamePair K} (hP : ¬ Covered K P) (χ : Kˣ →* ℂˣ)
@@ -669,10 +669,10 @@ theorem not_covered_twist {P : TamePair K} (hP : ¬ Covered K P) (χ : Kˣ →* 
     ⟨D.twist χ⁻¹ hχ'⟩⟩
 
 /-- The inverse of a pair that is not covered is not covered, given `TypeRepContragredient`. -/
-theorem not_covered_inv (hcon : TypeRepContragredient K) (h2 : (2 : 𝓀[K]) ≠ 0)
-    {P : TamePair K} (hP : ¬ Covered K P) : ¬ Covered K P.inv := by
+theorem not_covered_inv (hcon : TypeRepContragredient K) {P : TamePair K}
+    (hP : ¬ Covered K P) : ¬ Covered K P.inv := by
   rintro ⟨Q, hQ, ⟨D⟩⟩
-  obtain ⟨D', -⟩ := hcon h2 Q D D.rep D.rep.contragredient (SmoothRep.Iso.refl _)
+  obtain ⟨D', -⟩ := hcon Q D D.rep D.rep.contragredient (SmoothRep.Iso.refl _)
     (SmoothRep.Iso.refl _)
   exact hP ⟨Q.inv, hQ.inv.trans P.inv_inv, ⟨D'⟩⟩
 
@@ -702,7 +702,7 @@ theorem tameParametrizationGL2_of_inputs (I : TameTypeInputs K) : TameParametriz
       · intro h
         obtain ⟨Q', D', hQ', hiso⟩ :=
           (key hQ (hP.datum.irrRep hsc)).1 ((typeParam_of_covered hP).symm.trans h)
-        exact hP.pair_iso.symm.trans ((I.injective h2 _ _ hP.datum D' hiso).trans hQ')
+        exact hP.pair_iso.symm.trans ((I.injective _ _ (Or.inl h2) (Or.inl h2) hP.datum D' hiso).trans hQ')
       · intro h
         rw [typeParam_of_covered hP]
         exact (key hQ _).2 ⟨hP.pair, hP.datum, hP.pair_iso.trans h, SmoothRep.Iso.refl _⟩
@@ -741,11 +741,11 @@ theorem tameParametrizationGL2_of_inputs (I : TameTypeInputs K) : TameParametriz
   · rintro P y ⟨π, π', hπ, hπ', hiso⟩
     by_cases hc : Covered K P
     · obtain ⟨Q, D, hQ, hD⟩ := (key hc π).1 hπ
-      obtain ⟨D', hD'⟩ := I.contragredient h2 Q D π.1 π'.1 hD hiso
+      obtain ⟨D', hD'⟩ := I.contragredient Q D π.1 π'.1 hD hiso
       have hc' : Covered K P.inv := ⟨Q.inv, hQ.inv, ⟨D'⟩⟩
       rw [← hπ']
       exact (key hc' π').2 ⟨Q.inv, D', hQ.inv, hD'⟩
-    · rw [typeParam_of_not_covered (not_covered_inv I.contragredient h2 hc)]
+    · rw [typeParam_of_not_covered (not_covered_inv I.contragredient hc)]
       exact (hσ1 P hc).2.2.2 y ⟨π, π', hπ.trans (typeParam_of_not_covered hc), hπ', hiso⟩
 
 /-- **The field `tame` of `Langlands.LocalGL2.GL2OddInputs`** comes from `Langlands.LocalGL2.TameTypeInputs`: the inputs on cuspidal types and the other five inputs give `Langlands.LocalGL2.GL2OddInputs`. -/

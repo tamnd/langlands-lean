@@ -8,6 +8,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 - Helper lemmas for the type theory when p = 2. A basis adapted to the Iwahori order gives a totally ramified extension (`LocalGL2.IsAdapted.isTotallyRamifiedExt_of_iwahori`), and a tamely and totally ramified quadratic extension has p ne 2 (`LocalGL2.IsTameQuadratic.two_ne_zero_of_isTotallyRamifiedExt`). `LocalGL2.disc_ne_zero_and_ord_le` and `LocalGL2.sub_mem_or_sub_galConj_mem` take `IsTameQuadratic` in place of p odd.
 
+### Changed
+
+- The statements on cuspidal types take a tamely ramified quadratic extension (`IsTameQuadratic`) for each pair, in place of p ne 2. This applies to `LocalGL2.TypeRepInjective`, `LocalGL2.TypeRepIndependent`, `LocalGL2.TypeCharUnitsAgree`, `LocalGL2.TypeIntertwiningIso`, `LocalGL2.TypeIntertwiningConj`, `LocalGL2.TypeIntertwiningNormalizerIso`, `LocalGL2.TypeNormalizerRamifiedField` and `LocalGL2.TypeNormalizerSameBasisIso`. `LocalGL2.TypeRepContragredient` has no hypothesis on p. The proofs stay the same. For the Iwahori order, the proof gets p ne 2 from the tame hypothesis, because the extension is totally ramified. So the results on types now hold for the unramified pairs when p = 2.
+
 ## v0.5.5 (2026-12-03)
 
 ### Added

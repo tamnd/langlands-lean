@@ -572,8 +572,8 @@ theorem rep_iso_of_eq_basis [Algebra.IsSeparable K L] (D D' : TameDatum K L ξ) 
     Subtype.ext (by rw [hx, hv]; rfl)
   rw [e, e', map_mul, map_mul, Λ_embGL, Λ_embGL, hU u hu hu']
 
-/-- **Data with the same $\psi$ and $\chi$** (Bushnell and Henniart, §15). Let $p \ne 2$, and let $D$ and $D'$ be two data for $(L/K, \xi)$ with the same basis, character $\psi$ and character $\chi$. Then $\Lambda$ and $\Lambda'$ agree on $U^m_{\mathfrak{A}}$, $m = [(n+1)/2]$. Here $\xi_0 = \xi_0'$, so $\psi(\mathrm{tr}((\alpha' - \alpha) y)) = 1$ for $y \in \mathfrak{p}^m_L$, and trace duality gives $\alpha' - \alpha \in \mathfrak{p}^{1-m}_L$. -/
-theorem Λ_unitsFilt_eq (h2 : (2 : 𝓀[K]) ≠ 0) [Algebra.IsSeparable K L] (D D' : TameDatum K L ξ)
+/-- **Data with the same $\psi$ and $\chi$** (Bushnell and Henniart, §15). Let $L/K$ be tamely ramified, and let $D$ and $D'$ be two data for $(L/K, \xi)$ with the same basis, character $\psi$ and character $\chi$. Then $\Lambda$ and $\Lambda'$ agree on $U^m_{\mathfrak{A}}$, $m = [(n+1)/2]$. Here $\xi_0 = \xi_0'$, so $\psi(\mathrm{tr}((\alpha' - \alpha) y)) = 1$ for $y \in \mathfrak{p}^m_L$, and trace duality gives $\alpha' - \alpha \in \mathfrak{p}^{1-m}_L$. -/
+theorem Λ_unitsFilt_eq (ht : IsTameQuadratic K L) [Algebra.IsSeparable K L] (D D' : TameDatum K L ξ)
     (hv : D'.v = D.v) (hψ : D'.ψ = D.ψ) (hχ : D'.χ = D.χ) (u : GL (Fin 2) K)
     (hu : u ∈ unitsFilt K D.A ((level D.ξ₀ + 1) / 2))
     (hu' : u ∈ unitsFilt K D'.A ((level D'.ξ₀ + 1) / 2)) :
@@ -596,7 +596,7 @@ theorem Λ_unitsFilt_eq (h2 : (2 : 𝓀[K]) ≠ 0) [Algebra.IsSeparable K L] (D 
       rw [hxe, add_sub_cancel_left] at e1 e2
       rw [hξ₀, hψ] at e2
       rw [sub_mul, map_sub, AddChar.map_sub_eq_div, ← e1, ← e2, div_self (Units.ne_zero _)]
-    have := mem_ordBall_of_forall_psi_trace (Or.inl h2) D.hψ key
+    have := mem_ordBall_of_forall_psi_trace ht D.hψ key
     convert this using 2
     push_cast
     ring
@@ -626,37 +626,38 @@ theorem Λ_unitsFilt_eq (h2 : (2 : 𝓀[K]) ≠ 0) [Algebra.IsSeparable K L] (D 
     ((u : Matrix (Fin 2) (Fin 2) K) - 1)).trace) = _
   rw [h0, mul_one]
 
-/-- **Independence of $\alpha$, the basis and the chain of lattices** (Bushnell and Henniart, §15). Let $p \ne 2$. Two data for $(L/K, \xi)$ with the same character $\psi$ and the same character $\chi$ give isomorphic representations. -/
-theorem rep_iso_of_ψ_eq_of_χ_eq (h2 : (2 : 𝓀[K]) ≠ 0) [Algebra.IsSeparable K L]
+/-- **Independence of $\alpha$, the basis and the chain of lattices** (Bushnell and Henniart, §15). Let $L/K$ be tamely ramified. Two data for $(L/K, \xi)$ with the same character $\psi$ and the same character $\chi$ give isomorphic representations. -/
+theorem rep_iso_of_ψ_eq_of_χ_eq (ht : IsTameQuadratic K L) [Algebra.IsSeparable K L]
     (D D' : TameDatum K L ξ) (hψ : D'.ψ = D.ψ) (hχ : D'.χ = D.χ) : D.rep.Iso D'.rep := by
   have hA := D.A_eq D'
   have hv' : IsAdapted D'.A D.v := hA ▸ D.hv
   exact (rep_iso_of_eq_basis D (D'.rebase D.v hv') hA rfl
-    (Λ_unitsFilt_eq h2 D (D'.rebase D.v hv') rfl hψ hχ)).trans (D'.rebase_rep_iso D.v hv').symm
+    (Λ_unitsFilt_eq ht D (D'.rebase D.v hv') rfl hψ hχ)).trans (D'.rebase_rep_iso D.v hv').symm
 
 end TameDatum
 
 variable (K) in
-/-- **The type characters agree on $U^m_{\mathfrak{A}}$** (Bushnell and Henniart, §15 and §19). Let $p \ne 2$. Let $D$ and $D'$ be two data for one pair $(L/K, \xi)$, with the same chain order $\mathfrak{A}$ and the same basis. Then the characters $\Lambda = \psi_\alpha \cdot (\chi \circ \det)$ and $\Lambda' = \psi'_{\alpha'} \cdot (\chi' \circ \det)$ agree on $U^m_{\mathfrak{A}}$, $m = [(n+1)/2]$. -/
+/-- **The type characters agree on $U^m_{\mathfrak{A}}$** (Bushnell and Henniart, §15 and §19). Let $L/K$ be tamely ramified. Let $D$ and $D'$ be two data for one pair $(L/K, \xi)$, with the same chain order $\mathfrak{A}$ and the same basis. Then the characters $\Lambda = \psi_\alpha \cdot (\chi \circ \det)$ and $\Lambda' = \psi'_{\alpha'} \cdot (\chi' \circ \det)$ agree on $U^m_{\mathfrak{A}}$, $m = [(n+1)/2]$. -/
 def TypeCharUnitsAgree : Prop :=
-  (2 : 𝓀[K]) ≠ 0 → ∀ (P : TamePair K) (D D' : TameDatum K P.L P.ξ), D'.A = D.A → D'.v = D.v →
+  ∀ (P : TamePair K), IsTameQuadratic K P.L → ∀ (D D' : TameDatum K P.L P.ξ), D'.A = D.A →
+    D'.v = D.v →
     ∀ (u : GL (Fin 2) K) (hu : u ∈ unitsFilt K D.A ((level D.ξ₀ + 1) / 2))
       (hu' : u ∈ unitsFilt K D'.A ((level D'.ξ₀ + 1) / 2)),
       D'.Λ ⟨u, unitsFilt_le_jGroup D'.hv _ hu'⟩ = D.Λ ⟨u, unitsFilt_le_jGroup D.hv _ hu⟩
 
 /-- **Two data for one pair** give isomorphic representations, if `Langlands.LocalGL2.TypeCharUnitsAgree` holds. The second datum is first rebased to the basis of the first datum. -/
-theorem rep_iso_of_typeCharUnitsAgree (h : TypeCharUnitsAgree K) (h2 : (2 : 𝓀[K]) ≠ 0)
-    (P : TamePair K) (D D' : TameDatum K P.L P.ξ) : D.rep.Iso D'.rep := by
+theorem rep_iso_of_typeCharUnitsAgree (h : TypeCharUnitsAgree K) (P : TamePair K)
+    (ht : IsTameQuadratic K P.L) (D D' : TameDatum K P.L P.ξ) : D.rep.Iso D'.rep := by
   have hA := D.A_eq D'
   have hv' : IsAdapted D'.A D.v := hA ▸ D.hv
   exact (TameDatum.rep_iso_of_eq_basis D (D'.rebase D.v hv') hA rfl
-    (h h2 P D (D'.rebase D.v hv') hA rfl)).trans (D'.rebase_rep_iso D.v hv').symm
+    (h P ht D (D'.rebase D.v hv') hA rfl)).trans (D'.rebase_rep_iso D.v hv').symm
 
 /-- **The type representation does not depend on the choices**, if `Langlands.LocalGL2.TypeCharUnitsAgree` holds. A $K$-isomorphism of pairs moves a datum to a datum for the first pair, with the same representation. -/
 theorem typeRepIndependent_of_typeCharUnitsAgree (h : TypeCharUnitsAgree K) :
     TypeRepIndependent K := by
-  rintro h2 P Q D D' ⟨j, hj⟩
-  exact (rep_iso_of_typeCharUnitsAgree h h2 P D ((D'.transport j).congrChar hj.symm)).trans
+  rintro P Q ht D D' ⟨j, hj⟩
+  exact (rep_iso_of_typeCharUnitsAgree h P ht D ((D'.transport j).congrChar hj.symm)).trans
     (D'.transport_rep_iso j).symm
 
 end Datum

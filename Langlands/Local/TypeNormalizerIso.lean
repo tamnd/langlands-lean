@@ -115,16 +115,17 @@ section Statements
 
 variable (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
 
-/-- **Intertwining data for the Iwahori order have isomorphic fields** (Bushnell and Henniart, 15.7 and 20.2). Let $p \ne 2$. Let $D$ be a datum for $(L/K, \xi)$ and $D'$ a datum for $(L'/K, \xi')$, both for the Iwahori order and with the same level. If some $g \in \mathfrak{K}_{\mathfrak{J}}$ intertwines $\Lambda$ with $\Lambda'$, then $L$ and $L'$ are $K$-isomorphic. -/
+/-- **Intertwining data for the Iwahori order have isomorphic fields** (Bushnell and Henniart, 15.7 and 20.2). Let $L/K$ and $L'/K$ be tamely ramified. Let $D$ be a datum for $(L/K, \xi)$ and $D'$ a datum for $(L'/K, \xi')$, both for the Iwahori order and with the same level. If some $g \in \mathfrak{K}_{\mathfrak{J}}$ intertwines $\Lambda$ with $\Lambda'$, then $L$ and $L'$ are $K$-isomorphic. -/
 def TypeNormalizerRamifiedField : Prop :=
-  (2 : 𝓀[K]) ≠ 0 → ∀ (P Q : TamePair K) (D : TameDatum K P.L P.ξ) (D' : TameDatum K Q.L Q.ξ)
-    (g : GL (Fin 2) K), D.A = iwahori → D'.A = D.A → level D'.ξ₀ = level D.ξ₀ →
-      g ∈ normalizer K D.A → IntertwinesWith D.J D'.J D.Λ D'.Λ g → Nonempty (P.L ≃ₐ[K] Q.L)
+  ∀ (P Q : TamePair K), IsTameQuadratic K P.L → IsTameQuadratic K Q.L →
+    ∀ (D : TameDatum K P.L P.ξ) (D' : TameDatum K Q.L Q.ξ) (g : GL (Fin 2) K), D.A = iwahori →
+      D'.A = D.A → level D'.ξ₀ = level D.ξ₀ → g ∈ normalizer K D.A →
+        IntertwinesWith D.J D'.J D.Λ D'.Λ g → Nonempty (P.L ≃ₐ[K] Q.L)
 
-/-- **Intertwining data of one field and one basis have conjugate characters** (Bushnell and Henniart, 15.7 and 20.2). Let $p \ne 2$. Let $D$ be a datum for $(L/K, \xi)$ and $D'$ a datum for $(L/K, \xi')$ with the same chain order $\mathfrak{A}$, the same basis and the same level. If some $g \in \mathfrak{K}_{\mathfrak{A}}$ intertwines $\Lambda$ with $\Lambda'$, then $\xi = \xi' \circ \sigma$ for a $K$-automorphism $\sigma$ of $L$. -/
+/-- **Intertwining data of one field and one basis have conjugate characters** (Bushnell and Henniart, 15.7 and 20.2). Let $L/K$ be tamely ramified. Let $D$ be a datum for $(L/K, \xi)$ and $D'$ a datum for $(L/K, \xi')$ with the same chain order $\mathfrak{A}$, the same basis and the same level. If some $g \in \mathfrak{K}_{\mathfrak{A}}$ intertwines $\Lambda$ with $\Lambda'$, then $\xi = \xi' \circ \sigma$ for a $K$-automorphism $\sigma$ of $L$. -/
 def TypeNormalizerSameBasisIso : Prop :=
-  (2 : 𝓀[K]) ≠ 0 → ∀ (L : IntermediateField K (AlgebraicClosure K))
-    [Algebra.IsQuadraticExtension K L] [Algebra.IsSeparable K L] (ξ ξ' : Lˣ →* ℂˣ)
+  ∀ (L : IntermediateField K (AlgebraicClosure K)) [Algebra.IsQuadraticExtension K L]
+    [Algebra.IsSeparable K L], IsTameQuadratic K L → ∀ (ξ ξ' : Lˣ →* ℂˣ)
     (D : TameDatum K L ξ) (D' : TameDatum K L ξ') (g : GL (Fin 2) K), D'.A = D.A → D'.v = D.v →
       level D'.ξ₀ = level D.ξ₀ → g ∈ normalizer K D.A → IntertwinesWith D.J D'.J D.Λ D'.Λ g →
         ∃ σ : L ≃ₐ[K] L, ξ = ξ'.comp (unitsMap σ)
@@ -137,21 +138,22 @@ variable {K : Type u} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarch
 
 namespace TameDatum
 
-/-- **The fields of intertwining data are isomorphic**, if `Langlands.LocalGL2.TypeNormalizerRamifiedField K` holds. Let $p \ne 2$. For the maximal order the fields are equal by `Langlands.LocalGL2.TameDatum.eq_of_maximal`. For the Iwahori order the statement is the hypothesis. -/
+/-- **The fields of intertwining data are isomorphic**, if `Langlands.LocalGL2.TypeNormalizerRamifiedField K` holds. Let $L/K$ and $L'/K$ be tamely ramified. For the maximal order the fields are equal by `Langlands.LocalGL2.TameDatum.eq_of_maximal`. For the Iwahori order the statement is the hypothesis. -/
 theorem nonempty_algEquiv_of_intertwinesWith (hR : TypeNormalizerRamifiedField K)
-    (h2 : (2 : 𝓀[K]) ≠ 0) {P Q : TamePair K} (D : TameDatum K P.L P.ξ) (D' : TameDatum K Q.L Q.ξ)
+    {P Q : TamePair K} (ht : IsTameQuadratic K P.L) (ht' : IsTameQuadratic K Q.L)
+    (D : TameDatum K P.L P.ξ) (D' : TameDatum K Q.L Q.ξ)
     {g : GL (Fin 2) K} (hA : D'.A = D.A) (hl : level D'.ξ₀ = level D.ξ₀)
     (hgN : g ∈ normalizer K D.A) (hg : IntertwinesWith D.J D'.J D.Λ D'.Λ g) :
     Nonempty (P.L ≃ₐ[K] Q.L) := by
   cases hD : D.A
   · exact ⟨IntermediateField.equivOfEq (D.eq_of_maximal D' hD hA)⟩
-  · exact hR h2 P Q D D' g hD hA hl hgN hg
+  · exact hR P Q ht ht' D D' g hD hA hl hgN hg
 
 variable {L : IntermediateField K (AlgebraicClosure K)} [Algebra.IsQuadraticExtension K L]
   [Algebra.IsSeparable K L] {ξ ξ' : Lˣ →* ℂˣ}
 
-/-- **The rebase step.** Let $p \ne 2$ and let `Langlands.LocalGL2.TypeNormalizerSameBasisIso K` hold. Let $D$ and $D'$ be data for $(L/K, \xi)$ and $(L/K, \xi')$ with the same level, and let $g \in \mathfrak{K}_{\mathfrak{A}}$ intertwine $\Lambda$ with $\Lambda'$. Then $\xi = \xi' \circ \sigma$ for a $K$-automorphism $\sigma$ of $L$. The rebase of $D'$ to the basis of $D$ has the character $\Lambda'$ conjugated by the change of basis $b$, and $b g \in \mathfrak{K}_{\mathfrak{A}}$ intertwines $\Lambda$ with it. -/
-theorem exists_eq_comp_of_sameBasisIso (hS : TypeNormalizerSameBasisIso K) (h2 : (2 : 𝓀[K]) ≠ 0)
+/-- **The rebase step.** Let $L/K$ be tamely ramified and let `Langlands.LocalGL2.TypeNormalizerSameBasisIso K` hold. Let $D$ and $D'$ be data for $(L/K, \xi)$ and $(L/K, \xi')$ with the same level, and let $g \in \mathfrak{K}_{\mathfrak{A}}$ intertwine $\Lambda$ with $\Lambda'$. Then $\xi = \xi' \circ \sigma$ for a $K$-automorphism $\sigma$ of $L$. The rebase of $D'$ to the basis of $D$ has the character $\Lambda'$ conjugated by the change of basis $b$, and $b g \in \mathfrak{K}_{\mathfrak{A}}$ intertwines $\Lambda$ with it. -/
+theorem exists_eq_comp_of_sameBasisIso (hS : TypeNormalizerSameBasisIso K) (ht : IsTameQuadratic K L)
     (D : TameDatum K L ξ) (D' : TameDatum K L ξ') {g : GL (Fin 2) K}
     (hl : level D'.ξ₀ = level D.ξ₀) (hgN : g ∈ normalizer K D.A)
     (hg : IntertwinesWith D.J D'.J D.Λ D'.Λ g) : ∃ σ : L ≃ₐ[K] L, ξ = ξ'.comp (unitsMap σ) := by
@@ -160,7 +162,7 @@ theorem exists_eq_comp_of_sameBasisIso (hS : TypeNormalizerSameBasisIso K) (h2 :
   set D₂ := D'.rebase D.v hv' with hD₂
   set b := basisChangeGL D.v D'.v with hb
   have hbN : b ∈ normalizer K D.A := basisChangeGL_mem_normalizer D.hv (hA ▸ D'.hv)
-  refine hS h2 L ξ ξ' D D₂ (b * g) hA rfl hl ((normalizer K D.A).mul_mem hbN hgN) ?_
+  refine hS L ht ξ ξ' D D₂ (b * g) hA rfl hl ((normalizer K D.A).mul_mem hbN hgN) ?_
   intro x hx
   have hmem : b⁻¹ * (b * g * x * (b * g)⁻¹) * b ∈ D'.J :=
     (mem_jGroup_basisChange_iff hv' D'.hv _ _).1 hx
@@ -176,14 +178,14 @@ end TameDatum
 theorem typeIntertwiningNormalizerIso_of_ramifiedField_of_sameBasisIso
     (hR : TypeNormalizerRamifiedField K) (hS : TypeNormalizerSameBasisIso K) :
     TypeIntertwiningNormalizerIso K := by
-  intro h2 P Q D D' g hA hl hgN hg
-  obtain ⟨j⟩ := D.nonempty_algEquiv_of_intertwinesWith hR h2 D' hA hl hgN hg
+  intro P Q ht ht' D D' g hA hl hgN hg
+  obtain ⟨j⟩ := D.nonempty_algEquiv_of_intertwinesWith hR ht ht' D' hA hl hgN hg
   set D₁ := D'.transport j with hD₁
   have hl₁ : level D₁.ξ₀ = level D.ξ₀ :=
     (level_comp_unitsMap D'.minimal.admissible j).trans hl
   have hg₁ : IntertwinesWith D.J D₁.J D.Λ D₁.Λ g := fun x hx =>
     hg x (D'.transport_jGroup_le j hx)
-  obtain ⟨σ, hσ⟩ := D.exists_eq_comp_of_sameBasisIso hS h2 D₁ hl₁ hgN hg₁
+  obtain ⟨σ, hσ⟩ := D.exists_eq_comp_of_sameBasisIso hS ht D₁ hl₁ hgN hg₁
   refine ⟨σ.trans j, MonoidHom.ext fun y => ?_⟩
   rw [hσ]
   rfl

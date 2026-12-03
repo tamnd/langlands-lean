@@ -21,8 +21,8 @@ This file works toward `Langlands.LocalGL2.TypeRepInjective K` (Bushnell and Hen
 * `Langlands.exists_intertwinesWith_of_iso`: if $c\text{-}\mathrm{Ind}_J^G \Lambda \cong c\text{-}\mathrm{Ind}_{J'}^G \Lambda'$, then some $g \in G$ intertwines $\Lambda$ with $\Lambda'$ (one half of BH 11.5, the Mackey argument).
 * `Langlands.LocalGL2.TameDatum.comp_algebraMap_eq_of_intertwinesWith`: if the characters of two data intertwine, then $\xi|_{K^\times} = \xi'|_{K^\times}$.
 * `Langlands.LocalGL2.TameDatum.iso_of_intertwinesWith_conj`: if $h$ intertwines $\Lambda$ with $\Lambda'$ and $h \iota(y) h^{-1} = \iota'(j(y))$ for a $K$-isomorphism $j$, then $\xi = \xi' \circ j$.
-* `Langlands.LocalGL2.TameDatum.Λ_eq_of_eq_basis`: two data of one pair with the same chain order and basis have equal characters on $J$, for $p \ne 2$.
-* `Langlands.LocalGL2.TameDatum.exists_conj_of_iso`: for $p \ne 2$ and $K$-isomorphic pairs, the characters of any two data are conjugate by an element $h$ with $h \iota(y) h^{-1} = \iota'(j(y))$.
+* `Langlands.LocalGL2.TameDatum.Λ_eq_of_eq_basis`: two data of one pair with the same chain order and basis have equal characters on $J$, if the characters agree on $U^m_{\mathfrak{A}}$.
+* `Langlands.LocalGL2.TameDatum.exists_conj_of_iso`: for $K$-isomorphic pairs with $L/K$ tamely ramified, the characters of any two data are conjugate by an element $h$ with $h \iota(y) h^{-1} = \iota'(j(y))$.
 * `Langlands.LocalGL2.typeIntertwiningIso_iff_typeIntertwiningConj`: the two statements are equivalent.
 * `Langlands.LocalGL2.typeRepInjective_of_typeIntertwiningIso`: `Langlands.LocalGL2.TypeIntertwiningIso K` implies `Langlands.LocalGL2.TypeRepInjective K`.
 
@@ -176,8 +176,8 @@ theorem mem_J_iff_of_eq_basis (D D' : TameDatum K L ξ) (hA : D'.A = D.A) (hv : 
 
 end TameDatum
 
-/-- **Types of isomorphic pairs are conjugate** (Bushnell and Henniart, §15 and §19). Let $p \ne 2$, let $D$ be a datum for $P = (L/K, \xi)$, $D'$ a datum for $Q = (L'/K, \xi')$, and $j : L \to L'$ a $K$-isomorphism with $\xi = \xi' \circ j$. Then there is $h \in GL_2(K)$ that intertwines $\Lambda$ with $\Lambda'$ and satisfies $h \iota(y) h^{-1} = \iota'(j(y))$ for each $y \in L^\times$. -/
-theorem TameDatum.exists_conj_of_iso (h2 : (2 : 𝓀[K]) ≠ 0) {P Q : TamePair K}
+/-- **Types of isomorphic pairs are conjugate** (Bushnell and Henniart, §15 and §19). Let $L/K$ be tamely ramified, let $D$ be a datum for $P = (L/K, \xi)$, $D'$ a datum for $Q = (L'/K, \xi')$, and $j : L \to L'$ a $K$-isomorphism with $\xi = \xi' \circ j$. Then there is $h \in GL_2(K)$ that intertwines $\Lambda$ with $\Lambda'$ and satisfies $h \iota(y) h^{-1} = \iota'(j(y))$ for each $y \in L^\times$. -/
+theorem TameDatum.exists_conj_of_iso {P Q : TamePair K} (ht : IsTameQuadratic K P.L)
     (D : TameDatum K P.L P.ξ) (D' : TameDatum K Q.L Q.ξ) (j : P.L ≃ₐ[K] Q.L)
     (hj : P.ξ = Q.ξ.comp (unitsMap j)) :
     ∃ h : GL (Fin 2) K, IntertwinesWith D.J D'.J D.Λ D'.Λ h ∧
@@ -186,7 +186,7 @@ theorem TameDatum.exists_conj_of_iso (h2 : (2 : 𝓀[K]) ≠ 0) {P Q : TamePair 
   have hA := D.A_eq D₁
   have hv' : IsAdapted D₁.A D.v := hA ▸ D.hv
   set D₂ := D₁.rebase D.v hv' with hD₂
-  have hU := typeCharUnitsAgree K h2 P D D₂ hA rfl
+  have hU := typeCharUnitsAgree K P ht D D₂ hA rfl
   set b := basisChangeGL D.v D₁.v with hb
   refine ⟨b⁻¹, fun x hx => ?_, fun y => ?_⟩
   · have hx₂ : (x : GL (Fin 2) K) ∈ D₂.J := (D.mem_J_iff_of_eq_basis D₂ hA rfl x).2 x.2
@@ -205,37 +205,39 @@ section Reduction
 
 variable (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
 
-/-- **Intertwining types come from isomorphic pairs** (Bushnell and Henniart, The local Langlands conjecture for GL(2), 15.7 and 20.2). Let $p \ne 2$. If some $g \in GL_2(K)$ intertwines the character $\Lambda$ of a datum for $(L/K, \xi)$ with the character $\Lambda'$ of a datum for $(L'/K, \xi')$, then the pairs are $K$-isomorphic. -/
+/-- **Intertwining types come from isomorphic pairs** (Bushnell and Henniart, The local Langlands conjecture for GL(2), 15.7 and 20.2). Let $L/K$ and $L'/K$ be tamely ramified. If some $g \in GL_2(K)$ intertwines the character $\Lambda$ of a datum for $(L/K, \xi)$ with the character $\Lambda'$ of a datum for $(L'/K, \xi')$, then the pairs are $K$-isomorphic. -/
 def TypeIntertwiningIso : Prop :=
-  (2 : 𝓀[K]) ≠ 0 → ∀ (P Q : TamePair K) (D : TameDatum K P.L P.ξ) (D' : TameDatum K Q.L Q.ξ)
-    (g : GL (Fin 2) K), IntertwinesWith D.J D'.J D.Λ D'.Λ g → P.Iso Q
+  ∀ (P Q : TamePair K), IsTameQuadratic K P.L → IsTameQuadratic K Q.L →
+    ∀ (D : TameDatum K P.L P.ξ) (D' : TameDatum K Q.L Q.ξ) (g : GL (Fin 2) K),
+      IntertwinesWith D.J D'.J D.Λ D'.Λ g → P.Iso Q
 
-/-- **Intertwining types are conjugate with their fields** (Bushnell and Henniart, The local Langlands conjecture for GL(2), 15.7 and 20.2). Let $p \ne 2$. If some $g \in GL_2(K)$ intertwines the character $\Lambda$ of a datum for $(L/K, \xi)$ with the character $\Lambda'$ of a datum for $(L'/K, \xi')$, then there are a $K$-isomorphism $j : L \to L'$ and an element $h$ that intertwines $\Lambda$ with $\Lambda'$ with $h \iota(y) h^{-1} = \iota'(j(y))$ for each $y \in L^\times$. -/
+/-- **Intertwining types are conjugate with their fields** (Bushnell and Henniart, The local Langlands conjecture for GL(2), 15.7 and 20.2). Let $L/K$ and $L'/K$ be tamely ramified. If some $g \in GL_2(K)$ intertwines the character $\Lambda$ of a datum for $(L/K, \xi)$ with the character $\Lambda'$ of a datum for $(L'/K, \xi')$, then there are a $K$-isomorphism $j : L \to L'$ and an element $h$ that intertwines $\Lambda$ with $\Lambda'$ with $h \iota(y) h^{-1} = \iota'(j(y))$ for each $y \in L^\times$. -/
 def TypeIntertwiningConj : Prop :=
-  (2 : 𝓀[K]) ≠ 0 → ∀ (P Q : TamePair K) (D : TameDatum K P.L P.ξ) (D' : TameDatum K Q.L Q.ξ)
-    (g : GL (Fin 2) K), IntertwinesWith D.J D'.J D.Λ D'.Λ g →
-      ∃ (h : GL (Fin 2) K) (j : P.L ≃ₐ[K] Q.L), IntertwinesWith D.J D'.J D.Λ D'.Λ h ∧
-        ∀ y, h * embGL D.v y * h⁻¹ = embGL D'.v (unitsMap j y)
+  ∀ (P Q : TamePair K), IsTameQuadratic K P.L → IsTameQuadratic K Q.L →
+    ∀ (D : TameDatum K P.L P.ξ) (D' : TameDatum K Q.L Q.ξ) (g : GL (Fin 2) K),
+      IntertwinesWith D.J D'.J D.Λ D'.Λ g →
+        ∃ (h : GL (Fin 2) K) (j : P.L ≃ₐ[K] Q.L), IntertwinesWith D.J D'.J D.Λ D'.Λ h ∧
+          ∀ y, h * embGL D.v y * h⁻¹ = embGL D'.v (unitsMap j y)
 
 /-- **The two forms of the conjugacy statement are equivalent.** `Langlands.LocalGL2.TypeIntertwiningConj K` gives the isomorphism of pairs by `Langlands.LocalGL2.TameDatum.iso_of_intertwinesWith_conj`, and the isomorphism of pairs gives the conjugating element by `Langlands.LocalGL2.TameDatum.exists_conj_of_iso`. -/
 theorem typeIntertwiningIso_iff_typeIntertwiningConj :
     TypeIntertwiningIso K ↔ TypeIntertwiningConj K := by
   constructor
-  · intro h h2 P Q D D' g hg
-    obtain ⟨j, hj⟩ := h h2 P Q D D' g hg
-    obtain ⟨b, hb, hc⟩ := TameDatum.exists_conj_of_iso h2 D D' j hj
+  · intro h P Q ht ht' D D' g hg
+    obtain ⟨j, hj⟩ := h P Q ht ht' D D' g hg
+    obtain ⟨b, hb, hc⟩ := TameDatum.exists_conj_of_iso ht D D' j hj
     exact ⟨b, j, hb, hc⟩
-  · intro h h2 P Q D D' g hg
-    obtain ⟨b, j, hb, hc⟩ := h h2 P Q D D' g hg
+  · intro h P Q ht ht' D D' g hg
+    obtain ⟨b, j, hb, hc⟩ := h P Q ht ht' D D' g hg
     exact TameDatum.iso_of_intertwinesWith_conj D D' hb j hc
 
 variable {K} in
 /-- **Isomorphic type representations come from isomorphic pairs**, if `Langlands.LocalGL2.TypeIntertwiningIso K` holds. An isomorphism of the representations gives an element that intertwines the two characters, by `Langlands.exists_intertwinesWith_of_iso`. -/
 theorem typeRepInjective_of_typeIntertwiningIso (h : TypeIntertwiningIso K) :
     TypeRepInjective K := by
-  intro h2 P Q D D' hiso
+  intro P Q ht ht' D D' hiso
   obtain ⟨g, hg⟩ := exists_intertwinesWith_of_iso (isOpen_jGroup D.hv _) D.isOpen_ker hiso
-  exact h h2 P Q D D' g hg
+  exact h P Q ht ht' D D' g hg
 
 variable {K} in
 /-- **Isomorphic type representations come from isomorphic pairs**, if `Langlands.LocalGL2.TypeIntertwiningConj K` holds. -/

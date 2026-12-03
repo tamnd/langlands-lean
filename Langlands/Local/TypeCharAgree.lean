@@ -7,7 +7,7 @@ import Langlands.Local.TypeIndependent
 /-!
 # The type characters agree on the units
 
-This file proves `Langlands.LocalGL2.TypeCharUnitsAgree K` for each non-archimedean local field $K$, and so `Langlands.LocalGL2.TypeRepIndependent K` (Bushnell and Henniart, 15.6 and §19). Let $D$ and $D'$ be two data for one tame admissible pair $(L/K, \xi)$ with the same chain order $\mathfrak{A}$ and the same basis. The claim is that $\Lambda$ and $\Lambda'$ agree on $U^m_{\mathfrak{A}}$, $m = [(n+1)/2]$, when $p \ne 2$. The descent below also holds when $p = 2$ and $L/K$ is unramified.
+This file proves `Langlands.LocalGL2.TypeCharUnitsAgree K` for each non-archimedean local field $K$, and so `Langlands.LocalGL2.TypeRepIndependent K` (Bushnell and Henniart, 15.6 and §19). Let $D$ and $D'$ be two data for one tame admissible pair $(L/K, \xi)$ with the same chain order $\mathfrak{A}$ and the same basis. The claim is that $\Lambda$ and $\Lambda'$ agree on $U^m_{\mathfrak{A}}$, $m = [(n+1)/2]$, when $L/K$ is tamely ramified, that is, when $p \ne 2$ or $L/K$ is unramified.
 
 The proof does not compare $\psi$ with $\psi'$, $\alpha$ with $\alpha'$ or $\chi$ with $\chi'$. It uses only three facts about the quotient $\theta = \Lambda' \Lambda^{-1}$ on $J = L^\times U^m_{\mathfrak{A}}$: $\theta$ is trivial on $L^\times$, $\theta$ is trivial on $U^N_{\mathfrak{A}}$ for some $N$, and $\theta$ takes values in a commutative group.
 
@@ -595,9 +595,9 @@ theorem exists_Λ_eq_one (D : TameDatum K L ξ) :
 end TameDatum
 
 variable (K) in
-/-- **The type characters agree on $U^m_{\mathfrak{A}}$** (Bushnell and Henniart, §15 and §19). This is `Langlands.LocalGL2.TypeCharUnitsAgree K`: for $p \ne 2$ and two data of one pair with the same chain order and the same basis, the characters $\Lambda$ and $\Lambda'$ agree on $U^m_{\mathfrak{A}}$, $m = [(n+1)/2]$. -/
+/-- **The type characters agree on $U^m_{\mathfrak{A}}$** (Bushnell and Henniart, §15 and §19). This is `Langlands.LocalGL2.TypeCharUnitsAgree K`: for two data of one tamely ramified pair with the same chain order and the same basis, the characters $\Lambda$ and $\Lambda'$ agree on $U^m_{\mathfrak{A}}$, $m = [(n+1)/2]$. -/
 theorem typeCharUnitsAgree : TypeCharUnitsAgree K := by
-  intro h2 P D D' hA hv u hu hu'
+  intro P ht D D' hA hv u hu hu'
   have hl := D.level_eq D'
   have hJ : D.J ≤ D'.J := by
     intro x hx
@@ -645,13 +645,13 @@ theorem typeCharUnitsAgree : TypeCharUnitsAgree K := by
   have hm1 : 1 ≤ (level D.ξ₀ + 1) / 2 := by
     have := D.one_le_level
     omega
-  obtain ⟨⟨x, hx⟩, hθ, rfl⟩ := unitsFilt_le_of_commutator_mem D.hv (Or.inl h2) hE hm1 hc hN hu
+  obtain ⟨⟨x, hx⟩, hθ, rfl⟩ := unitsFilt_le_of_commutator_mem D.hv ht hE hm1 hc hN hu
   replace hθ : θ ⟨x, hx⟩ = 1 := hθ
   simp only [θ, MonoidHom.mul_apply, MonoidHom.comp_apply, MonoidHom.inv_apply,
     mul_inv_eq_one] at hθ
   exact hθ
 
-/-- **The type representation does not depend on the choices** (Bushnell and Henniart, 15.6 and §19). For $p \ne 2$ and $K$-isomorphic tame admissible pairs, the representations $c\text{-}\mathrm{Ind}_{J_\alpha}^{GL_2(K)} \Lambda$ of any two data are isomorphic. -/
+/-- **The type representation does not depend on the choices** (Bushnell and Henniart, 15.6 and §19). For $K$-isomorphic tame admissible pairs with $L/K$ tamely ramified, the representations $c\text{-}\mathrm{Ind}_{J_\alpha}^{GL_2(K)} \Lambda$ of any two data are isomorphic. -/
 theorem typeRepIndependent : TypeRepIndependent K :=
   typeRepIndependent_of_typeCharUnitsAgree (typeCharUnitsAgree K)
 
