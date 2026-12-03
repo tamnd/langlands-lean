@@ -2739,6 +2739,18 @@ status:
       kind: theorem
       status: proved
       note: 'Proves GaloisTameParametrization from galoisTameParametrization_of_three with tameInertiaProcyclic_holds, openIndexTwoQuad_holds and wildArtinUnits_holds'
+    - name: Langlands.LocalGL2.galoisTameInputs_holds
+      kind: theorem
+      status: proved
+      note: 'GaloisTameInputs for each p, from artinConjCompat_holds, tameInertiaProcyclic_holds, openIndexTwoQuad_holds and wildArtinUnits_holds'
+    - name: Langlands.LocalGL2.eq_of_tameParam_iso_of_isTameQuadratic
+      kind: theorem
+      status: proved
+      note: 'sigma(P) iso sigma(Q) with both fields tame gives P.L = Q.L, for each p; for p = 2 both fields are unramified and the unramified quadratic extension is unique'
+    - name: Langlands.LocalGL2.TamePair.mk_param_eq_iff_of_isTameQuadratic
+      kind: theorem
+      status: proved
+      note: 'for pairs with tame fields, sigma(P) iso sigma(Q) iff P iso Q, for each p (Bushnell and Henniart, 34.1)'
     - name: Langlands.LocalGL2.ArtinTransferCompat
       kind: statement
       status: proved

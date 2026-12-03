@@ -1070,6 +1070,17 @@ theorem eq_of_tameParam_iso (I : GaloisTameInputs K) (h2 : (2 : 𝓀[K]) ≠ 0) 
   have hc := lineStab_conj g hg he₀ hge₀
   exact eq_of_restrictSubgroup_eq (hSP.symm.trans (hc.symm.trans hSQ))
 
+/-- **Part 2 of the parametrization for tame fields.** With the inputs, if $\sigma(P) \cong \sigma(Q)$ for two admissible pairs whose fields are tame over $K$, then the two quadratic fields are equal. There is no hypothesis on $p$. If $p \ne 2$, this is `Langlands.LocalGL2.eq_of_tameParam_iso`. If $p = 2$, both fields are unramified, and there is only one unramified quadratic extension of $K$. -/
+theorem eq_of_tameParam_iso_of_isTameQuadratic (I : GaloisTameInputs K) (P Q : TamePair K)
+    (hP : IsTameQuadratic K P.L) (hQ : IsTameQuadratic K Q.L)
+    (artP : P.Lˣ ≃ₜ* WeilGroup.Ab P.L) (hartP : IsLocalArtinMap P.L artP)
+    (artQ : Q.Lˣ ≃ₜ* WeilGroup.Ab Q.L) (hartQ : IsLocalArtinMap Q.L artQ)
+    (hiso : (tameParam artP P.ξ P.adm.smooth).Iso (tameParam artQ Q.ξ Q.adm.smooth)) :
+    P.L = Q.L := by
+  by_cases h2 : (2 : 𝓀[K]) ≠ 0
+  · exact eq_of_tameParam_iso I h2 P Q artP hartP artQ hartQ hiso
+  · exact I.uniqueUnram _ _ (Or.resolve_left hP h2) (Or.resolve_left hQ h2)
+
 /-- **The Galois side of the tame parametrization from the inputs** (Bushnell and Henniart, The local Langlands conjecture for GL(2), 34.1). The published inputs in `Langlands.LocalGL2.GaloisTameInputs` imply `Langlands.LocalGL2.GaloisTameParametrization`. -/
 theorem galoisTameParametrization_of_inputs (I : GaloisTameInputs K) :
     GaloisTameParametrization K := fun h2 =>

@@ -8,9 +8,12 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 - The rectifier on the pairs with a tame field, for each p: the statement `LocalGL2.RectifierTame` and its proof `LocalGL2.rectifierTame_holds`. For an unramified field the character R_L is `LocalGL2.rectUnr` composed with the norm (`LocalGL2.rectUnr_normUnits_restrict`, `LocalGL2.rectUnr_normUnits_le_ker`), so it needs no hypothesis on p.
 
+- The Galois inputs hold for each p (`LocalGL2.galoisTameInputs_holds`). The parameter map is injective on the pairs whose fields are tame over K, for each p: `LocalGL2.eq_of_tameParam_iso_of_isTameQuadratic` and `LocalGL2.TamePair.mk_param_eq_iff_of_isTameQuadratic`. For p = 2 both fields are unramified, and the proof uses the uniqueness of the unramified quadratic extension.
+
 ### Changed
 
 - `LocalGL2.rect_exists_R`, `LocalGL2.rectR_restrict`, `LocalGL2.rectR_comp_galConj` and `LocalGL2.rect_rectify_iff` take `IsTameQuadratic` in place of p ne 2. `LocalGL2.rectR` and `LocalGL2.rectR_le_ker` have no hypothesis: `rectR` is trivial on a field that is not tame. `LocalGL2.rectifier_holds` now follows from `LocalGL2.rectifierTame_holds`.
+- `LocalGL2.TamePair.mk_param_eq_iff_of_isLevelZero` now follows from `LocalGL2.TamePair.mk_param_eq_iff_of_isTameQuadratic`.
 
 ## v0.5.6 (2026-12-03)
 
