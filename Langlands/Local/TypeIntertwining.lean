@@ -508,21 +508,22 @@ section Reduction
 
 variable (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
 
-/-- **Intertwining types in the normalizer come from isomorphic pairs** (Bushnell and Henniart, 15.7 and 20.2). Let $p \ne 2$. Let $D$ be a datum for $(L/K, \xi)$ and $D'$ a datum for $(L'/K, \xi')$ with the same chain order $\mathfrak{A}$ and the same level. If some $g \in \mathfrak{K}_{\mathfrak{A}}$ intertwines $\Lambda$ with $\Lambda'$, then the pairs are $K$-isomorphic. This is the part of `Langlands.LocalGL2.TypeIntertwiningIso` that this file does not prove. -/
+/-- **Intertwining types in the normalizer come from isomorphic pairs** (Bushnell and Henniart, 15.7 and 20.2). Let $L/K$ and $L'/K$ be tamely ramified. Let $D$ be a datum for $(L/K, \xi)$ and $D'$ a datum for $(L'/K, \xi')$ with the same chain order $\mathfrak{A}$ and the same level. If some $g \in \mathfrak{K}_{\mathfrak{A}}$ intertwines $\Lambda$ with $\Lambda'$, then the pairs are $K$-isomorphic. This is the part of `Langlands.LocalGL2.TypeIntertwiningIso` that this file does not prove. -/
 def TypeIntertwiningNormalizerIso : Prop :=
-  (2 : 𝓀[K]) ≠ 0 → ∀ (P Q : TamePair K) (D : TameDatum K P.L P.ξ) (D' : TameDatum K Q.L Q.ξ)
-    (g : GL (Fin 2) K), D'.A = D.A → level D'.ξ₀ = level D.ξ₀ → g ∈ normalizer K D.A →
-      IntertwinesWith D.J D'.J D.Λ D'.Λ g → P.Iso Q
+  ∀ (P Q : TamePair K), IsTameQuadratic K P.L → IsTameQuadratic K Q.L →
+    ∀ (D : TameDatum K P.L P.ξ) (D' : TameDatum K Q.L Q.ξ) (g : GL (Fin 2) K), D'.A = D.A →
+      level D'.ξ₀ = level D.ξ₀ → g ∈ normalizer K D.A → IntertwinesWith D.J D'.J D.Λ D'.Λ g →
+        P.Iso Q
 
 /-- **The reduction to the normalizer.** `Langlands.LocalGL2.TypeIntertwiningIso K` is equivalent to `Langlands.LocalGL2.TypeIntertwiningNormalizerIso K`, because an intertwining element forces the same chain order, the same level and the normalizer. -/
 theorem typeIntertwiningIso_iff_typeIntertwiningNormalizerIso :
     TypeIntertwiningIso K ↔ TypeIntertwiningNormalizerIso K := by
   constructor
-  · intro h h2 P Q D D' g _ _ _ hg
-    exact h h2 P Q D D' g hg
-  · intro h h2 P Q D D' g hg
+  · intro h P Q ht ht' D D' g _ _ _ hg
+    exact h P Q ht ht' D D' g hg
+  · intro h P Q ht ht' D D' g hg
     obtain ⟨hA, hl, hgN⟩ := D.A_eq_and_level_eq_of_intertwinesWith D' hg
-    exact h h2 P Q D D' g hA hl hgN hg
+    exact h P Q ht ht' D D' g hA hl hgN hg
 
 variable {K} in
 /-- **Isomorphic type representations come from isomorphic pairs**, if `Langlands.LocalGL2.TypeIntertwiningNormalizerIso K` holds. -/

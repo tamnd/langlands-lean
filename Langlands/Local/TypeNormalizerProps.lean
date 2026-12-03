@@ -7,7 +7,7 @@ import Langlands.Local.TypeNormalizerIso
 /-!
 # Intertwining types in the normalizer: the field and the character
 
-Let $K$ be a nonarchimedean local field with $p \ne 2$. This file proves the two statements that `Langlands.Local.TypeNormalizerIso` leaves open, `Langlands.LocalGL2.TypeNormalizerRamifiedField K` and `Langlands.LocalGL2.TypeNormalizerSameBasisIso K`. With the reduction in that file, it proves `Langlands.LocalGL2.TypeIntertwiningNormalizerIso K`, `Langlands.LocalGL2.TypeIntertwiningIso K` and `Langlands.LocalGL2.TypeRepInjective K`.
+Let $K$ be a nonarchimedean local field, and let the quadratic extensions be tamely ramified. This file proves the two statements that `Langlands.Local.TypeNormalizerIso` leaves open, `Langlands.LocalGL2.TypeNormalizerRamifiedField K` and `Langlands.LocalGL2.TypeNormalizerSameBasisIso K`. With the reduction in that file, it proves `Langlands.LocalGL2.TypeIntertwiningNormalizerIso K`, `Langlands.LocalGL2.TypeIntertwiningIso K` and `Langlands.LocalGL2.TypeRepInjective K`.
 
 ## Main results
 
@@ -634,7 +634,7 @@ theorem inv_conj_mem_radPow_of_mem_normalizer {A : ChainOrder} {g : GL (Fin 2) K
 
 /-- **`Langlands.LocalGL2.TypeNormalizerSameBasisIso` holds** (Bushnell and Henniart, 15.7 and 20.2). The congruence gives $\beta = u \alpha' - c \in L$ with $g^{-1} \beta g - \alpha \in \mathfrak{P}^{1-m}_{\mathfrak{A}}$. If $\beta - \alpha \in \mathfrak{p}^{1-m}_L$, then $g \in J_\alpha$ and $\xi = \xi'$. If $\beta - \sigma(\alpha) \in \mathfrak{p}^{1-m}_L$, then with the change of basis $b$ from $v$ to $\sigma^{-1}(v)$ the element $b g$ lies in $J_\alpha$, and $\xi = \xi' \circ \sigma$. -/
 theorem typeNormalizerSameBasisIso_holds : TypeNormalizerSameBasisIso K := by
-  intro h2 L _ _ ξ ξ' D D' g hA hv hn hgN hg
+  intro L _ _ ht ξ ξ' D D' g hA hv hn hgN hg
   obtain ⟨u, hu0, huo, c, hmem⟩ := D.exists_smul_conj_sub_mem D' hA hn hgN hg
   have hm1 : 1 ≤ (level D.ξ₀ + 1) / 2 := by
     have := D.one_le_level
@@ -652,7 +652,7 @@ theorem typeNormalizerSameBasisIso_holds : TypeNormalizerSameBasisIso K := by
     exact hmem
   have hmn : m ≤ level D.ξ₀ + 1 := by omega
   have hjr : ((m : ℕ) : ℤ) - (level D.ξ₀ : ℤ) = 1 - m := by omega
-  rcases sub_mem_or_sub_galConj_mem (Or.inl h2) D.hv D.minElt hmn hZ with h | h
+  rcases sub_mem_or_sub_galConj_mem ht D.hv D.minElt hmn hZ with h | h
   · refine ⟨AlgEquiv.refl, ?_⟩
     have hgJ : g ∈ D.J := by
       refine (D.hv.mem_jGroup_iff_conj_sub_mem D.minElt hm1 g).2 ⟨hgN, ?_⟩
@@ -716,9 +716,13 @@ theorem eq_of_mem_of_mem_of_not_mem_range {L L' : IntermediateField K (Algebraic
       exact h1
   exact (hle L hx).symm.trans (hle L' hx')
 
-/-- **`Langlands.LocalGL2.TypeNormalizerRamifiedField` holds** (Bushnell and Henniart, 15.7 and 20.2). The congruence gives a unit $u$ and $c \in K$ with $u g^{-1} \alpha' g - c = \alpha + Z$ and $Z \in \mathfrak{P}^{1-m}_{\mathfrak{J}}$. The discriminant $d$ of $\alpha + Z$ is $u^2$ times the discriminant of $\alpha'$, and $d / \delta \in U^1_K$ for the discriminant $\delta$ of $\alpha$, because $\mathrm{ord}_K(\delta) \le -n$. Since $p \ne 2$, the unit $d / \delta$ is a square $b^2$. Thus $u (\alpha' - \sigma(\alpha')) = \pm b (\alpha - \sigma(\alpha))$ in $\bar K$, and the element $\alpha' - \sigma(\alpha') \notin K$ lies in $L$ and in $L'$. -/
+/-- **`Langlands.LocalGL2.TypeNormalizerRamifiedField` holds** (Bushnell and Henniart, 15.7 and 20.2). The congruence gives a unit $u$ and $c \in K$ with $u g^{-1} \alpha' g - c = \alpha + Z$ and $Z \in \mathfrak{P}^{1-m}_{\mathfrak{J}}$. The discriminant $d$ of $\alpha + Z$ is $u^2$ times the discriminant of $\alpha'$, and $d / \delta \in U^1_K$ for the discriminant $\delta$ of $\alpha$, because $\mathrm{ord}_K(\delta) \le -n$. The Iwahori order makes $L/K$ totally ramified, so $p \ne 2$ because $L/K$ is tamely ramified. Thus the unit $d / \delta$ is a square $b^2$. Thus $u (\alpha' - \sigma(\alpha')) = \pm b (\alpha - \sigma(\alpha))$ in $\bar K$, and the element $\alpha' - \sigma(\alpha') \notin K$ lies in $L$ and in $L'$. -/
 theorem typeNormalizerRamifiedField_holds : TypeNormalizerRamifiedField K := by
-  intro h2 P Q D D' g hI hA hn hgN hg
+  intro P Q ht ht' D D' g hI hA hn hgN hg
+  have h2 : (2 : 𝓀[K]) ≠ 0 := by
+    have hv := D.hv
+    rw [hI] at hv
+    exact ht.two_ne_zero_of_isTotallyRamifiedExt hv.isTotallyRamifiedExt_of_iwahori
   obtain ⟨u, hu0, -, c, hmem⟩ := D.exists_smul_conj_sub_mem D' hA hn hgN hg
   have hnm := D.level_eq_two_mul_sub_one
   have hl1 := D.one_le_level
@@ -734,7 +738,7 @@ theorem typeNormalizerRamifiedField_holds : TypeNormalizerRamifiedField K := by
   have hZm : Z ∈ radPow K D.A (1 - m) := by
     rw [hZ, sub_right_comm]
     exact hmem
-  obtain ⟨hd0, hdo⟩ := disc_ne_zero_and_ord_le (Or.inl h2) D.hv D.minElt
+  obtain ⟨hd0, hdo⟩ := disc_ne_zero_and_ord_le ht D.hv D.minElt
   rw [hI] at hdo
   have hdo' : ord K (X.trace ^ 2 - 4 * X.det) ≤ -(n : ℤ) := by
     have he : ChainOrder.iwahori.e = 2 := rfl
@@ -817,7 +821,7 @@ theorem typeNormalizerRamifiedField_holds : TypeNormalizerRamifiedField K := by
         linear_combination h2'
       exact (mul_eq_zero.1 e).resolve_left h20
     rw [← h1] at h3
-    apply D'.minElt.sub_galConj_not_mem (Or.inl h2)
+    apply D'.minElt.sub_galConj_not_mem ht'
     rw [← hδQ, h3]
     exact zero_mem_ordBall _
   have hxQm : xQ ∈ Q.L := (D'.α - galConj K Q.L D'.α).2

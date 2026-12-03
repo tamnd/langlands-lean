@@ -363,9 +363,9 @@ theorem contragredient_rep_iso (D : TameDatum K L ξ) : D.rep.contragredient.Iso
 end TameDatum
 
 variable (K) in
-/-- **The contragredient of a type representation** (Bushnell and Henniart, The local Langlands conjecture for GL(2), 19.4). The statement `Langlands.LocalGL2.TypeRepContragredient K` holds, with the inverse datum. The hypothesis $p \ne 2$ is not used. -/
+/-- **The contragredient of a type representation** (Bushnell and Henniart, The local Langlands conjecture for GL(2), 19.4). The statement `Langlands.LocalGL2.TypeRepContragredient K` holds, with the inverse datum, for each residue characteristic. -/
 theorem typeRepContragredient : TypeRepContragredient K :=
-  fun _ _ D _ _ hπ hπ' => ⟨D.inv, hπ'.trans ((iso_contragredient_of_iso hπ).trans
+  fun _ D _ _ hπ hπ' => ⟨D.inv, hπ'.trans ((iso_contragredient_of_iso hπ).trans
     D.contragredient_rep_iso)⟩
 
 end Datum
