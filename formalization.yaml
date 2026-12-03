@@ -2771,6 +2771,18 @@ status:
       kind: theorem
       status: proved
       note: 'the class of sigma(P) is imprimitive when L/K is unramified, for each p'
+    - name: Langlands.LocalGL2.exists_tamePair_of_line_stab
+      kind: theorem
+      status: proved
+      note: 'Clifford theory for W_K with W_L equal to the stabilizer of the line (Bushnell and Henniart, 41.3)'
+    - name: Langlands.LocalGL2.eq_signChar_of_charCorrespond
+      kind: theorem
+      status: proved
+      note: 'the character of W_K for kappa_u is the sign character of W_K / W_L for L/K unramified'
+    - name: Langlands.LocalGL2.exists_unramPair_of_isUnramImprimitive
+      kind: theorem
+      status: proved
+      note: 'an irreducible parameter fixed by the twist with kappa_u is sigma(P) for an unramified pair, for each p'
     - name: Langlands.LocalGL2.ArtinTransferCompat
       kind: statement
       status: proved

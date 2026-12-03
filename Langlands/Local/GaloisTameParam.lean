@@ -455,17 +455,23 @@ theorem mem_lineStab_of_isScalarMat (ρ : W →* GL (Fin 2) ℂ) {v : Fin 2 → 
   obtain ⟨c, hc⟩ := hg
   exact ⟨c, hc v⟩
 
-/-- Let $\rho(n_0)$ be not scalar with eigenvector $v$. If $\rho(g)$ commutes with $\rho(n_0)$, then $g$ stabilizes the line $\mathbb{C} v$. -/
-theorem mem_lineStab_of_commute (ρ : W →* GL (Fin 2) ℂ) {v : Fin 2 → ℂ} (hv : v ≠ 0) {n₀ g : W}
-    (hns : ¬ IsScalarMat (ρ n₀ : Matrix (Fin 2) (Fin 2) ℂ)) {a : ℂ}
-    (ha : (ρ n₀ : Matrix (Fin 2) (Fin 2) ℂ) *ᵥ v = a • v)
-    (hc : (ρ g : Matrix (Fin 2) (Fin 2) ℂ) * ρ n₀ = (ρ n₀ : Matrix (Fin 2) (Fin 2) ℂ) * ρ g) :
-    g ∈ lineStab ρ hv := by
+/-- Let $M$ be a matrix that is not scalar, with eigenvector $v$. If $\rho(g)$ commutes with $M$, then $g$ stabilizes the line $\mathbb{C} v$: the eigenspace of $M$ that contains $v$ is the line $\mathbb{C} v$, and $\rho(g)$ maps it to itself. -/
+theorem mem_lineStab_of_commute_mat (ρ : W →* GL (Fin 2) ℂ) {v : Fin 2 → ℂ} (hv : v ≠ 0) {g : W}
+    {M : Matrix (Fin 2) (Fin 2) ℂ} (hns : ¬ IsScalarMat M) {a : ℂ} (ha : M *ᵥ v = a • v)
+    (hc : (ρ g : Matrix (Fin 2) (Fin 2) ℂ) * M = M * ρ g) : g ∈ lineStab ρ hv := by
   rw [mem_lineStab_iff]
   by_contra hd
   apply hns
   refine ⟨a, mulVec_eq_smul_of_gtpDet_ne_zero hd ha ?_⟩
   rw [mulVec_mulVec, ← hc, ← mulVec_mulVec, ha, mulVec_smul]
+
+/-- Let $\rho(n_0)$ be not scalar with eigenvector $v$. If $\rho(g)$ commutes with $\rho(n_0)$, then $g$ stabilizes the line $\mathbb{C} v$. -/
+theorem mem_lineStab_of_commute (ρ : W →* GL (Fin 2) ℂ) {v : Fin 2 → ℂ} (hv : v ≠ 0) {n₀ g : W}
+    (hns : ¬ IsScalarMat (ρ n₀ : Matrix (Fin 2) (Fin 2) ℂ)) {a : ℂ}
+    (ha : (ρ n₀ : Matrix (Fin 2) (Fin 2) ℂ) *ᵥ v = a • v)
+    (hc : (ρ g : Matrix (Fin 2) (Fin 2) ℂ) * ρ n₀ = (ρ n₀ : Matrix (Fin 2) (Fin 2) ℂ) * ρ g) :
+    g ∈ lineStab ρ hv :=
+  mem_lineStab_of_commute_mat ρ hv hns ha hc
 
 /-- Let $H$ be a subgroup of index $2$ in the stabilizer of a line. If some element does not stabilize the line, then the stabilizer is $H$. -/
 theorem lineStab_eq_of_le (ρ : W →* GL (Fin 2) ℂ) {v : Fin 2 → ℂ} (hv : v ≠ 0) {H : Subgroup W}
@@ -854,7 +860,7 @@ theorem eq_of_restrictSubgroup_eq {L L' : IntermediateField K (AlgebraicClosure 
   exact le_antisymm (key L' L h.symm) (key L L' h)
 
 /-- **Clifford theory for $W_K$.** Let $\rho$ be a Weil-Deligne representation of dimension $2$ whose representation part is irreducible. Let $N$ be a normal subgroup of $W_K$ with a common eigenvector $v$, and let $n_0 \in N$ have a non-scalar image. Then $\rho \cong \sigma(L, \xi)$ for a pair $(L, \xi)$ with $W_L$ the stabilizer of the line $\mathbb{C} v$. The hypothesis `hU` gives the last condition of admissibility. -/
-theorem exists_tamePair_of_line (I : GaloisTameInputs K) (ρ : WeilDeligneRep K 2)
+theorem exists_tamePair_of_line_stab (I : GaloisTameInputs K) (ρ : WeilDeligneRep K 2)
     (hirr : IsIrreducibleRep ρ.r) {N : Subgroup (WeilGroup K)} [N.Normal] {v : Fin 2 → ℂ}
     (hv : v ≠ 0) (heig : ∀ n ∈ N, ∃ c : ℂ, (ρ.r n : Matrix (Fin 2) (Fin 2) ℂ) *ᵥ v = c • v)
     {n₀ : WeilGroup K} (hn₀ : n₀ ∈ N) (hns : ¬ IsScalarMat (ρ.r n₀ : Matrix (Fin 2) (Fin 2) ℂ))
@@ -863,8 +869,9 @@ theorem exists_tamePair_of_line (I : GaloisTameInputs K) (ρ : WeilDeligneRep K 
       (∀ h : restrictSubgroup K L,
         (ρ.r h : Matrix (Fin 2) (Fin 2) ℂ) *ᵥ v = (charW (artOf L) ξ h : ℂ) • v) →
       (∃ φ : Kˣ →* ℂˣ, ∀ u ∈ unitFilt L 1, ξ u = φ (normUnits K L u)) → IsUnramifiedExt K L) :
-    ∃ P : TamePair K, ∀ art : P.Lˣ ≃ₜ* WeilGroup.Ab P.L, IsLocalArtinMap P.L art →
-      ρ.Iso (tameParam art P.ξ P.adm.smooth) := by
+    ∃ P : TamePair K, restrictSubgroup K P.L = lineStab ρ.r hv ∧
+      ∀ art : P.Lˣ ≃ₜ* WeilGroup.Ab P.L, IsLocalArtinMap P.L art →
+        ρ.Iso (tameParam art P.ξ P.adm.smooth) := by
   have hidx := index_lineStab hv heig hirr hn₀ hns
   have hopen : IsOpen (lineStab ρ.r hv : Set (WeilGroup K)) :=
     Subgroup.isOpen_mono (ker_le_lineStab ρ.r hv) ρ.isOpen_ker
@@ -911,12 +918,26 @@ theorem exists_tamePair_of_line (I : GaloisTameInputs K) (ρ : WeilDeligneRep K 
         congr 1
         rw [hχ, MonoidHom.comp_assoc, normUnits_comp_galConjUnits]
       unramified_of_factor := hU L hL ξ hξv }
-  refine ⟨⟨L, ξ, adm⟩, fun art hart => ?_⟩
+  refine ⟨⟨L, ξ, adm⟩, hL, fun art hart => ?_⟩
   obtain rfl := isLocalArtinMap_unique L art (artOf L) hart (isLocalArtinMap_artOf L)
   have hiso : (tameParam (artOf L) ξ hξ).Iso ρ :=
     iso_indWD_of_eigenvector (Algebra.IsQuadraticExtension.finrank_eq_two K L) hs
       (isOpen_ker_charW (artOf L) hξ) hne ρ hv hξv
   exact (WeilDeligneRep.setoid (K := K) (m := 2)).symm hiso
+
+/-- **Clifford theory for $W_K$**, without the Weil group of the field. This is `Langlands.LocalGL2.exists_tamePair_of_line_stab` without the equality $W_L = \mathrm{Stab}(\mathbb{C} v)$. -/
+theorem exists_tamePair_of_line (I : GaloisTameInputs K) (ρ : WeilDeligneRep K 2)
+    (hirr : IsIrreducibleRep ρ.r) {N : Subgroup (WeilGroup K)} [N.Normal] {v : Fin 2 → ℂ}
+    (hv : v ≠ 0) (heig : ∀ n ∈ N, ∃ c : ℂ, (ρ.r n : Matrix (Fin 2) (Fin 2) ℂ) *ᵥ v = c • v)
+    {n₀ : WeilGroup K} (hn₀ : n₀ ∈ N) (hns : ¬ IsScalarMat (ρ.r n₀ : Matrix (Fin 2) (Fin 2) ℂ))
+    (hU : ∀ (L : IntermediateField K (AlgebraicClosure K)) [Algebra.IsQuadraticExtension K L]
+      [Algebra.IsSeparable K L], restrictSubgroup K L = lineStab ρ.r hv → ∀ ξ : Lˣ →* ℂˣ,
+      (∀ h : restrictSubgroup K L,
+        (ρ.r h : Matrix (Fin 2) (Fin 2) ℂ) *ᵥ v = (charW (artOf L) ξ h : ℂ) • v) →
+      (∃ φ : Kˣ →* ℂˣ, ∀ u ∈ unitFilt L 1, ξ u = φ (normUnits K L u)) → IsUnramifiedExt K L) :
+    ∃ P : TamePair K, ∀ art : P.Lˣ ≃ₜ* WeilGroup.Ab P.L, IsLocalArtinMap P.L art →
+      ρ.Iso (tameParam art P.ξ P.adm.smooth) :=
+  (exists_tamePair_of_line_stab I ρ hirr hv heig hn₀ hns hU).imp fun _ h => h.2
 
 /-- An irreducible representation of $W_K$ of dimension $2$ with open kernel is not scalar on the whole inertia group. If it were, the eigenline of a Frobenius element would be stable. -/
 theorem not_forall_isScalarMat_inertia {ρ : WeilGroup K →* GL (Fin 2) ℂ} (hirr : IsIrreducibleRep ρ)
