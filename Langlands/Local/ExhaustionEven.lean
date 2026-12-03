@@ -281,7 +281,7 @@ theorem exists_evenDatum_iso (h2 : (2 : 𝓀[K]) ≠ 0) {A : ChainOrder}
   have : Algebra.IsSeparable K L := isSeparable_of_two_ne_zero K L (two_ne_zero_of_residue h2)
   obtain ⟨ξ, hξ, W, _, _, Λ, hfd, hirr, hirr1, hθ, hz, hd, T, hT0, hT⟩ :=
     exists_evenType_of_rep hv ψ hψ h2 hα hαm hn hm hadm hw₀ hw₀U
-  obtain ⟨hmin, hlev⟩ := hξ.isMinimal h2 hψ (by omega) hαm
+  obtain ⟨hmin, hlev⟩ := hξ.isMinimal (Or.inl h2) hψ (by omega) hαm
   subst hlev
   let D : EvenDatum K L ξ :=
     { ψ := ψ, hψ := hψ, A := A, v := v, hv := hv, ξ₀ := ξ, n := level ξ, level_eq := rfl,

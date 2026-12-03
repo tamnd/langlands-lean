@@ -192,33 +192,37 @@ theorem IsCompatible.isSmoothChar (hψ : IsConductor ψ (-1)) (hα : α ∈ ordB
     (hξ : IsCompatible ψ n α ξ) : IsSmoothChar E ξ :=
   Subgroup.isOpen_mono (fun _ hy => hξ.eq_one_of_mem hψ hα hy) (isOpen_unitFilt (n + 1))
 
-/-- **The witness of minimality.** Let $2 \ne 0$ in $k_F$, let $\psi$ have level one, and let $\alpha \in E$ be minimal of level $n \ge 1$. If $\xi$ is compatible with $\alpha$, then there is $y \in U^n_E$ of norm $1$ with $\xi(y) \ne 1$. The element is $y = w / \sigma(w)$ with $w = 1 + t$ and $t = (c/2)(\alpha - \sigma(\alpha))^{-1}$, where $\psi(c) \ne 1$. -/
-theorem IsCompatible.exists_norm_eq_one (h2 : (2 : 𝓀[F]) ≠ 0) (hψ : IsConductor ψ (-1))
+/-- **The witness of minimality.** Let $E/F$ be tamely ramified, let $\psi$ have level one, and let $\alpha \in E$ be minimal of level $n \ge 1$. If $\xi$ is compatible with $\alpha$, then there is $y \in U^n_E$ of norm $1$ with $\xi(y) \ne 1$. The element is $y = w / \sigma(w)$ with $w = 1 + t$ and $t = (c/\tau) \beta (\alpha - \sigma(\alpha))^{-1}$. Here $\psi(c) \ne 1$, and $\beta \in \mathcal{O}_E$ has a trace $\tau$ that is a unit (`exists_ord_trace_eq_zero`). If $2 \ne 0$ in $k_F$, one can take $\beta = 1$ and $\tau = 2$. -/
+theorem IsCompatible.exists_norm_eq_one (htame : IsTameQuadratic F E) (hψ : IsConductor ψ (-1))
     (hn : 1 ≤ n) (hα : IsMinimalElt F n α) (hξ : IsCompatible ψ n α ξ) :
     ∃ y ∈ unitFilt E n, normUnits F E y = 1 ∧ ξ y ≠ 1 := by
   set σ := galConj F E with hσ
   obtain ⟨c, hc, hψc⟩ := hψ.nontrivial
   have hc0 : c ≠ 0 := fun h => hψc (by rw [h, AddChar.map_zero_eq_one])
   have hc' : 0 ≤ ord F c := (mem_ordBall_of_ne_zero hc0).1 (by simpa using hc)
-  have h20 : (2 : F) ≠ 0 := two_ne_zero_of_residue h2
   set δ : E := α - σ α with hδ
   have hαm : α ∈ ordBall E (-n) := hα.1
   have hσα : σ α ∈ ordBall E (-n) := (map_mem_ordBall_iff σ α _).2 hαm
   have hδm : δ ∈ ordBall E (-n) := by
     rw [hδ, sub_eq_add_neg]
     exact add_mem_ordBall hαm (neg_mem_ordBall hσα)
-  have hδn : δ ∉ ordBall E (1 - n) := hα.sub_galConj_not_mem h2
+  have hδn : δ ∉ ordBall E (1 - n) := hα.sub_galConj_not_mem htame
   have hδ0 : δ ≠ 0 := fun h0 => hδn (h0 ▸ zero_mem_ordBall _)
   have hδo : ord E δ = -n := by
     have h1 := (mem_ordBall_of_ne_zero hδ0).1 hδm
     have h2' : ¬ 1 - (n : ℤ) ≤ ord E δ := fun h => hδn (mem_ordBall_of_le hδ0 h)
     omega
-  have hc2 : c / 2 ≠ 0 := div_ne_zero hc0 h20
-  set t : E := algebraMap F E (c / 2) * δ⁻¹ with ht
+  obtain ⟨β, hβ, hτ0, hτo⟩ := exists_ord_trace_eq_zero htame
+  set τ := Algebra.trace F E β with hτ
+  have hβ0 : β ≠ 0 := fun h => hτ0 (by rw [hτ, h, map_zero])
+  have hβo : 0 ≤ ord E β := (mem_ordBall_of_ne_zero hβ0).1 hβ
+  have hcτ : c / τ ≠ 0 := div_ne_zero hc0 hτ0
+  have hcβ : algebraMap F E (c / τ) * β ≠ 0 := mul_ne_zero ((map_ne_zero _).2 hcτ) hβ0
+  set t : E := algebraMap F E (c / τ) * β * δ⁻¹ with ht
   have htm : t ∈ ordBall E n := by
-    apply mem_ordBall_of_le (mul_ne_zero ((map_ne_zero _).2 hc2) (inv_ne_zero hδ0))
-    rw [ord_mul ((map_ne_zero _).2 hc2) (inv_ne_zero hδ0), ord_inv hδ0, ord_algebraMap_eq,
-      div_eq_mul_inv, ord_mul hc0 (inv_ne_zero h20), ord_inv h20, ord_two_eq_zero h2, hδo]
+    apply mem_ordBall_of_le (mul_ne_zero hcβ (inv_ne_zero hδ0))
+    rw [ord_mul hcβ (inv_ne_zero hδ0), ord_mul ((map_ne_zero _).2 hcτ) hβ0, ord_inv hδ0,
+      ord_algebraMap_eq, div_eq_mul_inv, ord_mul hc0 (inv_ne_zero hτ0), ord_inv hτ0, hτo, hδo]
     have h4 := ramIdx_pos (F := F) (E := E)
     nlinarith
   have hσt : σ t ∈ ordBall E n := (map_mem_ordBall_iff σ t _).2 htm
@@ -254,19 +258,19 @@ theorem IsCompatible.exists_norm_eq_one (h2 : (2 : 𝓀[F]) ≠ 0) (hψ : IsCond
     ring
   have htr : Algebra.trace F E (α * (σ t)) = Algebra.trace F E (σ α * t) := by
     rw [← trace_galConj (F := F) (σ α * t), map_mul (galConj F E) (σ α) t, hσ, galConj_galConj]
-  have hδt : δ * t = algebraMap F E (c / 2) := by
+  have hδt : δ * t = algebraMap F E (c / τ) * β := by
     rw [ht, mul_comm, mul_assoc, inv_mul_cancel₀ hδ0, mul_one]
   have key : Algebra.trace F E (α * (((w / w' : Eˣ) : E) - 1)) =
       c + Algebra.trace F E (α * r) := by
     rw [hyv, mul_add, map_add, mul_sub, map_sub, htr, ← map_sub, ← sub_mul, ← hδ, hδt,
-      trace_algebraMap_eq_two_mul, mul_div_cancel₀ _ h20]
+      ← Algebra.smul_def, map_smul, smul_eq_mul, ← hτ, div_mul_cancel₀ c hτ0]
   rw [key, AddChar.map_add_eq_mul, psi_trace_mul_eq_one hψ hαm hrm, mul_one] at h1'
   exact h1'
 
-/-- **Compatible characters of minimal elements are minimal** (BH §18 and §15). Let $2 \ne 0$ in $k_F$, let $\psi$ have level one, and let $\alpha \in E$ be minimal of level $n \ge 1$. If $\xi$ is compatible with $\alpha$, then $\xi$ is a minimal character of level $n$. -/
-theorem IsCompatible.isMinimal (h2 : (2 : 𝓀[F]) ≠ 0) (hψ : IsConductor ψ (-1)) (hn : 1 ≤ n)
+/-- **Compatible characters of minimal elements are minimal** (BH §18 and §15). Let $E/F$ be tamely ramified, let $\psi$ have level one, and let $\alpha \in E$ be minimal of level $n \ge 1$. If $\xi$ is compatible with $\alpha$, then $\xi$ is a minimal character of level $n$. -/
+theorem IsCompatible.isMinimal (htame : IsTameQuadratic F E) (hψ : IsConductor ψ (-1)) (hn : 1 ≤ n)
     (hα : IsMinimalElt F n α) (hξ : IsCompatible ψ n α ξ) : IsMinimal F E ξ ∧ level ξ = n := by
-  obtain ⟨y, hy, hN, hξy⟩ := hξ.exists_norm_eq_one h2 hψ hn hα
+  obtain ⟨y, hy, hN, hξy⟩ := hξ.exists_norm_eq_one htame hψ hn hα
   have hlev : IsLevel ξ n :=
     ⟨fun z hz => hξ.eq_one_of_mem hψ hα.1 hz, fun hle => hξy (hle hy)⟩
   have hl : level ξ = n := hlev.level_eq
@@ -408,7 +412,7 @@ theorem exists_tameDatum_iso_of_odd (h2 : (2 : 𝓀[K]) ≠ 0) {A : ChainOrder}
   have hn : 1 ≤ n := by
     obtain ⟨k, rfl⟩ := hodd
     omega
-  obtain ⟨hmin, hlev⟩ := (isCompatible_of_mem_cuspTypes hv ψ hψ n α hα ξ hmem).isMinimal h2 hψ hn hαm
+  obtain ⟨hmin, hlev⟩ := (isCompatible_of_mem_cuspTypes hv ψ hψ n α hα ξ hmem).isMinimal (Or.inl h2) hψ hn hαm
   exact ⟨ξ, exists_tameDatum_iso_of_eigenvector hv ψ hψ hlev hodd hα hmin hαm hmem hπ hw hwJ⟩
 
 end Datum

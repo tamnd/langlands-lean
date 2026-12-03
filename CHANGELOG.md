@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- The minimal elements and the compatible characters no longer need p odd when E/F is unramified (`LocalGL2.IsMinimalElt.sub_galConj_not_mem`, `LocalGL2.IsCompatible.exists_norm_eq_one`, `LocalGL2.IsCompatible.isMinimal`). The proofs used 1/2. They now use an integer beta of E whose trace tau is a unit: alpha - tr(alpha beta)/tau = (alpha - sigma(alpha)) sigma(beta)/tau.
+
 ## v0.5.4 (2026-12-02)
 
 ### Added

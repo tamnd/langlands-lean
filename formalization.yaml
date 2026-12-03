@@ -4198,11 +4198,15 @@ status:
     - name: Langlands.LocalGL2.IsCompatible.exists_norm_eq_one
       kind: theorem
       status: proved
-      note: 'The witness of minimality: an element of $U^n_E$ of norm $1$ at which $\xi$ is not $1$.'
+      note: 'The witness of minimality: an element of $U^n_E$ of norm $1$ at which $\xi$ is not $1$ (E/F tamely ramified).'
     - name: Langlands.LocalGL2.IsCompatible.isMinimal
       kind: theorem
       status: proved
-      note: 'A character compatible with a minimal element of level $n$ is minimal of level $n$.'
+      note: 'A character compatible with a minimal element of level $n$ is minimal of level $n$ (E/F tamely ramified).'
+    - name: Langlands.LocalGL2.IsMinimalElt.sub_galConj_not_mem
+      kind: theorem
+      status: proved
+      note: 'A minimal element alpha of level n has alpha - sigma(alpha) outside p_E^(1-n) (E/F tamely ramified).'
     - name: Langlands.LocalGL2.embGL_mem_eigenSub_psiAlpha
       kind: theorem
       status: proved

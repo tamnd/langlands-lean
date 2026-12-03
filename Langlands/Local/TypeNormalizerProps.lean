@@ -382,25 +382,25 @@ theorem algebraMap_mem_ordBall_zero {a : F} (ha : a ≠ 0) (h : ord F a = 0) :
 
 variable [Algebra.IsQuadraticExtension F E] [Algebra.IsSeparable F E]
 
-/-- **A minimal element is far from its conjugate.** Let $2 \ne 0$ in $k_F$ and let $\alpha \in E$ be minimal of level $n$. Then $\alpha - \sigma(\alpha) \notin \mathfrak{p}^{1-n}_E$, because $\alpha - \sigma(\alpha) = 2 (\alpha - \mathrm{tr}(\alpha)/2)$ and $2$ is a unit. -/
-theorem IsMinimalElt.sub_galConj_not_mem (h2 : (2 : 𝓀[F]) ≠ 0) {n : ℕ} {α : E}
+/-- **A minimal element is far from its conjugate.** Let $E/F$ be tamely ramified and let $\alpha \in E$ be minimal of level $n$. Then $\alpha - \sigma(\alpha) \notin \mathfrak{p}^{1-n}_E$. Take $\beta \in \mathcal{O}_E$ whose trace $t$ is a unit (`exists_ord_trace_eq_zero`). Then $\alpha - \mathrm{tr}(\alpha \beta)/t = (\alpha - \sigma(\alpha)) \, \sigma(\beta)/t$, and $\sigma(\beta)/t$ is an integer. If $2 \ne 0$ in $k_F$, then $\beta = 1$ works, and this is the formula $\alpha - \mathrm{tr}(\alpha)/2 = (\alpha - \sigma(\alpha))/2$. -/
+theorem IsMinimalElt.sub_galConj_not_mem (ht : IsTameQuadratic F E) {n : ℕ} {α : E}
     (hα : IsMinimalElt F n α) : α - galConj F E α ∉ ordBall E (1 - n) := by
   intro h
-  have h20 : (2 : F) ≠ 0 := two_ne_zero_of_residue h2
-  set w : E := algebraMap F E (2 : F)⁻¹ with hw
-  have hw2 : 2 * w = 1 := by
-    rw [hw, map_inv₀, map_ofNat]
-    exact mul_inv_cancel₀ (by
-      have := (map_ne_zero (algebraMap F E)).2 h20
-      rwa [map_ofNat] at this)
-  have hwm : w ∈ ordBall E 0 := algebraMap_mem_ordBall_zero (inv_ne_zero h20)
-    (by rw [ord_inv h20, ord_two_eq_zero h2, neg_zero])
-  have e : α - algebraMap F E (Algebra.trace F E α * 2⁻¹) = (α - galConj F E α) * w := by
-    rw [map_mul, algebraMap_trace_eq_add, ← hw]
-    linear_combination (-α) * hw2
-  apply hα.2 (Algebra.trace F E α * 2⁻¹)
+  obtain ⟨β, hβ, ht0, hto⟩ := exists_ord_trace_eq_zero ht
+  set t := Algebra.trace F E β with htdef
+  set s : E := algebraMap F E t⁻¹ with hs
+  have hts : (β + galConj F E β) * s = 1 := by
+    rw [hs, ← algebraMap_trace_eq_add, ← map_mul, mul_inv_cancel₀ ht0, map_one]
+  have hsm : s ∈ ordBall E 0 := algebraMap_mem_ordBall_zero (inv_ne_zero ht0)
+    (by rw [ord_inv ht0, hto, neg_zero])
+  have hσβ : galConj F E β ∈ ordBall E 0 := (map_mem_ordBall_iff _ β 0).2 hβ
+  have e : α - algebraMap F E (Algebra.trace F E (α * β) * t⁻¹) =
+      (α - galConj F E α) * (galConj F E β * s) := by
+    rw [map_mul, algebraMap_trace_eq_add, map_mul (galConj F E), ← hs]
+    linear_combination (-α) * hts
+  apply hα.2 (Algebra.trace F E (α * β) * t⁻¹)
   rw [e]
-  exact mem_ordBall_congr (by ring) (mul_mem_ordBall_add h hwm)
+  exact mem_ordBall_congr (by ring) (mul_mem_ordBall_add h (mul_mem_ordBall_add hσβ hsm))
 
 omit [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F] [ValuativeRel E]
   [TopologicalSpace E] [IsNonarchimedeanLocalField E]
@@ -419,7 +419,7 @@ theorem disc_ne_zero_and_ord_le (h2 : (2 : 𝓀[F]) ≠ 0) {A : ChainOrder}
     (Algebra.leftMulMatrix v α).trace ^ 2 - 4 * (Algebra.leftMulMatrix v α).det ≠ 0 ∧
       A.e * ord F ((Algebra.leftMulMatrix v α).trace ^ 2 - 4 * (Algebra.leftMulMatrix v α).det) ≤
         -(2 * n) := by
-  have hn := hα.sub_galConj_not_mem h2
+  have hn := hα.sub_galConj_not_mem (Or.inl h2)
   have h0 : α - galConj F E α ≠ 0 := fun h => hn (h ▸ zero_mem_ordBall _)
   have ho : ord E (α - galConj F E α) ≤ -n := by
     by_contra hc
@@ -491,7 +491,7 @@ theorem sub_mem_or_sub_galConj_mem (h2 : (2 : 𝓀[F]) ≠ 0) {A : ChainOrder}
       rw [e1]
       exact mul_mem_radPow (add_mem hB (adjugate_mem_radPow hB)) hZ
     exact add_mem (sub_mem (sub_mem h1 h2) h3) h4
-  have hσ := hα.sub_galConj_not_mem h2
+  have hσ := hα.sub_galConj_not_mem (Or.inl h2)
   by_contra hcon
   rw [not_or] at hcon
   obtain ⟨ha, hb⟩ := hcon
@@ -817,7 +817,7 @@ theorem typeNormalizerRamifiedField_holds : TypeNormalizerRamifiedField K := by
         linear_combination h2'
       exact (mul_eq_zero.1 e).resolve_left h20
     rw [← h1] at h3
-    apply D'.minElt.sub_galConj_not_mem h2
+    apply D'.minElt.sub_galConj_not_mem (Or.inl h2)
     rw [← hδQ, h3]
     exact zero_mem_ordBall _
   have hxQm : xQ ∈ Q.L := (D'.α - galConj K Q.L D'.α).2
