@@ -86,8 +86,8 @@ theorem det_embGL_eq_normUnits (v : Module.Basis (Fin 2) F E) (y : Eˣ) :
   rw [Matrix.GeneralLinearGroup.val_det_apply, val_normUnits, val_embGL,
     Algebra.norm_eq_matrix_det v]
 
-/-- **Two type characters on one group** (BH §15). Let $p \ne 2$, and let $(\psi, \alpha, \xi)$ and $(\psi', \alpha', \xi')$ be compatible for the same level $n$, chain order and basis, with $\xi = \xi' \otimes \varphi_E$ for a smooth character $\varphi$ of $F^\times$. Then $\theta = \theta' \cdot (\varphi \circ \det)$ on $E^\times U^{[n/2]+1}_{\mathfrak{A}}$. -/
-theorem typeChar_eq_mul_detChar [Algebra.IsSeparable F E] (h2 : (2 : 𝓀[F]) ≠ 0) {ψ ψ' : AddChar F ℂ}
+/-- **Two type characters on one group** (BH §15). Let $E/F$ be tamely ramified, and let $(\psi, \alpha, \xi)$ and $(\psi', \alpha', \xi')$ be compatible for the same level $n$, chain order and basis, with $\xi = \xi' \otimes \varphi_E$ for a smooth character $\varphi$ of $F^\times$. Then $\theta = \theta' \cdot (\varphi \circ \det)$ on $E^\times U^{[n/2]+1}_{\mathfrak{A}}$. -/
+theorem typeChar_eq_mul_detChar [Algebra.IsSeparable F E] (ht : IsTameQuadratic F E) {ψ ψ' : AddChar F ℂ}
     (hψ : IsConductor ψ (-1)) (hψ' : IsConductor ψ' (-1)) {α α' : E}
     (hα : Algebra.leftMulMatrix v α ∈ radPow F A (-n))
     (hα' : Algebra.leftMulMatrix v α' ∈ radPow F A (-n)) {ξ ξ' : Eˣ →* ℂˣ}
@@ -128,7 +128,7 @@ theorem typeChar_eq_mul_detChar [Algebra.IsSeparable F E] (h2 : (2 : 𝓀[F]) �
     rw [typeChar_eq_one hv _ _ _ _ _ _ ⟨x, hxJ⟩ hx1, typeChar_eq_one hv _ _ _ _ _ _ ⟨x, hxJ⟩ hx1,
       one_mul]
     exact h1.symm
-  have hU := unitsFilt_le_of_commutator_mem hv (Or.inl h2) hE (by omega : 1 ≤ n / 2 + 1) hc hN
+  have hU := unitsFilt_le_of_commutator_mem hv ht hE (by omega : 1 ≤ n / 2 + 1) hc hN
   refine (hρ g).1 ?_
   obtain ⟨y, u, hu, hx⟩ := (mem_jGroup_iff_exists_mul hv _ g).1 g.2
   have e : g = ⟨embGL v y, embGL_mem_jGroup hv _ y⟩ * ⟨u, unitsFilt_le_jGroup hv _ hu⟩ :=
@@ -179,7 +179,7 @@ theorem rep_iso_of_eq_basis (h2 : (2 : 𝓀[K]) ≠ 0) [Algebra.IsSeparable K L]
   have hθ1 : IsThetaScalar D.hv D.ψ D.hψ D.hα D.ξ₀ D.compat Λ₁ := by
     intro g hg hg1
     change (θJ g : ℂ) • Λ' g = _
-    rw [hθ' g hg hg1, smul_smul, typeChar_eq_mul_detChar D.hv h2 D.hψ hψ' D.hα hα' D.compat hc'
+    rw [hθ' g hg hg1, smul_smul, typeChar_eq_mul_detChar D.hv (Or.inl h2) D.hψ hψ' D.hα hα' D.compat hc'
       hφ heq0 ⟨g, hg⟩, Units.val_mul, mul_comm]
     rfl
   have hz1 : ∀ c : Kˣ, Λ₁ ⟨Langlands.scalarGL K 2 c, scalarGL_mem_jGroup D.hv _ c⟩ =
@@ -197,7 +197,7 @@ theorem rep_iso_of_eq_basis (h2 : (2 : 𝓀[K]) ≠ 0) [Algebra.IsSeparable K L]
     change LinearMap.det ((θJ _ : ℂ) • Λ' _) = _
     rw [LinearMap.det_smul, hd' x, heq0, twistChar_apply, Units.val_mul, mul_pow, mul_comm]
     simp [θJ, detChar, det_embGL_eq_normUnits]
-  have hiso := cIndRep_iso_of_detNormal h2 D.minElt D.even D.pos D.irreducible_jOne D.theta hθ1
+  have hiso := cIndRep_iso_of_detNormal (Or.inl h2) D.minElt D.even D.pos D.irreducible_jOne D.theta hθ1
     D.central hz1 D.det hd1
   have hφo := isOpen_ker_detChar K 2 φ hφ
   have ho := isOpen_ker_detChar K 2 D.χ D.smooth

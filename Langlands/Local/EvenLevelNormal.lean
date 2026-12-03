@@ -9,7 +9,7 @@ import Langlands.Local.CIndRepTwist
 /-!
 # Normalized even level types
 
-Let $\alpha$ be a minimal element of even level $n = 2m \ge 2$ and $\xi$ a character of $E^\times$ compatible with $\alpha$, with residue characteristic $p \ne 2$. The representations of $J_\alpha$ from `Langlands.LocalGL2.exists_evenType` are unique only up to a twist by a character of $J_\alpha / F^\times J^1$ (`Langlands.LocalGL2.evenType_iso_twist`). This file fixes the twist. Instead of the trace condition of BH 19.3 we ask that $\det \Lambda(x) = \xi(x)^{\dim \Lambda}$ for each $x \in E^\times$. This condition is respected by twists, Galois conjugation and contragredients, and it picks out a single $\Lambda$ up to isomorphism.
+Let $\alpha$ be a minimal element of even level $n = 2m \ge 2$ and $\xi$ a character of $E^\times$ compatible with $\alpha$, with $E/F$ tamely ramified. For $p = 2$ this means that $E/F$ is unramified. The representations of $J_\alpha$ from `Langlands.LocalGL2.exists_evenType` are unique only up to a twist by a character of $J_\alpha / F^\times J^1$ (`Langlands.LocalGL2.evenType_iso_twist`). This file fixes the twist. Instead of the trace condition of BH 19.3 we ask that $\det \Lambda(x) = \xi(x)^{\dim \Lambda}$ for each $x \in E^\times$. This condition is respected by twists, Galois conjugation and contragredients, and it picks out a single $\Lambda$ up to isomorphism.
 
 ## Main definitions
 
@@ -146,8 +146,8 @@ def IsDetNormal {hv : IsAdapted A v} {m : ℕ} (ξ : Eˣ →* ℂˣ) {V : Type*}
 variable (hv : IsAdapted A v) (ψ : AddChar F ℂ) (hψ : IsConductor ψ (-1)) {n : ℕ} {α : E}
   (hαA : Algebra.leftMulMatrix v α ∈ radPow F A (-n)) (ξ : Eˣ →* ℂˣ) (hξ : IsCompatible ψ n α ξ)
 
-/-- **Normalized types of even level** (BH 19.3). Let $p \ne 2$, let $\alpha$ be minimal of even level $n = 2m \ge 2$ and $\xi$ compatible with $\alpha$. There is a finite-dimensional irreducible representation $\Lambda$ of $J_\alpha$ with $\Lambda|_{J^1}$ irreducible, $\theta$-scalar on $H^1$, $\xi$-scalar on $F^\times$ and determinant normalized for $\xi$. -/
-theorem exists_evenType_detNormal (h2 : (2 : 𝓀[F]) ≠ 0) (hα : IsMinimalElt F n α)
+/-- **Normalized types of even level** (BH 19.3). Let $E/F$ be tamely ramified, let $\alpha$ be minimal of even level $n = 2m \ge 2$ and $\xi$ compatible with $\alpha$. There is a finite-dimensional irreducible representation $\Lambda$ of $J_\alpha$ with $\Lambda|_{J^1}$ irreducible, $\theta$-scalar on $H^1$, $\xi$-scalar on $F^\times$ and determinant normalized for $\xi$. -/
+theorem exists_evenType_detNormal (ht : IsTameQuadratic F E) (hα : IsMinimalElt F n α)
     (hn : 2 * (n / 2) = n) (hm : 1 ≤ n / 2) :
     ∃ (W : Type u) (_ : AddCommGroup W) (_ : Module ℂ W)
       (Λ : Representation ℂ (jGroup v hv (n / 2)) W),
@@ -221,7 +221,7 @@ theorem exists_evenType_detNormal (h2 : (2 : 𝓀[F]) ≠ 0) (hα : IsMinimalElt
   have hcop : Nat.Coprime d M := by
     change Nat.Coprime (Module.finrank ℂ W) M
     rw [hk]
-    exact Nat.Coprime.pow_left k (coprime_ringChar F E (Or.inl h2))
+    exact Nat.Coprime.pow_left k (coprime_ringChar F E ht)
   have ha : ∃ a : ℕ, ∀ q, ψ' q ^ (d * a) = ψ' q := by
     by_cases hM : 1 < M
     · obtain ⟨a, -, ha⟩ := Nat.exists_mul_mod_eq_one_of_coprime hcop hM
@@ -263,8 +263,8 @@ theorem exists_evenType_detNormal (h2 : (2 : 𝓀[F]) ≠ 0) (hα : IsMinimalElt
 
 variable {hv ψ hψ hαA ξ hξ}
 
-/-- **Normalized even level types are unique** (BH 19.3). Let $p \ne 2$ and let $\alpha$ be minimal of even level $n \ge 2$. Let $\Lambda$ and $\Lambda'$ be finite-dimensional irreducible representations of $J_\alpha$, both $\theta$-scalar on $H^1$, $\xi$-scalar on $F^\times$ and determinant normalized for $\xi$, with $\Lambda|_{J^1}$ irreducible. Then $\Lambda' \cong \Lambda$. -/
-theorem evenType_equiv_of_detNormal (h2 : (2 : 𝓀[F]) ≠ 0) (hα : IsMinimalElt F n α)
+/-- **Normalized even level types are unique** (BH 19.3). Let $E/F$ be tamely ramified and let $\alpha$ be minimal of even level $n \ge 2$. Let $\Lambda$ and $\Lambda'$ be finite-dimensional irreducible representations of $J_\alpha$, both $\theta$-scalar on $H^1$, $\xi$-scalar on $F^\times$ and determinant normalized for $\xi$, with $\Lambda|_{J^1}$ irreducible. Then $\Lambda' \cong \Lambda$. -/
+theorem evenType_equiv_of_detNormal (ht : IsTameQuadratic F E) (hα : IsMinimalElt F n α)
     (hn : 2 * (n / 2) = n) (hm : 1 ≤ n / 2)
     {V V' : Type u} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] [AddCommGroup V']
     [Module ℂ V'] [FiniteDimensional ℂ V']
@@ -305,7 +305,7 @@ theorem evenType_equiv_of_detNormal (h2 : (2 : 𝓀[F]) ≠ 0) (hα : IsMinimalE
     exact hφN _ (pow_mem_fJOne hv hm _)
   have hcop : Nat.Coprime (Module.finrank ℂ V) (cycExp F E) := by
     rw [hdV]
-    exact Nat.Coprime.pow_left k (coprime_ringChar F E (Or.inl h2))
+    exact Nat.Coprime.pow_left k (coprime_ringChar F E ht)
   have hφι : ∀ x, φ (ι x) = 1 := fun x => by
     have := pow_gcd_eq_one.2 ⟨hφd x, hφM x⟩
     rwa [hcop.gcd_eq_one, pow_one] at this
@@ -317,7 +317,7 @@ theorem evenType_equiv_of_detNormal (h2 : (2 : 𝓀[F]) ≠ 0) (hα : IsMinimalE
   rw [hT, hφ, Units.val_one, one_smul]
 
 /-- **The normalized even level type determines the representation** (BH 19.3). Under the hypotheses of `Langlands.LocalGL2.evenType_equiv_of_detNormal`, the induced representations $c\text{-}\mathrm{Ind}\,\Lambda'$ and $c\text{-}\mathrm{Ind}\,\Lambda$ are isomorphic. -/
-theorem cIndRep_iso_of_detNormal (h2 : (2 : 𝓀[F]) ≠ 0) (hα : IsMinimalElt F n α)
+theorem cIndRep_iso_of_detNormal (ht : IsTameQuadratic F E) (hα : IsMinimalElt F n α)
     (hn : 2 * (n / 2) = n) (hm : 1 ≤ n / 2)
     {V V' : Type u} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] [AddCommGroup V']
     [Module ℂ V'] [FiniteDimensional ℂ V']
@@ -332,7 +332,7 @@ theorem cIndRep_iso_of_detNormal (h2 : (2 : 𝓀[F]) ≠ 0) (hα : IsMinimalElt 
       (ξ (Units.map (algebraMap F E).toMonoidHom c) : ℂ) • 1)
     (hd : IsDetNormal ξ Λ) (hd' : IsDetNormal ξ Λ') :
     (SmoothRep.cIndRep (jGroup v hv (n / 2)) Λ').Iso (SmoothRep.cIndRep (jGroup v hv (n / 2)) Λ) := by
-  obtain ⟨T, hT⟩ := evenType_equiv_of_detNormal h2 hα hn hm h1 hθ hθ' hz hz' hd hd'
+  obtain ⟨T, hT⟩ := evenType_equiv_of_detNormal ht hα hn hm h1 hθ hθ' hz hz' hd hd'
   exact SmoothRep.cIndRep_iso_of_equiv T hT
 
 end Langlands.LocalGL2

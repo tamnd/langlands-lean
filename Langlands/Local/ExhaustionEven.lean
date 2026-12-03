@@ -209,7 +209,7 @@ theorem exists_evenType_of_rep (h2 : (2 : 𝓀[F]) ≠ 0)
     rw [hincl, LinearMap.smul_apply, one_apply_eq_self, map_smul, hincl_val]
     exact x.1.2.2 c
   obtain ⟨W, _, _, Λ₁, hfd, hirr, hirr1, hθ₁, hz₁, hd₁⟩ :=
-    exists_evenType_detNormal hv ψ hψ hα ξ hξ h2 hαm hn hm
+    exists_evenType_detNormal hv ψ hψ hα ξ hξ (Or.inl h2) hαm hn hm
   obtain ⟨φ, T, hφ, hT⟩ := evenType_iso_twist hαm hn hm hirr1 hθ₁ hθ' hz₁ hz'
   let ι : Eˣ →* (jGroup v hv (n / 2)) := (embGL v).codRestrict (jGroup v hv (n / 2)) (fun y => embGL_mem_jGroup hv _ y)
   let ξ' : Eˣ →* ℂˣ := ξ * φ.comp ι
