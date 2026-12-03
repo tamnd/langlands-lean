@@ -4123,6 +4123,10 @@ status:
       kind: theorem
       status: proved
       note: 'Moving the lower left entry.'
+    - name: Langlands.LocalGL2.disc_not_sq_of_no_root
+      kind: theorem
+      status: proved
+      note: 'For p ne 2, a stratum whose characteristic polynomial has no root modulo $\mathfrak{p}^{1-2n}$ has a discriminant that is not a square.'
     - name: Langlands.LocalGL2.mem_radPow_iwahori_iff
       kind: theorem
       status: proved

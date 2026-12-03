@@ -17,6 +17,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 - `LocalGL2.rect_exists_R`, `LocalGL2.rectR_restrict`, `LocalGL2.rectR_comp_galConj` and `LocalGL2.rect_rectify_iff` take `IsTameQuadratic` in place of p ne 2. `LocalGL2.rectR` and `LocalGL2.rectR_le_ker` have no hypothesis: `rectR` is trivial on a field that is not tame. `LocalGL2.rectifier_holds` now follows from `LocalGL2.rectifierTame_holds`.
 - `LocalGL2.TamePair.mk_param_eq_iff_of_isLevelZero` now follows from `LocalGL2.TamePair.mk_param_eq_iff_of_isTameQuadratic`.
+- The reduction of strata has no hypothesis on p. `LocalGL2.exists_reduced_stratum` and `LocalGL2.exists_reduced_stratum_of_supercuspidal` test whether the characteristic polynomial of the stratum has a root modulo p, in place of the test on the discriminant. `LocalGL2.exists_conj_lower_mem` takes a root of the characteristic polynomial and conjugates by a unipotent element that moves a lift of an eigenvector, so it does not divide by 2. For p ne 2, the new lemma `LocalGL2.disc_not_sq_of_no_root` gives back the test on the discriminant.
 
 ## v0.5.6 (2026-12-03)
 
