@@ -461,14 +461,14 @@ theorem rectUnr_normUnits_inv (hu : IsUnramifiedExt F E) :
   · rw [h.neg_one_zpow, inv_one]
   · rw [h.neg_one_zpow, inv_neg_one]
 
-/-- **The rectifier and the conjugation.** If $R \circ \sigma = R^{-1}$, then $\Delta_{\xi \circ \sigma} = \Delta_\xi \circ \sigma$. -/
-theorem rectChar_comp_galConj (h2 : (2 : 𝓀[F]) ≠ 0) {R ξ : Eˣ →* ℂˣ} (hξ : IsAdmissible F E ξ)
+/-- **The rectifier and the conjugation.** Let $E/F$ be tamely ramified. If $R \circ \sigma = R^{-1}$, then $\Delta_{\xi \circ \sigma} = \Delta_\xi \circ \sigma$. If $E/F$ is unramified, $\Delta_\xi$ factors through the norm, so the claim holds for all $p$. -/
+theorem rectChar_comp_galConj (ht : IsTameQuadratic F E) {R ξ : Eˣ →* ℂˣ} (hξ : IsAdmissible F E ξ)
     (hRσ : R.comp (galConjUnits F E) = R⁻¹) :
     rectChar F R (ξ.comp (galConjUnits F E)) = (rectChar F R ξ).comp (galConjUnits F E) := by
   classical
   by_cases hu : IsUnramifiedExt F E
   · rw [rectChar_of_unr _ _ hu, rectChar_of_unr _ _ hu, rectUnr_comp_galConj]
-  have hne := rectTheta_ne_inv h2 hξ hu
+  have hne := rectTheta_ne_inv (Or.resolve_right ht hu) hξ hu
   have hRσ' : R⁻¹.comp (galConjUnits F E) = R := by
     ext1 y
     rw [MonoidHom.comp_apply, MonoidHom.inv_apply, ← MonoidHom.comp_apply, hRσ,
@@ -479,13 +479,13 @@ theorem rectChar_comp_galConj (h2 : (2 : 𝓀[F]) ≠ 0) {R ξ : Eˣ →* ℂˣ}
   · rw [ite_eq_right (not_not.2 hw), ite_eq_left hw, hRσ]
   · rw [ite_eq_left hw, ite_eq_right hw, hRσ']
 
-/-- **The rectifier and the inverse.** $\Delta_{\xi^{-1}} = \Delta_\xi^{-1}$. -/
-theorem rectChar_inv (h2 : (2 : 𝓀[F]) ≠ 0) (R : Eˣ →* ℂˣ) {ξ : Eˣ →* ℂˣ}
+/-- **The rectifier and the inverse.** Let $E/F$ be tamely ramified. Then $\Delta_{\xi^{-1}} = \Delta_\xi^{-1}$. If $E/F$ is unramified, $\Delta_\xi$ has order $2$, so the claim holds for all $p$. -/
+theorem rectChar_inv (ht : IsTameQuadratic F E) (R : Eˣ →* ℂˣ) {ξ : Eˣ →* ℂˣ}
     (hξ : IsAdmissible F E ξ) : rectChar F R ξ⁻¹ = (rectChar F R ξ)⁻¹ := by
   classical
   by_cases hu : IsUnramifiedExt F E
   · rw [rectChar_of_unr _ _ hu, rectChar_of_unr _ _ hu, rectUnr_normUnits_inv hu]
-  have hne := rectTheta_ne_inv h2 hξ hu
+  have hne := rectTheta_ne_inv (Or.resolve_right ht hu) hξ hu
   unfold rectChar
   rw [ite_eq_right hu, ite_eq_right hu, rectTheta_inv, rect_wo_inv hne]
   by_cases hw : WellOrderingRel (rectTheta F ξ) (rectTheta F ξ)⁻¹
@@ -609,13 +609,13 @@ omit [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F] [Valua
 theorem rect_comp_unitsMap_one (ξ : Eˣ →* ℂˣ) : ξ.comp (unitsMap (1 : E ≃ₐ[F] E)) = ξ :=
   MonoidHom.ext fun _ => congrArg ξ (Units.ext rfl)
 
-/-- **The rectifier and the automorphisms.** For every $K$-automorphism $j$ of $E$, $\Delta_{\xi \circ j} = \Delta_\xi \circ j$. -/
-theorem rectChar_comp_unitsMap (h2 : (2 : 𝓀[F]) ≠ 0) {R ξ : Eˣ →* ℂˣ} (hξ : IsAdmissible F E ξ)
+/-- **The rectifier and the automorphisms.** Let $E/F$ be tamely ramified. For every $F$-automorphism $j$ of $E$, $\Delta_{\xi \circ j} = \Delta_\xi \circ j$. -/
+theorem rectChar_comp_unitsMap (ht : IsTameQuadratic F E) {R ξ : Eˣ →* ℂˣ} (hξ : IsAdmissible F E ξ)
     (hRσ : R.comp (galConjUnits F E) = R⁻¹) (j : E ≃ₐ[F] E) :
     rectChar F R (ξ.comp (unitsMap j)) = (rectChar F R ξ).comp (unitsMap j) := by
   rcases eq_one_or_eq_galConj F E j with rfl | rfl
   · rw [rect_comp_unitsMap_one, rect_comp_unitsMap_one]
-  · exact rectChar_comp_galConj h2 hξ hRσ
+  · exact rectChar_comp_galConj ht hξ hRσ
 
 omit [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F] [ValuativeRel E]
     [TopologicalSpace E] [IsNonarchimedeanLocalField E]
@@ -727,7 +727,7 @@ theorem rect_rectify_iff (h2 : (2 : 𝓀[K]) ≠ 0) (L : IntermediateField K (Al
     (hξ' : IsAdmissible K L ξ') (j : L ≃ₐ[K] L) :
     rectChar K (rectR h2 L) ξ * ξ = (rectChar K (rectR h2 L) ξ' * ξ').comp (unitsMap j) ↔
       ξ = ξ'.comp (unitsMap j) := by
-  rw [MonoidHom.mul_comp, ← rectChar_comp_unitsMap h2 hξ' (rectR_comp_galConj h2 L) j]
+  rw [MonoidHom.mul_comp, ← rectChar_comp_unitsMap (Or.inl h2) hξ' (rectR_comp_galConj h2 L) j]
   exact ⟨rectChar_cancel (rectR_le_ker h2 L), fun h => by rw [h]⟩
 
 /-- **The rectifier for $p \ne 2$** (Bushnell and Henniart, 34.4). -/
@@ -764,7 +764,7 @@ theorem rectifier_holds : Rectifier K := by
   · rintro ⟨L, ξ, hξ⟩
     refine rect_iso_of_eq L _ _ ?_
     change rectChar K (rectR h2 L) ξ⁻¹ * ξ⁻¹ = (rectChar K (rectR h2 L) ξ * ξ)⁻¹
-    rw [rectChar_inv h2 _ hξ]
+    rw [rectChar_inv (Or.inl h2) _ hξ]
     exact (mul_inv (rectChar K (rectR h2 L) ξ) ξ).symm
 
 end Pairs
