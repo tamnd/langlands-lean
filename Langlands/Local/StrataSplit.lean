@@ -483,28 +483,28 @@ theorem not_isJacquetCuspidal_of_split {ψ : AddChar F ℂ} (hψ : IsConductor �
       (Finset.mem_filter.2 ⟨Finset.mem_univ _, h1⟩))) (Nat.cast_ne_zero.2 Fintype.card_ne_zero)
   exact hw ((smul_eq_zero.1 hE).resolve_left hpos)
 
-/-- **Reduced strata of a supercuspidal representation.** Let $p \ne 2$ and let $\pi$ be an irreducible supercuspidal representation of $GL_2(F)$. Then some twist $\pi' = \pi \otimes \chi \circ \det$ satisfies one of the following.
+/-- **Reduced strata of a supercuspidal representation.** Let $\pi$ be an irreducible supercuspidal representation of $GL_2(F)$. Then some twist $\pi' = \pi \otimes \chi \circ \det$ satisfies one of the following.
 1. $\pi'$ has a nonzero vector fixed by $U^1_{\mathfrak{M}}$.
-2. $\pi'$ contains a stratum $(\mathfrak{M}, n, \alpha)$ whose discriminant is not a square modulo $\mathfrak{p}^{1-2n}_F$.
+2. $\pi'$ contains a stratum $(\mathfrak{M}, n, \alpha)$ whose characteristic polynomial has no root in $\mathfrak{p}^{-n}_F$ modulo $\mathfrak{p}^{1-2n}_F$.
 3. $\pi'$ contains a stratum $(\mathfrak{J}, 2m+1, \alpha)$ with $v(\alpha_{01}) = -m - 1$ and $v(\alpha_{10}) = -m$.
 
 The split case of `Langlands.LocalGL2.exists_reduced_stratum` does not occur, by `Langlands.LocalGL2.not_isJacquetCuspidal_of_split`. -/
-theorem exists_reduced_stratum_of_supercuspidal (h2 : (2 : 𝓀[F]) ≠ 0) {ψ : AddChar F ℂ}
+theorem exists_reduced_stratum_of_supercuspidal {ψ : AddChar F ℂ}
     (hψ : IsConductor ψ (-1)) (π : IrrRep (GL (Fin 2) F))
     (hsc : π.1.IsSupercuspidal (scalarGL F 2)) :
     ∃ (χ : Fˣ →* ℂˣ) (hχ : IsSmoothChar F χ),
       fixedVectors (π.1.twist (detChar F 2 χ) (isOpen_ker_detChar F 2 χ hχ)).ρ
           (unitsFilt F maximal 1) ≠ ⊥ ∨
       (∃ n : ℕ, 1 ≤ n ∧ ∃ α ∈ radPow F maximal (-(n : ℤ)),
-        (∀ r ∈ ordBall F (-(n : ℤ)),
-          r ^ 2 - ((α 0 0 - α 1 1) ^ 2 + 4 * α 0 1 * α 1 0) ∉ ordBall F (1 - 2 * n)) ∧
+        (∀ r ∈ ordBall F (-(n : ℤ)), r ^ 2 - (α 0 0 + α 1 1) * r +
+          (α 0 0 * α 1 1 - α 0 1 * α 1 0) ∉ ordBall F (1 - 2 * n)) ∧
         ContainsOn (π.1.twist (detChar F 2 χ) (isOpen_ker_detChar F 2 χ hχ))
           (unitsFilt F maximal n) (psiAlphaFun F ψ α)) ∨
       (∃ m : ℕ, ∃ α ∈ radPow F iwahori (-((2 * m + 1 : ℕ) : ℤ)),
         α 0 1 ∉ ordBall F (-(m : ℤ)) ∧ α 1 0 ∉ ordBall F (1 - m) ∧
         ContainsOn (π.1.twist (detChar F 2 χ) (isOpen_ker_detChar F 2 χ hχ))
           (unitsFilt F iwahori (2 * m + 1)) (psiAlphaFun F ψ α)) := by
-  obtain ⟨χ, hχ, h⟩ := exists_reduced_stratum h2 hψ π.2.1.1 π.2.2
+  obtain ⟨χ, hχ, h⟩ := exists_reduced_stratum hψ π.2.1.1 π.2.2
   refine ⟨χ, hχ, ?_⟩
   rcases h with h | ⟨n, hn, α, hα, hd, hc⟩ | h | h
   · exact Or.inl h

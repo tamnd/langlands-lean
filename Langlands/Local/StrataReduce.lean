@@ -25,14 +25,14 @@ Let $\psi$ be a character of $F$ of level one. This file collects the moves used
 * `Langlands.LocalGL2.ContainsOn.twist_scalar`: twisting by such a $\chi$ moves $\psi_\alpha$ to $\psi_{\alpha + a}$ on $U^n_{\mathfrak{M}}$.
 * `Langlands.LocalGL2.ContainsOn.conj`: the conjugate of a contained character is contained.
 * `Langlands.LocalGL2.exists_unitsFilt_maximal_le`: each open subgroup of $GL_2(F)$ contains some $U^N_{\mathfrak{M}}$.
-* `Langlands.LocalGL2.exists_conj_lower_mem`: a stratum with a square discriminant is conjugate under $GL_2(\mathcal{O}_F)$ to one that is almost upper triangular.
+* `Langlands.LocalGL2.exists_conj_lower_mem`: a stratum whose characteristic polynomial has a root modulo $\mathfrak{p}$ is conjugate under $GL_2(\mathcal{O}_F)$ to one that is almost upper triangular.
 * `Langlands.LocalGL2.exists_reduced_stratum`: a twist of $\pi$ has level zero, or contains a split stratum, or contains a simple stratum of one of two shapes.
 
 ## Proof notes
 
 For $g = 1 + X$ we have $\det g = 1 + \mathrm{tr} X + \det X$. If $X \in \varpi^n M_2(\mathcal{O}_F)$ and $a \in \mathfrak{p}^{-n}_F$, then $a \det X \in \mathfrak{p}_F$, so $\chi(\det g) = \psi(a \, \mathrm{tr} X)$.
 
-For the reduction we take the least $k$ such that some twist of $\pi$ has a vector fixed by `levelGroup F k`. If $k = 2n$ with $n \ge 1$, then the twist contains a stratum $(\mathfrak{M}, n, \alpha)$. When the discriminant of $\alpha$ is a square modulo $\mathfrak{p}^{1-2n}_F$, a conjugate of $\alpha$ is in $\mathfrak{P}^{-2n}_{\mathfrak{J}}$. If its diagonal entries agree modulo $\mathfrak{p}^{1-n}_F$, a further twist moves it to $\mathfrak{P}^{1-2n}_{\mathfrak{J}}$, so that twist fixes a vector of $U^{2n}_{\mathfrak{J}}$, against the choice of $k$. If $k = 2m + 1$, then the twist contains a stratum $(\mathfrak{J}, 2m+1, \alpha)$. When $v(\alpha_{01}) \ge -m$ or $v(\alpha_{10}) \ge 1 - m$, the matrix $\alpha$ or its conjugate by $\Pi_{\mathfrak{J}}$ lies in $\mathfrak{P}^{-m}_{\mathfrak{M}}$, and the twist fixes a vector of $U^{m+1}_{\mathfrak{M}}$, against the choice of $k$.
+For the reduction we take the least $k$ such that some twist of $\pi$ has a vector fixed by `levelGroup F k`. If $k = 2n$ with $n \ge 1$, then the twist contains a stratum $(\mathfrak{M}, n, \alpha)$. When the characteristic polynomial of $\alpha$ has a root $r$ modulo $\mathfrak{p}^{1-2n}_F$, the vector $(r - \alpha_{00}, \alpha_{01})$, scaled by $\alpha_{01}^{-1}$, lifts an eigenvector of $\alpha$ modulo $\mathfrak{p}$, and a conjugate of $\alpha$ by a unipotent element of $GL_2(\mathcal{O}_F)$ is in $\mathfrak{P}^{-2n}_{\mathfrak{J}}$. If its diagonal entries agree modulo $\mathfrak{p}^{1-n}_F$, the twist by a character that is $\psi(-\alpha_{11}(u - 1))$ on $U^n_F$ moves it to $\mathfrak{P}^{1-2n}_{\mathfrak{J}}$, so that twist fixes a vector of $U^{2n}_{\mathfrak{J}}$, against the choice of $k$. If $k = 2m + 1$, then the twist contains a stratum $(\mathfrak{J}, 2m+1, \alpha)$. When $v(\alpha_{01}) \ge -m$ or $v(\alpha_{10}) \ge 1 - m$, the matrix $\alpha$ or its conjugate by $\Pi_{\mathfrak{J}}$ lies in $\mathfrak{P}^{-m}_{\mathfrak{M}}$, and the twist fixes a vector of $U^{m+1}_{\mathfrak{M}}$, against the choice of $k$.
 
 ## Still open
 
@@ -284,10 +284,11 @@ theorem ContainsOn.fixed_ne_bot {π : SmoothRep (GL (Fin 2) F)} {U : Subgroup (G
     fixedVectors π.ρ U ≠ ⊥ :=
   containsOn_one_iff.1 (h.congr hf)
 
-/-- **Moving the lower left entry.** Let $p \ne 2$, let $\alpha \in \mathfrak{P}^{-n}_{\mathfrak{M}}$, and let $r \in \mathfrak{p}^{-n}_F$ be such that $r^2$ is congruent to the discriminant of $\alpha$ modulo $\mathfrak{p}^{1 - 2n}_F$. Then there is $k \in GL_2(\mathcal{O}_F)$ such that the lower left entry of $k \alpha k^{-1}$ is in $\mathfrak{p}^{1 - n}_F$. -/
-theorem exists_conj_lower_mem (h2 : (2 : 𝓀[F]) ≠ 0) {n : ℤ} {α : Matrix (Fin 2) (Fin 2) F}
+/-- **Moving the lower left entry.** Let $\alpha \in \mathfrak{P}^{-n}_{\mathfrak{M}}$ and let $r \in \mathfrak{p}^{-n}_F$ be a root of the characteristic polynomial of $\alpha$ modulo $\mathfrak{p}^{1 - 2n}_F$. Then there is $k \in GL_2(\mathcal{O}_F)$ such that the lower left entry of $k \alpha k^{-1}$ is in $\mathfrak{p}^{1 - n}_F$. The conjugation moves a lift of an eigenvector of $\alpha$ to the second basis vector, so the proof does not divide by $2$. -/
+theorem exists_conj_lower_mem {n : ℤ} {α : Matrix (Fin 2) (Fin 2) F}
     (hα : ∀ i j, α i j ∈ ordBall F (-n)) {r : F} (hr : r ∈ ordBall F (-n))
-    (hd : r ^ 2 - ((α 0 0 - α 1 1) ^ 2 + 4 * α 0 1 * α 1 0) ∈ ordBall F (1 - 2 * n)) :
+    (hd : r ^ 2 - (α 0 0 + α 1 1) * r + (α 0 0 * α 1 1 - α 0 1 * α 1 0) ∈
+      ordBall F (1 - 2 * n)) :
     ∃ k ∈ unitsFilt F maximal 0, ((k : Matrix (Fin 2) (Fin 2) F) * α *
       ((k⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F)) 1 0 ∈ ordBall F (1 - n) := by
   by_cases hb : α 0 1 ∈ ordBall F (1 - n)
@@ -299,40 +300,58 @@ theorem exists_conj_lower_mem (h2 : (2 : 𝓀[F]) ≠ 0) {n : ℤ} {α : Matrix 
     have h1 := (mem_ordBall_of_ne_zero hb0).1 (hα 0 1)
     have h1' : ¬ (1 - n ≤ ord F (α 0 1)) := fun h => hb ((mem_ordBall_of_ne_zero hb0).2 h)
     omega
-  have h20 : (2 : F) ≠ 0 := two_ne_zero_of_residue h2
-  have h2b : (2 : F) * α 0 1 ≠ 0 := mul_ne_zero h20 hb0
-  have h4 : (4 : F) ≠ 0 := by
-    rw [show (4 : F) = 2 * 2 by norm_num]
-    exact mul_ne_zero h20 h20
-  have h4b : (4 : F) * α 0 1 ≠ 0 := mul_ne_zero h4 hb0
-  have hord4 : ord F (4 : F) = 0 := by
-    rw [show (4 : F) = 2 * 2 by norm_num, ord_mul h20 h20, ord_two_eq_zero h2, add_zero]
-  have hinv2 : ((2 : F) * α 0 1)⁻¹ ∈ ordBall F n := by
-    refine mem_ordBall_of_le (inv_ne_zero h2b) ?_
-    rw [ord_inv h2b, ord_mul h20 hb0, ord_two_eq_zero h2, hob]
+  have hinv : (α 0 1)⁻¹ ∈ ordBall F n := by
+    refine mem_ordBall_of_le (inv_ne_zero hb0) ?_
+    rw [ord_inv hb0, hob]
     omega
-  have hinv4 : ((4 : F) * α 0 1)⁻¹ ∈ ordBall F n := by
-    refine mem_ordBall_of_le (inv_ne_zero h4b) ?_
-    rw [ord_inv h4b, ord_mul h4 hb0, hord4, hob]
-    omega
-  have hdr : α 0 0 - α 1 1 + r ∈ ordBall F (-n) := by
+  have hdr : α 0 0 - r ∈ ordBall F (-n) := by
     rw [sub_eq_add_neg]
-    exact add_mem_ordBall (add_mem_ordBall (hα 0 0) (neg_mem_ordBall (hα 1 1))) hr
-  have hs : (α 0 0 - α 1 1 + r) * ((2 : F) * α 0 1)⁻¹ ∈ ordBall F 0 :=
-    mem_ordBall_congr (by ring) (mul_mem_ordBall_add hdr hinv2)
-  refine ⟨lowerGL F ((α 0 0 - α 1 1 + r) * ((2 : F) * α 0 1)⁻¹),
-    lowerGL_mem_unitsFilt (A := maximal) hs, ?_⟩
-  have e : ((lowerGL F ((α 0 0 - α 1 1 + r) * ((2 : F) * α 0 1)⁻¹) : Matrix (Fin 2) (Fin 2) F) *
-      α * (((lowerGL F ((α 0 0 - α 1 1 + r) * ((2 : F) * α 0 1)⁻¹))⁻¹ : GL (Fin 2) F) :
+    exact add_mem_ordBall (hα 0 0) (neg_mem_ordBall hr)
+  have hs : (α 0 0 - r) * (α 0 1)⁻¹ ∈ ordBall F 0 :=
+    mem_ordBall_congr (by ring) (mul_mem_ordBall_add hdr hinv)
+  refine ⟨lowerGL F ((α 0 0 - r) * (α 0 1)⁻¹), lowerGL_mem_unitsFilt (A := maximal) hs, ?_⟩
+  have e : ((lowerGL F ((α 0 0 - r) * (α 0 1)⁻¹) : Matrix (Fin 2) (Fin 2) F) *
+      α * (((lowerGL F ((α 0 0 - r) * (α 0 1)⁻¹))⁻¹ : GL (Fin 2) F) :
         Matrix (Fin 2) (Fin 2) F)) 1 0 =
-      -(r ^ 2 - ((α 0 0 - α 1 1) ^ 2 + 4 * α 0 1 * α 1 0)) * ((4 : F) * α 0 1)⁻¹ := by
+      -(r ^ 2 - (α 0 0 + α 1 1) * r + (α 0 0 * α 1 1 - α 0 1 * α 1 0)) * (α 0 1)⁻¹ := by
     rw [val_lowerGL, val_lowerGL_inv, Matrix.eta_fin_two α, Matrix.mul_fin_two, Matrix.mul_fin_two]
     simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one]
     field_simp
     ring
   rw [e]
-  exact mem_ordBall_congr (by ring) (mul_mem_ordBall_add (neg_mem_ordBall hd) hinv4)
+  exact mem_ordBall_congr (by ring) (mul_mem_ordBall_add (neg_mem_ordBall hd) hinv)
+
+/-- **Roots and square discriminants.** Let $p \ne 2$ and let $\alpha \in \mathfrak{P}^{-n}_{\mathfrak{M}}$. If the characteristic polynomial of $\alpha$ has no root in $\mathfrak{p}^{-n}_F$ modulo $\mathfrak{p}^{1 - 2n}_F$, then the discriminant of $\alpha$ is not a square modulo $\mathfrak{p}^{1 - 2n}_F$. For a root $r$ of $X^2 - \mathrm{disc}$, the element $(r + \mathrm{tr}\, \alpha)/2$ is a root of the characteristic polynomial. -/
+theorem disc_not_sq_of_no_root (h2 : (2 : 𝓀[F]) ≠ 0) {n : ℤ} {α : Matrix (Fin 2) (Fin 2) F}
+    (hα : ∀ i j, α i j ∈ ordBall F (-n))
+    (hroot : ∀ r ∈ ordBall F (-n),
+      r ^ 2 - (α 0 0 + α 1 1) * r + (α 0 0 * α 1 1 - α 0 1 * α 1 0) ∉ ordBall F (1 - 2 * n)) :
+    ∀ r ∈ ordBall F (-n),
+      r ^ 2 - ((α 0 0 - α 1 1) ^ 2 + 4 * α 0 1 * α 1 0) ∉ ordBall F (1 - 2 * n) := by
+  intro r hr hd
+  have h20 : (2 : F) ≠ 0 := two_ne_zero_of_residue h2
+  have h4 : (4 : F) ≠ 0 := by
+    rw [show (4 : F) = 2 * 2 by norm_num]
+    exact mul_ne_zero h20 h20
+  have hinv2 : (2 : F)⁻¹ ∈ ordBall F 0 :=
+    mem_ordBall_of_le (inv_ne_zero h20) (by rw [ord_inv h20, ord_two_eq_zero h2, neg_zero])
+  have hinv4 : (4 : F)⁻¹ ∈ ordBall F 0 := by
+    refine mem_ordBall_of_le (inv_ne_zero h4) ?_
+    rw [ord_inv h4, show (4 : F) = 2 * 2 by norm_num, ord_mul h20 h20, ord_two_eq_zero h2]
+    simp
+  have hs : (r + (α 0 0 + α 1 1)) * (2 : F)⁻¹ ∈ ordBall F (-n) :=
+    mem_ordBall_congr (by ring)
+      (mul_mem_ordBall_add (add_mem_ordBall hr (add_mem_ordBall (hα 0 0) (hα 1 1))) hinv2)
+  refine hroot _ hs ?_
+  have e : ((r + (α 0 0 + α 1 1)) * (2 : F)⁻¹) ^ 2 -
+      (α 0 0 + α 1 1) * ((r + (α 0 0 + α 1 1)) * (2 : F)⁻¹) +
+      (α 0 0 * α 1 1 - α 0 1 * α 1 0) =
+      (r ^ 2 - ((α 0 0 - α 1 1) ^ 2 + 4 * α 0 1 * α 1 0)) * (4 : F)⁻¹ := by
+    field_simp
+    ring
+  rw [e]
+  exact mem_ordBall_congr (by ring) (mul_mem_ordBall_add hd hinv4)
 
 end Conj
 
@@ -389,13 +408,15 @@ theorem exists_hasLevelTwist {π : SmoothRep (GL (Fin 2) F)} (hπ : Nontrivial �
   simp [detChar]
   exact (one_smul ℂ v).symm
 
-/-- **Reduction to a normal form** (BH §12 and §13). Let $p \ne 2$, let $\psi$ have level one and let $\pi$ be a nonzero admissible representation of $GL_2(F)$. Then a twist $\pi' = \pi \otimes (\chi \circ \det)$ by a smooth character satisfies one of the following.
+/-- **Reduction to a normal form** (BH §12 and §13). Let $\psi$ have level one and let $\pi$ be a nonzero admissible representation of $GL_2(F)$. Then a twist $\pi' = \pi \otimes (\chi \circ \det)$ by a smooth character satisfies one of the following.
 
 1. $\pi'$ has a nonzero vector fixed by $U^1_{\mathfrak{M}}$.
 2. $\pi'$ contains a split stratum $(\mathfrak{J}, 2n, \alpha)$: the diagonal entries of $\alpha$ are distinct modulo $\mathfrak{p}^{1-n}_F$.
-3. $\pi'$ contains a stratum $(\mathfrak{M}, n, \alpha)$ whose discriminant is not a square modulo $\mathfrak{p}^{1-2n}_F$.
-4. $\pi'$ contains a stratum $(\mathfrak{J}, 2m+1, \alpha)$ with $v(\alpha_{01}) = -m - 1$ and $v(\alpha_{10}) = -m$. -/
-theorem exists_reduced_stratum (h2 : (2 : 𝓀[F]) ≠ 0) {ψ : AddChar F ℂ} (hψ : IsConductor ψ (-1))
+3. $\pi'$ contains a stratum $(\mathfrak{M}, n, \alpha)$ whose characteristic polynomial has no root in $\mathfrak{p}^{-n}_F$ modulo $\mathfrak{p}^{1-2n}_F$.
+4. $\pi'$ contains a stratum $(\mathfrak{J}, 2m+1, \alpha)$ with $v(\alpha_{01}) = -m - 1$ and $v(\alpha_{10}) = -m$.
+
+There is no condition on $p$. For $p \ne 2$, `Langlands.LocalGL2.disc_not_sq_of_no_root` gives the form of case 3 with the discriminant. -/
+theorem exists_reduced_stratum {ψ : AddChar F ℂ} (hψ : IsConductor ψ (-1))
     {π : SmoothRep (GL (Fin 2) F)} (hπ : Nontrivial π.V) (hadm : π.IsAdmissible) :
     ∃ (χ : Fˣ →* ℂˣ) (hχ : IsSmoothChar F χ),
       fixedVectors (π.twist (detChar F 2 χ) (isOpen_ker_detChar F 2 χ hχ)).ρ
@@ -405,8 +426,8 @@ theorem exists_reduced_stratum (h2 : (2 : 𝓀[F]) ≠ 0) {ψ : AddChar F ℂ} (
         ContainsOn (π.twist (detChar F 2 χ) (isOpen_ker_detChar F 2 χ hχ))
           (unitsFilt F iwahori (2 * n)) (psiAlphaFun F ψ α)) ∨
       (∃ n : ℕ, 1 ≤ n ∧ ∃ α ∈ radPow F maximal (-(n : ℤ)),
-        (∀ r ∈ ordBall F (-(n : ℤ)),
-          r ^ 2 - ((α 0 0 - α 1 1) ^ 2 + 4 * α 0 1 * α 1 0) ∉ ordBall F (1 - 2 * n)) ∧
+        (∀ r ∈ ordBall F (-(n : ℤ)), r ^ 2 - (α 0 0 + α 1 1) * r +
+          (α 0 0 * α 1 1 - α 0 1 * α 1 0) ∉ ordBall F (1 - 2 * n)) ∧
         ContainsOn (π.twist (detChar F 2 χ) (isOpen_ker_detChar F 2 χ hχ))
           (unitsFilt F maximal n) (psiAlphaFun F ψ α)) ∨
       (∃ m : ℕ, ∃ α ∈ radPow F iwahori (-((2 * m + 1 : ℕ) : ℤ)),
@@ -419,7 +440,6 @@ theorem exists_reduced_stratum (h2 : (2 : 𝓀[F]) ≠ 0) {ψ : AddChar F ℂ} (
   have hmin : ∀ k < Nat.find hex, ¬ HasLevelTwist π k := fun k hk => Nat.find_min hex hk
   refine ⟨χ, hχ, ?_⟩
   have hadm' := SmoothRep.IsAdmissible.twist (detChar F 2 χ) (isOpen_ker_detChar F 2 χ hχ) hadm
-  have h20 : (2 : F) ≠ 0 := two_ne_zero_of_residue h2
   obtain ⟨j, hj | hj⟩ := Nat.even_or_odd' (Nat.find hex)
   · rw [hj, levelGroup_two_mul] at hne
     rcases Nat.eq_zero_or_pos j with h0 | hj1
@@ -429,14 +449,14 @@ theorem exists_reduced_stratum (h2 : (2 : 𝓀[F]) ≠ 0) {ψ : AddChar F ℂ} (
     obtain ⟨α, hα, hcont⟩ := exists_containsStratum hadm' hψ maximal hj1 hne
     have hcont : ContainsOn (π.twist (detChar F 2 χ) (isOpen_ker_detChar F 2 χ hχ))
         (unitsFilt F maximal j) (psiAlphaFun F ψ α) := hcont
-    by_cases hsq : ∃ r ∈ ordBall F (-(j : ℤ)),
-        r ^ 2 - ((α 0 0 - α 1 1) ^ 2 + 4 * α 0 1 * α 1 0) ∈ ordBall F (1 - 2 * j)
+    by_cases hsq : ∃ r ∈ ordBall F (-(j : ℤ)), r ^ 2 - (α 0 0 + α 1 1) * r +
+        (α 0 0 * α 1 1 - α 0 1 * α 1 0) ∈ ordBall F (1 - 2 * j)
     swap
     · push Not at hsq
       exact Or.inr (Or.inl ⟨j, hj1, α, hα, hsq, hcont⟩)
     left
     obtain ⟨r, hr, hd⟩ := hsq
-    obtain ⟨g, hg, hg10⟩ := exists_conj_lower_mem h2 (mem_radPow_maximal_iff.1 hα) hr hd
+    obtain ⟨g, hg, hg10⟩ := exists_conj_lower_mem (mem_radPow_maximal_iff.1 hα) hr hd
     have hgN := unitsFilt_le_normalizer _ hg
     have hcont' := (hcont.conj_normalizer hj1 hgN).mono (unitsFilt_iwahori_two_mul_le hj1)
     have hα' := conj_mem_radPow_of_mem_normalizer hgN hα
@@ -452,38 +472,26 @@ theorem exists_reduced_stratum (h2 : (2 : 𝓀[F]) ≠ 0) {ψ : AddChar F ℂ} (
     swap
     · exact ⟨j, hj1, α', hα'I, hdiag, hcont'⟩
     exfalso
-    have hinv2 : (2 : F)⁻¹ ∈ ordBall F 0 :=
-      mem_ordBall_of_le (inv_ne_zero h20) (by rw [ord_inv h20, ord_two_eq_zero h2, neg_zero])
-    have ha : -(α' 0 0 + α' 1 1) * (2 : F)⁻¹ ∈ ordBall F (-((j : ℕ) : ℤ)) :=
-      mem_ordBall_congr (by ring)
-        (mul_mem_ordBall_add (neg_mem_ordBall (add_mem_ordBall (hα'e 0 0) (hα'e 1 1))) hinv2)
+    have ha : -α' 1 1 ∈ ordBall F (-((j : ℕ) : ℤ)) := neg_mem_ordBall (hα'e 1 1)
     obtain ⟨χ', hχ', hχa⟩ := exists_isSmoothChar_eq_psi hψ hj1 ha
     have h3 := ContainsOn.twist_scalar hψ hj1 ha hχ hχ' hχa (unitsFilt_iwahori_two_mul_le hj1)
       hcont'
-    have hd1 : (α' 0 0 - α' 1 1) * (2 : F)⁻¹ ∈ ordBall F (1 - j) :=
-      mem_ordBall_congr (by ring) (mul_mem_ordBall_add hdiag hinv2)
-    have hα'' : α' + Matrix.scalar (Fin 2) (-(α' 0 0 + α' 1 1) * (2 : F)⁻¹) ∈
+    have hα'' : α' + Matrix.scalar (Fin 2) (-α' 1 1) ∈
         radPow F iwahori (-((2 * j - 1 : ℕ) : ℤ)) := by
       rw [mem_radPow_iwahori_iff]
-      have e00 : (α' + Matrix.scalar (Fin 2) (-(α' 0 0 + α' 1 1) * (2 : F)⁻¹)) 0 0 =
-          (α' 0 0 - α' 1 1) * (2 : F)⁻¹ := by
-        simp only [Matrix.add_apply, Matrix.scalar_apply, Matrix.diagonal_apply_eq]
-        field_simp
-        ring
-      have e11 : (α' + Matrix.scalar (Fin 2) (-(α' 0 0 + α' 1 1) * (2 : F)⁻¹)) 1 1 =
-          -((α' 0 0 - α' 1 1) * (2 : F)⁻¹) := by
-        simp only [Matrix.add_apply, Matrix.scalar_apply, Matrix.diagonal_apply_eq]
-        field_simp
-        ring
-      have e01 : (α' + Matrix.scalar (Fin 2) (-(α' 0 0 + α' 1 1) * (2 : F)⁻¹)) 0 1 = α' 0 1 := by
+      have e00 : (α' + Matrix.scalar (Fin 2) (-α' 1 1)) 0 0 = α' 0 0 - α' 1 1 := by
+        simp [Matrix.scalar_apply, sub_eq_add_neg]
+      have e11 : (α' + Matrix.scalar (Fin 2) (-α' 1 1)) 1 1 = 0 := by
         simp [Matrix.scalar_apply]
-      have e10 : (α' + Matrix.scalar (Fin 2) (-(α' 0 0 + α' 1 1) * (2 : F)⁻¹)) 1 0 = α' 1 0 := by
+      have e01 : (α' + Matrix.scalar (Fin 2) (-α' 1 1)) 0 1 = α' 0 1 := by
+        simp [Matrix.scalar_apply]
+      have e10 : (α' + Matrix.scalar (Fin 2) (-α' 1 1)) 1 0 = α' 1 0 := by
         simp [Matrix.scalar_apply]
       rw [e00, e01, e10, e11]
       have hj' : ((2 * j - 1 : ℕ) : ℤ) = 2 * j - 1 := by omega
       rw [hj']
-      exact ⟨ordBall_anti (by omega) hd1, ordBall_anti (by omega) (hα'e 0 1),
-        ordBall_anti (by omega) hg10, ordBall_anti (by omega) (neg_mem_ordBall hd1)⟩
+      exact ⟨ordBall_anti (by omega) hdiag, ordBall_anti (by omega) (hα'e 0 1),
+        ordBall_anti (by omega) hg10, zero_mem_ordBall _⟩
     refine hmin (2 * (j - 1) + 1) (by omega) ⟨χ * χ', hχ.mul hχ', ?_⟩
     rw [levelGroup_two_mul_add_one, show 2 * (j - 1) + 2 = 2 * j by omega]
     refine h3.fixed_ne_bot fun x hx => psiAlphaFun_eq_one_of_mem hψ hα'' ?_

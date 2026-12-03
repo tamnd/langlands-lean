@@ -129,7 +129,7 @@ theorem exhaustion_evenParam (h2 : (2 : 𝓀[K]) ≠ 0) (x₀ : IrrSmooth (GL (F
     Exhaustion K (withLevelZero (evenParam x₀)) := by
   intro π hsc
   obtain ⟨ψ, hψ⟩ := exists_isConductor_neg_one (K := K)
-  obtain ⟨χ, hχ, h⟩ := exists_reduced_stratum_of_supercuspidal h2 hψ π hsc
+  obtain ⟨χ, hχ, h⟩ := exists_reduced_stratum_of_supercuspidal hψ π hsc
   have hθ := isOpen_ker_detChar K 2 χ hχ
   have hχ' := isSmoothChar_inv hχ
   have hirr := π.2.1.twist _ hθ
@@ -143,7 +143,8 @@ theorem exhaustion_evenParam (h2 : (2 : 𝓀[K]) ≠ 0) (x₀ : IrrSmooth (GL (F
     refine (TamePair.levelZeroClass_twist hP χ⁻¹ hχ'
       ⟨π', π, (TamePair.mk_eq_levelZeroClass_iff hP π').2 e.symm, rfl, ?_⟩).symm
     exact iso_twist_detChar_inv hχ (SmoothRep.Iso.refl _)
-  · rcases Nat.even_or_odd n with he | ho
+  · replace hD := disc_not_sq_of_no_root h2 (mem_radPow_maximal_iff.1 hα) hD
+    rcases Nat.even_or_odd n with he | ho
     · right
       obtain ⟨k, hk⟩ := he
       obtain ⟨P, D, e⟩ := exists_evenDatum_of_maximal h2 hψ hirr hadm (n := n) (by omega)
