@@ -2831,6 +2831,42 @@ status:
       kind: theorem
       status: proved
       note: 'each class in posUnramDihedralClasses comes from a pair (L/K, xi) with L/K unramified, for each p'
+    - name: Langlands.LocalGL2.TamePair.unramClass
+      kind: def
+      status: proved
+      note: 'the class pi_xi of a pair (L/K, xi) with L/K unramified that is not of level zero: a cuspidal type datum if the pair is covered, an even datum otherwise'
+    - name: Langlands.LocalGL2.TamePair.mk_eq_unramClass_iff
+      kind: theorem
+      status: proved
+      note: 'the representations in the class pi_xi of an unramified pair of positive level'
+    - name: Langlands.LocalGL2.TamePair.unramClass_mem
+      kind: theorem
+      status: proved
+      note: 'pi_xi is supercuspidal, not of level zero and unramified dihedral'
+    - name: Langlands.LocalGL2.TamePair.iso_of_unramClass_eq
+      kind: theorem
+      status: proved
+      note: 'unramified pairs of positive level with the same class pi_xi are isomorphic (BH 15.7, 20.2)'
+    - name: Langlands.LocalGL2.TamePair.unramClass_twist
+      kind: theorem
+      status: proved
+      note: 'the twist of pi_xi by chi o det is pi_(xi chi_L)'
+    - name: Langlands.LocalGL2.TamePair.unramClass_inv
+      kind: theorem
+      status: proved
+      note: 'the contragredient of pi_xi is pi_(xi^-1)'
+    - name: Langlands.LocalGL2.exists_isClassEquiv_unramified
+      kind: theorem
+      status: proved
+      note: 'for each p and each local Artin map, a bijection with IsClassEquiv from the unramified dihedral classes off level zero to the unramified imprimitive parameters off level zero, pi_(xi mu_L) to sigma(L, xi) (BH 34.4)'
+    - name: Langlands.localLanglandsGL2DyadicUnramified
+      kind: theorem
+      status: proved
+      note: 'LocalLanglandsGL2DyadicUnramified holds'
+    - name: Langlands.localLanglandsGL2_of_dyadicRamified_primitive
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: LocalLanglandsGL2 from LocalLanglandsGL2DyadicRamified and LocalLanglandsGL2DyadicPrimitive'
     - name: Langlands.LocalGL2.ArtinTransferCompat
       kind: statement
       status: proved

@@ -293,6 +293,7 @@ import Langlands.Local.LocalLanglandsGL2Dyadic
 import Langlands.Local.LocalLanglandsGL2DyadicSplit
 import Langlands.Local.IwahoriNotUnram
 import Langlands.Local.UnramExhaustion
+import Langlands.Local.DyadicUnramified
 
 /-!
 # The Langlands program in Lean
