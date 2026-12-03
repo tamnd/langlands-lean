@@ -2795,6 +2795,22 @@ status:
       kind: theorem
       status: proved
       note: 'the even level class of an unramified pair is unramified dihedral, for each p'
+    - name: Langlands.LocalGL2.detChar_unramQuadChar_eq_one_of_mem_unitsFilt
+      kind: theorem
+      status: proved
+      note: 'kappa_u o det is trivial on U^0 of a chain order'
+    - name: Langlands.LocalGL2.detChar_unramQuadChar_ne_one_of_ord_odd
+      kind: theorem
+      status: proved
+      note: 'kappa_u o det is not trivial at an element whose determinant has odd order'
+    - name: Langlands.LocalGL2.not_iso_twist_unramQuadChar_of_iwahori
+      kind: theorem
+      status: proved
+      note: 'a representation that contains a ramified simple stratum of the Iwahori order is not isomorphic to its twist by kappa_u o det, for each p'
+    - name: Langlands.LocalGL2.not_isUnramDihedral_of_iwahori
+      kind: theorem
+      status: proved
+      note: 'the class of a representation that contains a ramified simple stratum of the Iwahori order is not unramified dihedral, for each p'
     - name: Langlands.LocalGL2.ArtinTransferCompat
       kind: statement
       status: proved
@@ -4375,6 +4391,10 @@ status:
       kind: theorem
       status: proved
       note: 'A root of $x^2 - t x + d$ with $t \in \mathfrak{p}^N_F$ and $d \in \mathfrak{p}^{2N}_F$ is in $\mathfrak{p}^N_F$.'
+    - name: Langlands.LocalGL2.two_mul_ord_root
+      kind: theorem
+      status: proved
+      note: 'If $x^2 - t x + d = 0$ with $t \in \mathfrak{p}^N_F$, $d \ne 0$ and $\mathrm{ord}(d) < 2N$, then $2 \, \mathrm{ord}(x) = \mathrm{ord}(d)$.'
     - name: Langlands.LocalGL2.exists_adapted_of_maximal_root
       kind: theorem
       status: proved
@@ -4387,6 +4407,14 @@ status:
       kind: theorem
       status: proved
       note: 'Let $\beta \in \mathfrak{P}^{-(2m+1)}_{\mathfrak{J}}$ with $\beta_{01} \notin \mathfrak{p}^{-m}_F$ and $\beta_{10} \notin \mathfrak{p}^{1-m}_F$.'
+    - name: Langlands.LocalGL2.det_ord_of_iwahori
+      kind: theorem
+      status: proved
+      note: 'The determinant of a ramified stratum on the Iwahori order of level $2m+1$ has order $-2m-1$. No condition on p.'
+    - name: Langlands.LocalGL2.exists_adapted_of_iwahori_root
+      kind: theorem
+      status: proved
+      note: 'A root of the characteristic polynomial of a ramified stratum on the Iwahori order is minimal in a totally ramified extension, with an adapted basis. No condition on p.'
     - name: Langlands.LocalGL2.ne_sq_of_ord_odd
       kind: theorem
       status: proved
@@ -4535,6 +4563,10 @@ status:
       kind: theorem
       status: proved
       note: 'Let $\beta \in \mathfrak{P}^{-(2m+1)}_{\mathfrak{J}}$ with $\beta_{01} \notin \mathfrak{p}^{-m}_K$ and $\beta_{10} \notin \mathfrak{p}^{1-m}_K$.'
+    - name: Langlands.LocalGL2.exists_field_of_iwahori_root
+      kind: theorem
+      status: proved
+      note: 'The field $K(\gamma)$ of a root of the characteristic polynomial of a ramified stratum on the Iwahori order is quadratic and totally ramified. No condition on p.'
     - name: Langlands.LocalGL2.eigenSub_psiAlpha_le_fixedVectors
       kind: theorem
       status: proved

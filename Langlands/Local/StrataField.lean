@@ -285,6 +285,38 @@ theorem mem_ordBall_of_root {N : ℤ} {x t d : F} (ht : t ∈ ordBall F N) (hd :
   have h1 := (mem_ordBall_of_ne_zero hx0).1 (mem_ordBall_of_mul_self hxx)
   omega
 
+/-- **The order of a root, when the constant term is large.** Let $x^2 - t x + d = 0$ with $t \in \mathfrak{p}^N_F$, $d \ne 0$ and $\mathrm{ord}(d) < 2N$. Then $2 \, \mathrm{ord}(x) = \mathrm{ord}(d)$. Write $x (x - t) = -d$. If $\mathrm{ord}(x) \ge N$, then $x(x - t) \in \mathfrak{p}^{2N}_F$, which is false. So $\mathrm{ord}(x) < N$, and then $x - t$ has the order of $x$. -/
+theorem two_mul_ord_root {N : ℤ} {x t d : F} (ht : t ∈ ordBall F N) (hd0 : d ≠ 0)
+    (hd : ord F d < 2 * N) (hx : x ^ 2 - t * x + d = 0) : 2 * ord F x = ord F d := by
+  have hprod : x * (x - t) = -d := by linear_combination hx
+  have hx0 : x ≠ 0 := by
+    rintro rfl
+    exact hd0 (by simpa using hprod.symm)
+  have hxt0 : x - t ≠ 0 := by
+    intro h
+    rw [h, mul_zero, eq_comm, neg_eq_zero] at hprod
+    exact hd0 hprod
+  have hlt : ord F x < N := by
+    by_contra hle
+    have hxN : x ∈ ordBall F N := mem_ordBall_of_le hx0 (not_lt.1 hle)
+    have hxtN : x - t ∈ ordBall F N := by
+      rw [sub_eq_add_neg]
+      exact add_mem_ordBall hxN (neg_mem_ordBall ht)
+    have h := mul_mem_ordBall_add hxN hxtN
+    rw [hprod] at h
+    have h' := (mem_ordBall_of_ne_zero (neg_ne_zero.2 hd0)).1 h
+    rw [ord_neg] at h'
+    omega
+  have hxt : ord F (x - t) = ord F x := by
+    by_cases ht0 : t = 0
+    · rw [ht0, sub_zero]
+    have hto := (mem_ordBall_of_ne_zero ht0).1 ht
+    rw [sub_eq_add_neg]
+    exact (ord_add_of_lt hx0 (neg_ne_zero.2 ht0) (by rw [ord_neg]; omega)).2
+  have h := congrArg (ord F) hprod
+  rw [ord_mul hx0 hxt0, ord_neg, hxt] at h
+  omega
+
 end RootOrd
 
 section Cases
@@ -678,6 +710,37 @@ theorem matDisc_ord_of_iwahori (h2 : (2 : 𝓀[F]) ≠ 0) {m : ℕ} {β : Matrix
   exact ord_add_of_lt hx0 hy0 (by omega) |>.imp id (fun h => h.trans hxo)
 
 omit [Algebra.IsQuadraticExtension F E] [Algebra.IsSeparable F E] in
+/-- **The determinant on the Iwahori order.** Let $\beta \in \mathfrak{P}^{-(2m+1)}_{\mathfrak{J}}$ with $\beta_{01} \notin \mathfrak{p}^{-m}_F$ and $\beta_{10} \notin \mathfrak{p}^{1-m}_F$. Then $\det \beta$ has order $-2m-1$. There is no condition on $p$. -/
+theorem det_ord_of_iwahori {m : ℕ} {β : Matrix (Fin 2) (Fin 2) F}
+    (hβ : β ∈ radPow F iwahori (-((2 * m + 1 : ℕ) : ℤ))) (h01 : β 0 1 ∉ ordBall F (-(m : ℤ)))
+    (h10 : β 1 0 ∉ ordBall F (1 - m)) :
+    β 0 0 * β 1 1 - β 0 1 * β 1 0 ≠ 0 ∧ ord F (β 0 0 * β 1 1 - β 0 1 * β 1 0) = -2 * m - 1 := by
+  obtain ⟨e00, e01, e10, e11⟩ := entry_mem_of_mem_radPow_iwahori hβ
+  have h010 : β 0 1 ≠ 0 := fun h => h01 (h ▸ zero_mem_ordBall _)
+  have h100 : β 1 0 ≠ 0 := fun h => h10 (h ▸ zero_mem_ordBall _)
+  have o01 : ord F (β 0 1) = -(m : ℤ) - 1 := by
+    have h1 := (mem_ordBall_of_ne_zero h010).1 e01
+    have h2' : ¬ (-(m : ℤ) ≤ ord F (β 0 1)) := fun h => h01 (mem_ordBall_of_le h010 h)
+    omega
+  have o10 : ord F (β 1 0) = -(m : ℤ) := by
+    have h1 := (mem_ordBall_of_ne_zero h100).1 e10
+    have h2' : ¬ (1 - (m : ℤ) ≤ ord F (β 1 0)) := fun h => h10 (mem_ordBall_of_le h100 h)
+    omega
+  have hx0 : -(β 0 1 * β 1 0) ≠ 0 := neg_ne_zero.2 (mul_ne_zero h010 h100)
+  have hxo : ord F (-(β 0 1 * β 1 0)) = -2 * m - 1 := by
+    rw [ord_neg, ord_mul h010 h100, o01, o10]
+    ring
+  have hy : β 0 0 * β 1 1 ∈ ordBall F (-2 * m) :=
+    ordBall_anti (by omega) (mul_mem_ordBall_add e00 e11)
+  have e : β 0 0 * β 1 1 - β 0 1 * β 1 0 = -(β 0 1 * β 1 0) + β 0 0 * β 1 1 := by ring
+  rw [e]
+  by_cases hy0 : β 0 0 * β 1 1 = 0
+  · rw [hy0, add_zero]
+    exact ⟨hx0, hxo⟩
+  have := (mem_ordBall_of_ne_zero hy0).1 hy
+  exact ord_add_of_lt hx0 hy0 (by omega) |>.imp id (fun h => h.trans hxo)
+
+omit [Algebra.IsQuadraticExtension F E] [Algebra.IsSeparable F E] in
 /-- An element of $F$ of odd order is not a square. -/
 theorem ne_sq_of_ord_odd {D : F} {k : ℤ} (hD : ord F D = 2 * k + 1) (r : F) : r ^ 2 ≠ D := by
   intro hr
@@ -745,6 +808,63 @@ theorem exists_adapted_of_iwahori (h2 : (2 : 𝓀[F]) ≠ 0) {m : ℕ} {β : Mat
     rw [← map_ofNat (algebraMap F E) 2]
     exact (map_ne_zero _).2 h20
   exact leftMulMatrix_pairBasis h100 (hγ ▸ root_of_sq_eq_matDisc h2E hδ) _
+
+omit [Algebra.IsSeparable F E] in
+/-- **The field of a stratum on the Iwahori order, from a root.** Let $\beta \in \mathfrak{P}^{-(2m+1)}_{\mathfrak{J}}$ with $\beta_{01} \notin \mathfrak{p}^{-m}_F$ and $\beta_{10} \notin \mathfrak{p}^{1-m}_F$, and let $\gamma \in E$ be a root of the characteristic polynomial of $\beta$. Then $E/F$ is totally ramified, $\gamma$ is minimal of level $2m+1$, and there is a basis adapted to $\mathfrak{J}$ in which $\gamma$ has the matrix $\beta$. There is no condition on $p$: the order of $\det \beta$ is $-2m-1$, so `two_mul_ord_root` gives $2 \, \mathrm{ord}_E(\gamma) = e(E|F)(-2m-1)$, which forces $e(E|F) = 2$. -/
+theorem exists_adapted_of_iwahori_root {m : ℕ} {β : Matrix (Fin 2) (Fin 2) F}
+    (hβ : β ∈ radPow F iwahori (-((2 * m + 1 : ℕ) : ℤ))) (h01 : β 0 1 ∉ ordBall F (-(m : ℤ)))
+    (h10 : β 1 0 ∉ ordBall F (1 - m)) {γ : E}
+    (hγ : γ ^ 2 - algebraMap F E (β 0 0 + β 1 1) * γ +
+      algebraMap F E (β 0 0 * β 1 1 - β 0 1 * β 1 0) = 0) :
+    IsTotallyRamifiedExt F E ∧ ∃ v : Module.Basis (Fin 2) F E, IsAdapted iwahori v ∧
+      Algebra.leftMulMatrix v γ = β ∧ IsMinimalElt F (2 * m + 1) γ := by
+  obtain ⟨e00, -, e10, e11⟩ := entry_mem_of_mem_radPow_iwahori hβ
+  have h100 : β 1 0 ≠ 0 := fun h => h10 (h ▸ zero_mem_ordBall _)
+  have o10 : ord F (β 1 0) = -(m : ℤ) := by
+    have h1 := (mem_ordBall_of_ne_zero h100).1 e10
+    have h2' : ¬ (1 - (m : ℤ) ≤ ord F (β 1 0)) := fun h => h10 (mem_ordBall_of_le h100 h)
+    omega
+  have hD := det_ord_of_iwahori hβ h01 h10
+  have htE := algebraMap_mem_ordBall (E := E) (add_mem_ordBall e00 e11)
+  have hdE0 : algebraMap F E (β 0 0 * β 1 1 - β 0 1 * β 1 0) ≠ 0 := (map_ne_zero _).2 hD.1
+  have hdEo : ord E (algebraMap F E (β 0 0 * β 1 1 - β 0 1 * β 1 0)) =
+      ramIdx F E * (-2 * m - 1) := by
+    rw [ord_algebraMap_eq, hD.2]
+  -- The extension is totally ramified.
+  have he : ramIdx F E = 2 := by
+    rcases ramIdx_eq_one_or_two (F := F) (E := E) with he | he
+    · exfalso
+      rw [he] at htE hdEo
+      have h := two_mul_ord_root htE hdE0 (by rw [hdEo]; omega) hγ
+      rw [hdEo] at h
+      omega
+    · exact he
+  rw [he] at htE hdEo
+  have hγ2 := two_mul_ord_root htE hdE0 (by rw [hdEo]; omega) hγ
+  rw [hdEo] at hγ2
+  have hγo : ord E γ = -((2 * m + 1 : ℕ) : ℤ) := by
+    push_cast at hγ2 ⊢
+    omega
+  have hγ0 : γ ≠ 0 := by
+    rintro rfl
+    apply hdE0
+    simpa using hγ
+  have hr : IsTotallyRamifiedExt F E := isTotallyRamifiedExt_iff_ramIdx.2 he
+  have hγm : IsMinimalElt F (2 * m + 1) γ := isMinimalElt_of_ramified hr ⟨m, rfl⟩ hγ0 hγo
+  have hlift : ∀ x : F, x ∈ ordBall F (-(m : ℤ)) →
+      algebraMap F E x ∈ ordBall E (-((2 * m + 1 : ℕ) : ℤ)) := by
+    intro x hx
+    have := algebraMap_mem_ordBall (E := E) hx
+    rw [he] at this
+    exact ordBall_anti (by push_cast; omega) this
+  have h10o : ord E (algebraMap F E (β 1 0)) = (1 : ℕ) - ((2 * m + 1 : ℕ) : ℤ) := by
+    rw [ord_algebraMap_eq, he, o10]
+    push_cast
+    ring
+  have hwm : IsMinimalElt F 1 ((γ - algebraMap F E (β 0 0)) / algebraMap F E (β 1 0)) :=
+    hγm.div_sub h100 h10o (hlift _ e00)
+  exact ⟨hr, pairBasis F hwm.not_mem_range, isAdapted_pairBasis hwm rfl he,
+    leftMulMatrix_pairBasis h100 hγ _, hγm⟩
 
 end Cases
 
@@ -879,6 +999,51 @@ theorem exists_field_of_iwahori (h2 : (2 : 𝓀[K]) ≠ 0) {m : ℕ} {β : Matri
   have := isSeparable_of_two_ne_zero K L (two_ne_zero_of_residue h2)
   obtain ⟨v, hv, hmat, hmin⟩ := exists_adapted_of_iwahori h2 hβ h01 h10 hδ rfl
   exact ⟨L, inferInstance, v, _, hv, hmat, hmin⟩
+
+/-- **The field of a stratum on the Iwahori order, from a root, inside $\bar K$.** Let $\beta \in \mathfrak{P}^{-(2m+1)}_{\mathfrak{J}}$ with $\beta_{01} \notin \mathfrak{p}^{-m}_K$ and $\beta_{10} \notin \mathfrak{p}^{1-m}_K$. Let $\gamma \in \bar K$ be a root of the characteristic polynomial $f$ of $\beta$ and put $L = K(\gamma)$. Then $L/K$ is quadratic and totally ramified, $\gamma$ is minimal of level $2m+1$, and $L$ has a basis adapted to $\mathfrak{J}$ in which $\gamma$ has the matrix $\beta$. There is no condition on $p$, and $L/K$ need not be separable. The polynomial $f$ has no root in $K$: by `two_mul_ord_root`, a root $r$ has $2 \, \mathrm{ord}(r) = \mathrm{ord}(\det \beta) = -2m-1$. -/
+theorem exists_field_of_iwahori_root {m : ℕ} {β : Matrix (Fin 2) (Fin 2) K}
+    (hβ : β ∈ radPow K iwahori (-((2 * m + 1 : ℕ) : ℤ))) (h01 : β 0 1 ∉ ordBall K (-(m : ℤ)))
+    (h10 : β 1 0 ∉ ordBall K (1 - m)) :
+    ∃ (L : IntermediateField K (AlgebraicClosure K)) (_ : Algebra.IsQuadraticExtension K L)
+      (v : Module.Basis (Fin 2) K L) (γ : L), IsTotallyRamifiedExt K L ∧ IsAdapted iwahori v ∧
+        Algebra.leftMulMatrix v γ = β ∧ IsMinimalElt K (2 * m + 1) γ := by
+  obtain ⟨e00, -, -, e11⟩ := entry_mem_of_mem_radPow_iwahori hβ
+  have htm : β 0 0 + β 1 1 ∈ ordBall K (-(m : ℤ)) := add_mem_ordBall e00 e11
+  have hD := det_ord_of_iwahori hβ h01 h10
+  set t := β 0 0 + β 1 1 with ht
+  set d := β 0 0 * β 1 1 - β 0 1 * β 1 0 with hd
+  set f : K[X] := X ^ 2 - C t * X + C d with hf
+  have hfdeg : f.natDegree = 2 := by
+    rw [hf]
+    compute_degree!
+  have hfmon : f.Monic := by
+    rw [hf]
+    monicity!
+  have hnoroot : ∀ r : K, ¬ f.IsRoot r := by
+    intro r hr
+    have hr' : r ^ 2 - t * r + d = 0 := by simpa [hf] using hr
+    have h := two_mul_ord_root htm hD.1 (by rw [hD.2]; omega) hr'
+    rw [hD.2] at h
+    omega
+  have hirr : Irreducible f :=
+    Polynomial.irreducible_of_degree_le_three_of_not_isRoot (by rw [hfdeg]; decide) hnoroot
+  obtain ⟨z, hz⟩ := IsAlgClosed.exists_aeval_eq_zero (AlgebraicClosure K) f
+    (degree_pos_of_irreducible hirr).ne'
+  have hzroot : z ^ 2 - algebraMap K (AlgebraicClosure K) t * z +
+      algebraMap K (AlgebraicClosure K) d = 0 := by
+    simpa [hf] using hz
+  have hmin : f = minpoly K z := minpoly.eq_of_irreducible_of_monic hirr hz hfmon
+  have hint : IsIntegral K z := Algebra.IsIntegral.isIntegral z
+  have hfin : Module.finrank K K⟮z⟯ = 2 := by
+    rw [IntermediateField.adjoin.finrank hint, ← hmin, hfdeg]
+  have : Algebra.IsQuadraticExtension K K⟮z⟯ :=
+    { toFree := Module.Free.of_divisionRing K _, finrank_eq_two' := hfin }
+  let γ : K⟮z⟯ := ⟨z, IntermediateField.mem_adjoin_simple_self K z⟩
+  have hγ : γ ^ 2 - algebraMap K K⟮z⟯ t * γ + algebraMap K K⟮z⟯ d = 0 := by
+    apply Subtype.ext
+    simpa using hzroot
+  obtain ⟨hr, v, hv, hmat, hγm⟩ := exists_adapted_of_iwahori_root hβ h01 h10 hγ
+  exact ⟨K⟮z⟯, inferInstance, v, γ, hr, hv, hmat, hγm⟩
 
 end Field
 
