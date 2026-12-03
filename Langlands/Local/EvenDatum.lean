@@ -211,7 +211,7 @@ theorem EvenDatum.nonempty_of_isMinimal (h2 : (2 : 𝓀[K]) ≠ 0) {ψ : AddChar
     obtain ⟨k, hk⟩ := heven
     omega
   obtain ⟨W, _, _, Λ, hfd, hirr, hirr1, hθ, hz, hd⟩ := exists_evenType_detNormal
-    (isAdapted_unramBasis hu) ψ hψ hα ξ₀ hcomp h2 hmin hn2 hm
+    (isAdapted_unramBasis hu) ψ hψ hα ξ₀ hcomp (Or.inl h2) hmin hn2 hm
   exact ⟨{
     ψ := ψ
     hψ := hψ

@@ -12,6 +12,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 - The statements on cuspidal types take a tamely ramified quadratic extension (`IsTameQuadratic`) for each pair, in place of p ne 2. This applies to `LocalGL2.TypeRepInjective`, `LocalGL2.TypeRepIndependent`, `LocalGL2.TypeCharUnitsAgree`, `LocalGL2.TypeIntertwiningIso`, `LocalGL2.TypeIntertwiningConj`, `LocalGL2.TypeIntertwiningNormalizerIso`, `LocalGL2.TypeNormalizerRamifiedField` and `LocalGL2.TypeNormalizerSameBasisIso`. `LocalGL2.TypeRepContragredient` has no hypothesis on p. The proofs stay the same. For the Iwahori order, the proof gets p ne 2 from the tame hypothesis, because the extension is totally ramified. So the results on types now hold for the unramified pairs when p = 2.
 - `LocalGL2.nonempty_tameDatum_of_isMinimal`, `LocalGL2.covered_of_isMinimal` and `LocalGL2.covered_of_odd_level` take `IsTameQuadratic` in place of p ne 2. The separability of L/K comes from the pair, because `TamePair` carries it. So a minimal unramified pair of odd level has a datum and is covered also when p = 2.
+- The determinant normalization of even level types takes `IsTameQuadratic` in place of p ne 2. This applies to `LocalGL2.exists_evenType_detNormal`, `LocalGL2.evenType_equiv_of_detNormal`, `LocalGL2.cIndRep_iso_of_detNormal` and `LocalGL2.typeChar_eq_mul_detChar`. The proofs need only that p is prime to the exponent of E^x / F^x U^1_E (`LocalGL2.coprime_ringChar`) and the descent of `TypeCharAgree`, and both hold for a tame extension.
 
 ## v0.5.5 (2026-12-03)
 
