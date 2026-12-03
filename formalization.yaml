@@ -6012,18 +6012,6 @@ status:
       kind: theorem
       status: proved
       note: 'for L/K unramified and phi smooth, phi trivial on N(U^1_L) is trivial on U^1_K, for all p'
-    - name: Langlands.LocalGL2.TamePair.levelZeroClass_eq_of_iso'
-      kind: theorem
-      status: proved
-      note: 'isomorphic pairs of level zero have the same class, without 2 ne 0'
-    - name: Langlands.LocalGL2.TamePair.levelZeroClass_twist'
-      kind: theorem
-      status: proved
-      note: 'the twist rule for the classes of level zero, without 2 ne 0'
-    - name: Langlands.LocalGL2.TamePair.levelZeroClass_inv'
-      kind: theorem
-      status: proved
-      note: 'the contragredient rule for the classes of level zero, without 2 ne 0'
     - name: Langlands.LocalGL2.levelZeroClasses
       kind: def
       status: proved

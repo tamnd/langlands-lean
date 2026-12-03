@@ -342,10 +342,10 @@ theorem iso_of_levelZeroClass_eq {P Q : TamePair K} (hP : P.IsLevelZero) (hQ : Q
     hQ.2.choose_spec.1 hP.2.choose_spec.2 hQ.2.choose_spec.2 hiso
   exact Iso.symm ⟨τ, hτ⟩
 
-/-- **The class of a pair of level zero determines the pair.** Let $2 \ne 0$ in $k_K$. Two pairs of level zero have the same class exactly when they are isomorphic. -/
-theorem levelZeroClass_eq_iff (h2 : (2 : 𝓀[K]) ≠ 0) {P Q : TamePair K} (hP : P.IsLevelZero)
+/-- **The class of a pair of level zero determines the pair.** Two pairs of level zero have the same class exactly when they are isomorphic. -/
+theorem levelZeroClass_eq_iff {P Q : TamePair K} (hP : P.IsLevelZero)
     (hQ : Q.IsLevelZero) : P.levelZeroClass hP = Q.levelZeroClass hQ ↔ P.Iso Q :=
-  ⟨iso_of_levelZeroClass_eq hP hQ, levelZeroClass_eq_of_iso h2 hP hQ⟩
+  ⟨iso_of_levelZeroClass_eq hP hQ, levelZeroClass_eq_of_iso hP hQ⟩
 
 end TamePair
 

@@ -143,7 +143,7 @@ theorem evenParam_of_nonempty (x₀ : IrrSmooth (GL (Fin 2) K)) {P : TamePair K}
 /-- **The construction for the pairs that are not covered** (BH §19.1 and §19.3). Let $2 \ne 0$ in $k_K$. The map that is $\pi_\xi$ of level zero on the pairs of level zero and $\pi_\xi$ of even level on the other pairs satisfies `Langlands.LocalGL2.UncoveredConstruction`. -/
 theorem uncoveredConstruction_evenParam (h2 : (2 : 𝓀[K]) ≠ 0) (x₀ : IrrSmooth (GL (Fin 2) K)) :
     UncoveredConstruction K (withLevelZero (evenParam x₀)) := by
-  refine uncoveredConstruction_withLevelZero h2 fun P hP h0 => ?_
+  refine uncoveredConstruction_withLevelZero fun P hP h0 => ?_
   have h := P.nonempty_evenDatum (Or.inl h2) hP h0
   rw [evenParam_of_nonempty x₀ h]
   refine ⟨TamePair.evenClass_mem_scClasses h, TamePair.hasCentralChar_of_mk_eq_evenClass h,
