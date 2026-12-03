@@ -83,12 +83,12 @@ theorem not_iso_tameDatum (D : EvenDatum K L ξ) (D' : TameDatum K L' ξ') : ¬ 
 
 end EvenDatum
 
-/-- **A class of even level is not the class of a tame datum** (BH §20.2). Let $2 \ne 0$ in $k_K$, and let $P$ be a pair that is not covered and not of level zero. A representation in the class `evenParam x₀ P` is not isomorphic to the representation of a tame datum. -/
-theorem not_iso_tameDatum_of_mk_eq_evenParam (h2 : (2 : 𝓀[K]) ≠ 0)
-    (x₀ : IrrSmooth (GL (Fin 2) K)) {P : TamePair K} (hP : ¬ Covered K P)
+/-- **A class of even level is not the class of a tame datum** (BH §20.2). Let $P$ be a pair with a tamely ramified field that is not covered and not of level zero. A representation in the class `evenParam x₀ P` is not isomorphic to the representation of a tame datum. -/
+theorem not_iso_tameDatum_of_mk_eq_evenParam (x₀ : IrrSmooth (GL (Fin 2) K)) {P : TamePair K}
+    (ht : IsTameQuadratic K P.L) (hP : ¬ Covered K P)
     (h0 : ¬ P.IsLevelZero) (π : IrrRep (GL (Fin 2) K)) (hπ : IrrSmooth.mk π = evenParam x₀ P)
     (Q : TamePair K) (D : TameDatum K Q.L Q.ξ) : ¬ π.1.Iso D.rep := by
-  have h := P.nonempty_evenDatum h2 hP h0
+  have h := P.nonempty_evenDatum ht hP h0
   rw [evenParam_of_nonempty x₀ h, TamePair.mk_eq_evenClass_iff h h.some] at hπ
   exact fun e => h.some.not_iso_tameDatum D (hπ.symm.trans e)
 

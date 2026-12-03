@@ -8,7 +8,7 @@ import Langlands.Local.TypeNormalizerProps
 /-!
 # Injectivity on the pairs of even level
 
-Let $p \ne 2$. This file shows that the representations of even data for two pairs $P$ and $Q$ are isomorphic only when $P \cong Q$. So the map `evenParam x₀` is injective on the pairs of positive even level that are not covered, and `withLevelZero (evenParam x₀)` satisfies `UncoveredInjective` (BH §15.7 and §20.2). The comparison of two data, `Langlands.LocalGL2.TamePair.iso_of_rep_iso`, holds for each $p$, because the field of an even datum is unramified (`Langlands.LocalGL2.EvenDatum.isUnramifiedExt`).
+This file shows that the representations of even data for two pairs $P$ and $Q$ are isomorphic only when $P \cong Q$. So the map `evenParam x₀` is injective on the pairs of positive even level that are not covered, and `withLevelZero (evenParam x₀)` satisfies `UncoveredInjective` when $p \ne 2$ (BH §15.7 and §20.2). The comparison of two data, `Langlands.LocalGL2.TamePair.iso_of_rep_iso`, holds for each $p$, because the field of an even datum is unramified (`Langlands.LocalGL2.EvenDatum.isUnramifiedExt`).
 
 ## Main results
 
@@ -399,12 +399,13 @@ theorem iso_of_rep_iso {P Q : TamePair K} (D : EvenDatum K P.L P.ξ)
 
 end TamePair
 
-/-- **Injectivity of `evenParam`** (BH 20.2). Let $p \ne 2$, and let $P$ and $Q$ be pairs that are not covered and not of level zero. Then `evenParam x₀ P = evenParam x₀ Q` exactly when $P \cong Q$. -/
-theorem evenParam_eq_iff (h2 : (2 : 𝓀[K]) ≠ 0) (x₀ : IrrSmooth (GL (Fin 2) K)) {P Q : TamePair K}
+/-- **Injectivity of `evenParam`** (BH 20.2). Let $P$ and $Q$ be pairs with tamely ramified fields that are not covered and not of level zero. Then `evenParam x₀ P = evenParam x₀ Q` exactly when $P \cong Q$. -/
+theorem evenParam_eq_iff (x₀ : IrrSmooth (GL (Fin 2) K)) {P Q : TamePair K}
+    (htP : IsTameQuadratic K P.L) (htQ : IsTameQuadratic K Q.L)
     (hP : ¬ Covered K P) (hQ : ¬ Covered K Q) (hP0 : ¬ P.IsLevelZero) (hQ0 : ¬ Q.IsLevelZero) :
     evenParam x₀ P = evenParam x₀ Q ↔ P.Iso Q := by
-  have h := P.nonempty_evenDatum h2 hP hP0
-  have h' := Q.nonempty_evenDatum h2 hQ hQ0
+  have h := P.nonempty_evenDatum htP hP hP0
+  have h' := Q.nonempty_evenDatum htQ hQ hQ0
   rw [evenParam_of_nonempty x₀ h, evenParam_of_nonempty x₀ h']
   refine ⟨fun heq => ?_, fun hPQ => ?_⟩
   · exact TamePair.iso_of_rep_iso h.some h'.some
@@ -416,10 +417,10 @@ theorem evenParam_eq_iff (h2 : (2 : 𝓀[K]) ≠ 0) (x₀ : IrrSmooth (GL (Fin 2
 theorem uncoveredInjective_evenParam (h2 : (2 : 𝓀[K]) ≠ 0) (x₀ : IrrSmooth (GL (Fin 2) K)) :
     UncoveredInjective K (withLevelZero (evenParam x₀)) :=
   uncoveredInjective_withLevelZero h2
-    (fun _ _ hP hQ hP0 hQ0 => evenParam_eq_iff h2 x₀ hP hQ hP0 hQ0)
+    (fun _ _ hP hQ hP0 hQ0 => evenParam_eq_iff x₀ (Or.inl h2) (Or.inl h2) hP hQ hP0 hQ0)
     (fun P Q hQ hP hQ0 => by
-      rw [evenParam_of_nonempty x₀ (Q.nonempty_evenDatum h2 hQ hQ0)]
+      rw [evenParam_of_nonempty x₀ (Q.nonempty_evenDatum (Or.inl h2) hQ hQ0)]
       exact TamePair.evenClass_ne_levelZeroClass hP _)
-    (fun _ hP h0 π hπ Q D => not_iso_tameDatum_of_mk_eq_evenParam h2 x₀ hP h0 π hπ Q D)
+    (fun _ hP h0 π hπ Q D => not_iso_tameDatum_of_mk_eq_evenParam x₀ (Or.inl h2) hP h0 π hπ Q D)
 
 end Langlands.LocalGL2
