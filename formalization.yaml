@@ -2903,6 +2903,42 @@ status:
       kind: theorem
       status: proved-mod
       note: 'proved-mod: LocalLanglandsGL2DyadicRamified from LocalLanglandsGL2DyadicRamifiedAt'
+    - name: Langlands.LocalGL2.galConjUnits_div_mem_unitFilt_one
+      kind: theorem
+      status: proved
+      note: 'for L/K totally ramified and 2 = 0 in the residue field, sigma(x)/x is in U^1_L for each x in L^x'
+    - name: Langlands.LocalGL2.comp_galConjUnits_eq_of_unitFilt_one
+      kind: theorem
+      status: proved
+      note: 'in that case, a character of L^x whose restriction to U^1_L factors through the norm is fixed by sigma'
+    - name: Langlands.LocalGL2.exists_tamePair_of_isTwist_self
+      kind: theorem
+      status: proved
+      note: 'for 2 = 0 in the residue field, an irreducible parameter fixed by a nontrivial quadratic character phi of W_K is sigma(L, xi) for an admissible pair with W_L = ker phi (BH 41.3)'
+    - name: Langlands.LocalGL2.TamePair.isTwist_param_self_of_le
+      kind: theorem
+      status: proved
+      note: 'sigma(L, xi) tensor phi is isomorphic to sigma(L, xi) if W_L is in the kernel of phi, for each p'
+    - name: Langlands.LocalGL2.TamePair.mk_param_eq_iff_of_restrictSubgroup_eq
+      kind: theorem
+      status: proved
+      note: 'for two admissible pairs with the same field, sigma(P) and sigma(Q) are isomorphic iff P and Q are, for each p (BH 34.1)'
+    - name: Langlands.LocalGL2.TamePair.param_mem_ramImprimitiveParams
+      kind: theorem
+      status: proved
+      note: 'sigma(P) with W_L = ker phi_kappa that is not unramified imprimitive is in ramImprimitiveParams'
+    - name: Langlands.LocalGL2.exists_tamePair_of_mem_ramImprimitiveParams
+      kind: theorem
+      status: proved
+      note: 'for 2 = 0 in the residue field, each parameter in ramImprimitiveParams is sigma(P) with W_L = ker phi_kappa'
+    - name: Langlands.LocalGL2.mem_ramImprimitiveParams_iff
+      kind: theorem
+      status: proved
+      note: 'for 2 = 0 in the residue field, ramImprimitiveParams is the set of sigma(P) with W_L = ker phi_kappa that are not unramified imprimitive'
+    - name: Langlands.LocalGL2.not_isUnramifiedExt_of_restrictSubgroup_eq
+      kind: theorem
+      status: proved
+      note: 'the field L with W_L = ker phi_kappa for a ramified quadratic kappa is not unramified over K'
     - name: Langlands.LocalGL2.ArtinTransferCompat
       kind: statement
       status: proved
