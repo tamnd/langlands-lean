@@ -263,6 +263,7 @@ import Langlands.Local.RectifierProof
 import Langlands.Local.CyclicExtension
 import Langlands.Local.GaloisTameProof
 import Langlands.Local.GaloisUnramified
+import Langlands.Local.GaloisRamified
 import Langlands.Local.UnramDihedral
 import Langlands.Local.LocalLanglandsOddUncovered
 import Langlands.Local.Heisenberg
