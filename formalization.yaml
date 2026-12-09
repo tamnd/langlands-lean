@@ -2867,6 +2867,42 @@ status:
       kind: theorem
       status: proved-mod
       note: 'proved-mod: LocalLanglandsGL2 from LocalLanglandsGL2DyadicRamified and LocalLanglandsGL2DyadicPrimitive'
+    - name: Langlands.LocalGL2.IsRamQuadChar
+      kind: def
+      status: proved
+      note: 'a ramified quadratic character: smooth, nontrivial, of order 2 and not the unramified quadratic character'
+    - name: Langlands.LocalGL2.ramStab
+      kind: def
+      status: proved
+      note: 'the ramified quadratic characters kappa with x tensor (kappa o det) isomorphic to x'
+    - name: Langlands.LocalGL2.ramStabW
+      kind: def
+      status: proved
+      note: 'the ramified quadratic characters kappa whose Weil group character fixes the parameter y'
+    - name: Langlands.LocalGL2.ramStabW_apply
+      kind: theorem
+      status: proved
+      note: 'a bijection with IsClassEquiv for one ramified quadratic kappa keeps the stabilizer: ramStabW (e x) = ramStab x'
+    - name: Langlands.LocalGL2.isTwist_self_of_isDual
+      kind: theorem
+      status: proved
+      note: 'if phi^2 = 1 and y tensor phi is isomorphic to y, then the dual of y is fixed by phi'
+    - name: Langlands.LocalGL2.ramGlueEquiv
+      kind: def
+      status: proved
+      note: 'the bijections for the ramified quadratic characters glued by a choice of kappa in the stabilizer (BH 44)'
+    - name: Langlands.LocalGL2.isClassEquiv_ramGlueEquiv
+      kind: theorem
+      status: proved
+      note: 'the glued bijection satisfies IsClassEquiv'
+    - name: Langlands.LocalLanglandsGL2DyadicRamifiedAt
+      kind: def
+      status: proved
+      note: 'for 2 = 0 in the residue field and each ramified quadratic kappa, a bijection with IsClassEquiv from the classes fixed by kappa o det to the parameters fixed by the character of W_K for kappa'
+    - name: Langlands.localLanglandsGL2DyadicRamified_of_ramifiedAt
+      kind: theorem
+      status: proved-mod
+      note: 'proved-mod: LocalLanglandsGL2DyadicRamified from LocalLanglandsGL2DyadicRamifiedAt'
     - name: Langlands.LocalGL2.ArtinTransferCompat
       kind: statement
       status: proved
